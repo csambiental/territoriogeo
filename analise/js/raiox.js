@@ -747,10 +747,13 @@ function rxOrcamento(N, u) {
     const area = u.area || 0, linhas = [];
     for (const { sv, pend, ha } of [...itens.values()].sort((a, b) => (a.sv.ordem || 99) - (b.sv.ordem || 99))) {
         const aHa = sv.area_do_achado && ha ? ha : area, qtd = sv.base === 'ha' ? aHa : sv.base === 'item' ? Math.max(1, pend.length) : 1;
-        let v = sv.valor == null ? null : sv.valor * qtd;
+        // faixas por área do imóvel: [{ate_ha, valor}] – a última sem ate_ha vale para o resto; valor null = sob consulta
+        const fx = Array.isArray(sv.faixas) ? sv.faixas.find(f => f.ate_ha == null || area <= f.ate_ha) : null;
+        const unit = fx ? fx.valor : sv.valor;
+        let v = unit == null ? null : unit * qtd;
         if (v != null && sv.minimo) v = Math.max(v, sv.minimo);
         if (v != null && sv.maximo) v = Math.min(v, sv.maximo);
-        linhas.push({ nome: sv.nome, desc: sv.descricao || '', pend, base: sv.base === 'ha' ? `${rxF(aHa, 2)} ha${sv.area_do_achado && ha ? ' (área apontada)' : ''}${sv.valor == null ? '' : ` × ${rxReais(sv.valor)}/ha`}${sv.minimo ? ` (mín. ${rxReais(sv.minimo)})` : ''}` : sv.base === 'item' ? `${qtd} ${qtd > 1 ? 'itens' : 'item'}${sv.valor == null ? '' : ` × ${rxReais(sv.valor)}`}` : 'valor fechado', valor: v });
+        linhas.push({ nome: sv.nome, desc: sv.descricao || '', pend, ap: !!sv.a_partir, base: fx ? `imóvel de ${rxF(area, 0)} ha – faixa ${fx.ate_ha ? `até ${rxF(fx.ate_ha, 0)} ha` : 'acima'}${sv.base === 'item' && qtd > 1 ? ` · ${qtd} itens` : ''}` : sv.base === 'ha' ? `${rxF(aHa, 2)} ha${sv.area_do_achado && ha ? ' (área apontada)' : ''}${sv.valor == null ? '' : ` × ${rxReais(sv.valor)}/ha`}${sv.minimo ? ` (mín. ${rxReais(sv.minimo)})` : ''}` : sv.base === 'item' ? `${qtd} ${qtd > 1 ? 'itens' : 'item'}${sv.valor == null ? '' : ` × ${rxReais(sv.valor)}`}` : 'valor fechado', valor: v });
     }
     return { linhas, total: linhas.reduce((t, l) => t + (l.valor || 0), 0), pendente: linhas.some(l => l.valor == null), obs: P.observacoes || [], validade: P.validade_dias || 30 };
 }
@@ -758,7 +761,7 @@ function rxOrcamentoHtml(N, u) {
     const O = rxOrcamento(N, u); if (!O || !O.linhas.length) return '';
     return `<h3 style="margin-top:18px">Serviços recomendados e investimento</h3>
   <table class="rx-tab"><tr><th>Nº</th><th>Serviço</th><th>Atende os itens</th><th>Base de cálculo</th><th style="text-align:right">Valor</th></tr>
-  ${O.linhas.map((l, i) => `<tr><td><b>${i + 1}</b></td><td><b>${esc(l.nome)}</b>${l.desc ? `<br><span class="hint">${esc(l.desc)}</span>` : ''}</td><td>${l.pend.length ? l.pend.join(', ') : '–'}</td><td>${esc(l.base)}</td><td style="text-align:right;white-space:nowrap">${l.valor == null ? 'sob consulta' : rxReais(l.valor)}</td></tr>`).join('')}
+  ${O.linhas.map((l, i) => `<tr><td><b>${i + 1}</b></td><td><b>${esc(l.nome)}</b>${l.desc ? `<br><span class="hint">${esc(l.desc)}</span>` : ''}</td><td>${l.pend.length ? l.pend.join(', ') : '–'}</td><td>${esc(l.base)}</td><td style="text-align:right;white-space:nowrap">${l.valor == null ? 'sob consulta' : l.valor === 0 ? 'incluído' : `${l.ap ? 'a partir de ' : ''}${rxReais(l.valor)}`}</td></tr>`).join('')}
   <tr><td colspan="4" style="text-align:right"><b>Total estimado${O.pendente ? ' (sem os itens sob consulta)' : ''}</b></td><td style="text-align:right;white-space:nowrap"><b>${rxReais(O.total)}</b></td></tr></table>
   <p class="hint">Valores estimados a partir da análise remota (Fase 1), válidos por ${O.validade} dias. Quantidades e escopo são confirmados na vistoria e na conferência documental.${O.obs.length ? ' ' + O.obs.map(esc).join(' ') : ''}</p>`;
 }
