@@ -731,6 +731,36 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('raioxPdf')?.addEventListener('click', gerarRelatorioRaiox);
 });
 
+// ---------- orçamento dos serviços recomendados (tabela de preços da CS: window.RX_PRECOS, guardada só no repositório privado) ----------
+const rxReais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+function rxOrcamento(N, u) {
+    const P = window.RX_PRECOS; if (!P || !Array.isArray(P.servicos)) return null;
+    const S = P.servicos.map(x => ({ ...x, re: new RegExp((x.temas || []).join('|') || '^$', 'i') }));
+    const itens = new Map();
+    N.forEach((n, i) => {
+        // serviço principal pelo tema; serviços marcados "tambem_achado" entram também pelo texto do achado (ex.: APP a recompor → PRADA)
+        const lista = [S.find(x => !x.so_achado && x.re.test(`${n.tema} |`)), ...S.filter(x => x.tambem_achado && x.re.test(n.achado || ''))].filter(Boolean);
+        for (const sv of new Set(lista)) { if (!itens.has(sv.id)) itens.set(sv.id, { sv, pend: [] }); itens.get(sv.id).pend.push(i + 1); }
+    });
+    for (const x of S.filter(x => x.sempre)) if (!itens.has(x.id)) itens.set(x.id, { sv: x, pend: [] });
+    const area = u.area || 0, linhas = [];
+    for (const { sv, pend } of [...itens.values()].sort((a, b) => (a.sv.ordem || 99) - (b.sv.ordem || 99))) {
+        const qtd = sv.base === 'ha' ? area : sv.base === 'item' ? Math.max(1, pend.length) : 1;
+        let v = sv.valor == null ? null : sv.valor * qtd;
+        if (v != null && sv.minimo) v = Math.max(v, sv.minimo);
+        if (v != null && sv.maximo) v = Math.min(v, sv.maximo);
+        linhas.push({ nome: sv.nome, desc: sv.descricao || '', pend, base: sv.base === 'ha' ? `${rxF(area, 2)} ha × ${rxReais(sv.valor || 0)}/ha${sv.minimo ? ` (mín. ${rxReais(sv.minimo)})` : ''}` : sv.base === 'item' ? `${qtd} × ${sv.valor == null ? '–' : rxReais(sv.valor)}` : 'valor fechado', valor: v });
+    }
+    return { linhas, total: linhas.reduce((t, l) => t + (l.valor || 0), 0), pendente: linhas.some(l => l.valor == null), obs: P.observacoes || [], validade: P.validade_dias || 30 };
+}
+function rxOrcamentoHtml(N, u) {
+    const O = rxOrcamento(N, u); if (!O || !O.linhas.length) return '';
+    return `<h3 style="margin-top:18px">Serviços recomendados e investimento</h3>
+  <table class="rx-tab"><tr><th>Nº</th><th>Serviço</th><th>Atende os itens</th><th>Base de cálculo</th><th style="text-align:right">Valor</th></tr>
+  ${O.linhas.map((l, i) => `<tr><td><b>${i + 1}</b></td><td><b>${esc(l.nome)}</b>${l.desc ? `<br><span class="hint">${esc(l.desc)}</span>` : ''}</td><td>${l.pend.length ? l.pend.join(', ') : '–'}</td><td>${esc(l.base)}</td><td style="text-align:right;white-space:nowrap">${l.valor == null ? 'sob consulta' : rxReais(l.valor)}</td></tr>`).join('')}
+  <tr><td colspan="4" style="text-align:right"><b>Total estimado${O.pendente ? ' (sem os itens sob consulta)' : ''}</b></td><td style="text-align:right;white-space:nowrap"><b>${rxReais(O.total)}</b></td></tr></table>
+  <p class="hint">Valores estimados a partir da análise remota (Fase 1), válidos por ${O.validade} dias. Quantidades e escopo são confirmados na vistoria e na conferência documental.${O.obs.length ? ' ' + O.obs.map(esc).join(' ') : ''}</p>`;
+}
 // ---------- relatório no formato "laudo" (capa, cabeçalho e rodapé fixos, checklist com selos, metodologia) ----------
 const RX_ST = { ok: ['✓', 'Em acordo', 'ok'], at: ['!', 'Atenção', 'at'], no: ['✕', 'Em desacordo', 'no'], na: ['–', 'Não se aplica', 'na'] };
 function rxChecklist(u) {
@@ -962,6 +992,7 @@ ${sec('Pendências e adequações sugeridas', 'Base para o plano de regularizaç
   <table class="rx-tab"><tr><th>Nº</th><th>Prioridade</th><th>Tema</th><th>Situação encontrada</th><th>Adequação / serviço sugerido</th></tr>
   ${N.map((n, i) => `<tr><td><b>${i + 1}</b></td><td><span class="rx-sw" style="background:${ROT[n.prior][1]}"></span>${ROT[n.prior][0]}</td><td>${esc(n.tema)}</td><td>${esc(n.achado)}</td><td>${esc(n.adequacao)}</td></tr>`).join('')}</table>
   <p class="hint">Lista indicativa. Itens e quantidades devem ser confirmados em vistoria de campo e conferência documental (matrícula, CCIR, ITR, CAR).</p>
+  ${rxOrcamentoHtml(N, u)}
   <div class="obs"><b>Próximo passo com a CS:</b> vistoria técnica e Diagnóstico Ambiental Rural completo, com plano de adequação priorizado e orçamento por item.</div>${blocoCS}`)}
 
 ${sec('Metodologia e fontes', 'Como esta análise foi feita', `
