@@ -738,7 +738,7 @@ function rxOrcamento(N, u) {
     const S = P.servicos.map(x => ({ ...x, re: new RegExp((x.temas || []).join('|') || '^$', 'i') }));
     const itens = new Map();
     N.forEach((n, i) => {
-        // serviço principal pelo tema; serviços marcados "tambem_achado" entram também pelo texto do achado (ex.: APP a recompor → PRADA)
+        // serviço principal pelo tema; serviços marcados "tambem_achado" entram também pelo texto do achado (ex.: APP a recompor → PRAD)
         const lista = [S.find(x => !x.so_achado && x.re.test(`${n.tema} |`)), ...S.filter(x => x.tambem_achado && x.re.test(n.achado || ''))].filter(Boolean);
         for (const sv of new Set(lista)) { if (!itens.has(sv.id)) itens.set(sv.id, { sv, pend: [], ha: 0 }); const it = itens.get(sv.id); it.pend.push(i + 1);
             if (sv.area_do_achado) { const m = /([\d.]+,\d+|\d+)\s*ha/.exec(n.achado || ''); if (m) it.ha += parseFloat(m[1].replace(/\./g, '').replace(',', '.')); } }
