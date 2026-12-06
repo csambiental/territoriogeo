@@ -15,7 +15,7 @@ ARQ = {  # tema do SICAR → id do arquivo no Drive (pasta "TESTE - BASE CAR 24-
     'HIDROGRAFIA': '1j_9y2iGqkdElmxX4aAU7avHCUI5jfGxn',
     'APPS': '18KF8eLSKrc7aN7TMyCgCodDG-o6D4o30',
 }
-import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids
+import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids, valido as _valido, fontes as _fontes
 ARQ = _ids(ARQ)   # pasta nova do Drive (PASTA_CAR) substitui os ids padrão
 OUT = 'data/car_declarado'; os.makedirs(OUT, exist_ok=True)
 temas = []; ti = {}
@@ -27,15 +27,14 @@ for nome, fid in ARQ.items():
     for tent in range(3):
         try:
             gdown.download(id=fid, output=z, quiet=True)
-            if os.path.exists(z) and zipfile.is_zipfile(z): break
+            if _valido(z): break
         except Exception as e: print('  download', nome, tent, e, flush=True)
         time.sleep(30)
     else:
         print('FALHOU download', nome, flush=True); continue
-    with zipfile.ZipFile(z) as zf: shps = [i.filename for i in zf.infolist() if i.filename.lower().endswith('.shp')]
     cont = collections.Counter()
-    for shp in shps:
-        meta, _, _, campos = raw.read(f'/vsizip/{z}/{shp}', read_geometry=False, encoding='ISO-8859-1')
+    for shp, enc in _fontes(z):
+        meta, _, _, campos = raw.read(shp, read_geometry=False, **({'encoding': enc} if enc else {}))
         nomes = [str(n).lower() for n in meta['fields']]
         col = {n: campos[i] for i, n in enumerate(nomes)}
         print(f'  {shp}: campos {nomes}, {len(campos[0]) if campos else 0} registros; exemplo',

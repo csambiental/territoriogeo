@@ -18,7 +18,7 @@ ARQ = {
     'HIDROGRAFIA': '1j_9y2iGqkdElmxX4aAU7avHCUI5jfGxn',
     'APPS': '18KF8eLSKrc7aN7TMyCgCodDG-o6D4o30',
 }
-import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids
+import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids, valido as _valido, fontes as _fontes
 ARQ = _ids(ARQ)   # pasta nova do Drive (PASTA_CAR) substitui os ids padrão
 # só os temas usados nos mapas (os subtipos de APP ficam de fora, exceto os que viram apontamento)
 MANTER = re.compile(r"^(APP Total|Area de Preservacao Permanente a Recompor|Area de Preservacao Permanente de Nascentes|Area de Preservacao Permanente em area antropizada"
@@ -70,15 +70,18 @@ for nome, fid in ARQ.items():
     for tent in range(3):
         try:
             gdown.download(id=fid, output=z, quiet=True)
-            if os.path.exists(z) and zipfile.is_zipfile(z): break
+            if _valido(z): break
         except Exception as e: print('  download', nome, tent, e, flush=True)
         time.sleep(30)
     else:
         print('FALHOU download', nome, flush=True); continue
-    with zipfile.ZipFile(z) as zf: shps = [i.filename for i in zf.infolist() if i.filename.lower().endswith('.shp')]
     cont = collections.Counter()
-    for shp in shps:
-        df = pyogrio.read_dataframe(f'/vsizip/{z}/{shp}', columns=['cod_imovel', 'nom_tema'], encoding='ISO-8859-1')
+    for shp, enc in _fontes(z):
+        kw = {'encoding': enc} if enc else {}
+        campos = {str(c).lower(): c for c in pyogrio.read_info(shp, **kw)['fields']}   # GeoPackage pode vir com outra caixa
+        if 'cod_imovel' not in campos or 'nom_tema' not in campos: print('  colunas inesperadas', list(campos)[:20], flush=True); continue
+        df = pyogrio.read_dataframe(shp, columns=[campos['cod_imovel'], campos['nom_tema']], **kw)
+        df = df.rename(columns={campos['cod_imovel']: 'cod_imovel', campos['nom_tema']: 'nom_tema'})
         df = df[df['nom_tema'].fillna('').str.strip().str.match(MANTER) & df.geometry.notna()]
         orig = np.asarray(df.geometry.values, dtype=object)
         geo = shapely.simplify(orig, TOL, preserve_topology=True)

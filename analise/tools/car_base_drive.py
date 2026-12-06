@@ -19,3 +19,16 @@ def ids(padrao):
     falta = [t for t in TEMAS if t not in out]
     if falta: print('  ATENÇÃO – sem arquivo na pasta para', falta, '(usando o anterior)', flush=True)
     return {t: out.get(t, padrao[t]) for t in TEMAS}
+
+def valido(z):
+    """Arquivo baixado é um .zip de shapefiles (base antiga) ou um GeoPackage (geoservices do CAR)."""
+    import zipfile
+    if not os.path.exists(z): return False
+    if zipfile.is_zipfile(z): return True
+    with open(z, 'rb') as f: return f.read(16).startswith(b'SQLite format 3')
+def fontes(z):
+    """Caminhos que o pyogrio lê: cada .shp dentro do zip, ou o próprio GeoPackage. Devolve (caminho, encoding)."""
+    import zipfile
+    if zipfile.is_zipfile(z):
+        with zipfile.ZipFile(z) as zf: return [(f'/vsizip/{z}/{i.filename}', 'ISO-8859-1') for i in zf.infolist() if i.filename.lower().endswith('.shp')]
+    return [(z, None)]
