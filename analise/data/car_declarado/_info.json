@@ -1,14 +1,15 @@
 {
  "fonte": "SICAR – base de downloads (temas declarados), PR",
+ "complemento": "APP total e APP em área antropizada/consolidada/vegetação: base de 01/11/2026",
  "baixado_em": "2026-12-05",
  "temas": [
-  "Area com Declividade entre 25 e 45",
-  "Area Pantaneira",
+  "Area de Uso Restrito para declividade de 25 a 45 graus",
+  "Area de Uso Restrito para regioes pantaneiras",
   "Area de Pousio",
-  "Area de Infraestrutura Publica",
-  "Area de Utilidade Publica",
-  "Reservatorio de Energia",
-  "Area do Entorno de Reservatorio de Energia",
+  "Infraestrutura Publica",
+  "Utilidade Publica",
+  "Reservatorio para Abastecimento ou Geracao de Energia",
+  "Entorno de Reservatorio para Abastecimento ou Geracao de Energia",
   "Area de Servidao Administrativa Total",
   "Reserva Legal Proposta",
   "Reserva Legal Averbada",
@@ -55,21 +56,26 @@
   "Area com altitude superior a 1.800 metros",
   "Area de Preservacao Permanente de Banhado",
   "Banhado",
-  "APP Reservatorio de geracao de energia eletrica construido ate 24/08/2001"
+  "APP Reservatorio de geracao de energia eletrica construido ate 24/08/2001",
+  "Area de Preservacao Permanente em area de Vegetacao Nativa",
+  "APP Total",
+  "Area de Preservacao Permanente em area antropizada nao declarada como area consolidada",
+  "APP segundo art. 61-A da Lei n 12.651/2012",
+  "Area de Preservacao Permanente em area consolidada"
  ],
  "feicoes": {
   "USO_RESTRITO": {
-   "Area com Declividade entre 25 e 45": 4121,
-   "Area Pantaneira": 300
+   "Area de Uso Restrito para declividade de 25 a 45 graus": 4121,
+   "Area de Uso Restrito para regioes pantaneiras": 300
   },
   "AREA_POUSIO": {
    "Area de Pousio": 14415
   },
   "SERVIDAO_ADMINISTRATIVA": {
-   "Area de Infraestrutura Publica": 61246,
-   "Area de Utilidade Publica": 95298,
-   "Reservatorio de Energia": 437,
-   "Area do Entorno de Reservatorio de Energia": 579,
+   "Infraestrutura Publica": 61246,
+   "Utilidade Publica": 95298,
+   "Reservatorio para Abastecimento ou Geracao de Energia": 437,
+   "Entorno de Reservatorio para Abastecimento ou Geracao de Energia": 579,
    "Area de Servidao Administrativa Total": 150569
   },
   "RESERVA_LEGAL": {
@@ -127,6 +133,13 @@
    "Area de Preservacao Permanente de Banhado": 21034,
    "Banhado": 9645,
    "APP Reservatorio de geracao de energia eletrica construido ate 24/08/2001": 1363
+  },
+  "APPS_ANTERIOR": {
+   "Area de Preservacao Permanente em area de Vegetacao Nativa": 459119,
+   "APP Total": 388521,
+   "Area de Preservacao Permanente em area antropizada nao declarada como area consolidada": 289988,
+   "APP segundo art. 61-A da Lei n 12.651/2012": 161077,
+   "Area de Preservacao Permanente em area consolidada": 127644
   }
  },
  "municipios": 399
