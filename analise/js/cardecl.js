@@ -1,7 +1,10 @@
 // ---------- CAR declarado (base temática do SICAR) × verificado por satélite e bases públicas ----------
 // Dados: data/car_declarado/<cód. IBGE>.json  {temas: [...], imoveis: {"PR-...": [[i_tema, área_ha, nº_feições], ...]}}
+let CD_INFO = null;   // data da base temática do SICAR (e complemento de temas calculados)
+const cdBaseTxt = () => { const i = CD_INFO || {}, d = (i.baixado_em || '').split('-').reverse().join('/'); return `${d ? `base de ${d}` : 'base mais recente processada'}${i.complemento ? `; ${i.complemento.replace('base de 01/11/2026', 'base de 01/11/2026 (não publicados na base nova)')}` : ''}`; };
 async function cdDeclarado(nome) {
     const m = /^PR-(\d{7})-/.exec(nome || ''); if (!m) return null;
+    if (!CD_INFO) CD_INFO = await rxJSON('data/car_declarado/_info.json').catch(() => ({}));
     const d = await rxJSON(`data/car_declarado/${m[1]}.json`).catch(() => null);
     if (!d || !d.imoveis) return null;
     const l = d.imoveis[nome] || [];   // imóvel ausente da base temática = nenhum tema georreferenciado declarado
@@ -74,7 +77,7 @@ function cdQuadroHtml(u, cls = 'dk') {
     const L = cdComparar(u); if (!L.length) return '';
     const cor = { ok: 'bom', at: 'at', no: 'def', na: '' };
     return `<table class="${cls}"><tr><th>Tema</th><th>Declarado no CAR</th><th>Verificado</th><th>Análise automática</th></tr>${L.map(l => `<tr><td>${esc(l.rot)}</td><td>${esc(l.decl)}</td><td>${esc(l.ver)}</td><td class="${cor[l.st]}">${esc(l.txt)}</td></tr>`).join('')}</table>
-      <p class="hint">Declarado: base de downloads do SICAR (temas do CAR, Paraná, ${esc((u.declInfo || {}).baixado_em || '2026')}). Verificado: cobertura por satélite, hidrografia FBDS (escala 1:25.000) e espelhos d'água da ANA.</p>`;
+      <p class="hint">Declarado: temas do CAR publicados pelo SICAR (Paraná, ${esc(cdBaseTxt())}). Verificado: cobertura por satélite, hidrografia FBDS (escala 1:25.000) e espelhos d'água da ANA.</p>`;
 }
 function cdChecklist(u) {
     const L = cdComparar(u).filter(l => l.st !== 'na'); if (!L.length) return null;
@@ -247,7 +250,7 @@ function cdResumoTabela(u) {
     return `<table class="rx-tab"><tr><th>Tipo</th><th>Subfeição declarada</th><th style="text-align:right">Área (ha)</th><th style="text-align:right">Feições</th><th style="text-align:right">% do imóvel</th></tr>
       <tr><td>Área do imóvel</td><td>Perímetro do CAR (área calculada)</td><td style="text-align:right">${rxF(area, 2)}</td><td style="text-align:right">1</td><td style="text-align:right">100,00%</td></tr>
       ${L.map(l => `<tr><td>${esc(l.tipo)}</td><td>${esc(l.nome)}</td><td style="text-align:right">${l.hid ? '–' : rxF(l.v.ha, 2)}</td><td style="text-align:right">${l.v.n}</td><td style="text-align:right">${l.hid ? '–' : rxF(l.v.ha / area * 100, 2) + '%'}</td></tr>`).join('')}</table>
-      <p class="hint">Áreas como declaradas no SICAR (base de downloads do Paraná). Hidrografia é declarada como linhas e polígonos, sem área no cadastro.</p>`;
+      <p class="hint">Áreas como declaradas no SICAR (Paraná, ${esc(cdBaseTxt())}). Hidrografia é declarada como linhas e polígonos, sem área no cadastro.</p>`;
 }
 function cdConsideracoes(u) {
     const D = u.decl, rows = cdComparar(u), area = u.area, X = u.cdX || {};
