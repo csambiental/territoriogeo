@@ -18,6 +18,8 @@ ARQ = {
     'HIDROGRAFIA': '1j_9y2iGqkdElmxX4aAU7avHCUI5jfGxn',
     'APPS': '18KF8eLSKrc7aN7TMyCgCodDG-o6D4o30',
 }
+import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids
+ARQ = _ids(ARQ)   # pasta nova do Drive (PASTA_CAR) substitui os ids padrão
 # só os temas usados nos mapas (os subtipos de APP ficam de fora, exceto os que viram apontamento)
 MANTER = re.compile(r"^(APP Total|Area de Preservacao Permanente a Recompor|Area de Preservacao Permanente de Nascentes|Area de Preservacao Permanente em area antropizada"
                     r"|Area Consolidada|Remanescente de Vegetacao Nativa|Reserva Legal|Area de Servidao Administrativa Total|Area de Uso Restrito|Area de Pousio"
@@ -111,6 +113,6 @@ for nome_arq in sorted(os.listdir(TMP)):
         s = json.dumps({'temas': temas, 'i': d}, ensure_ascii=False, separators=(',', ':'))
         open(f'{OUT}/{mun}/{h}.json', 'w').write(s); total += len(s)
     os.remove(f'{TMP}/{nome_arq}'); del grupos
-json.dump({'fonte': 'SICAR – base de downloads (temas declarados), PR', 'baixado_em': '2026-11-24', 'temas': temas, 'feicoes': resumo,
+json.dump({'fonte': 'SICAR – base de downloads (temas declarados), PR', 'baixado_em': time.strftime('%Y-%m-%d'), 'temas': temas, 'feicoes': resumo,
            'municipios': muns, 'bytes': total}, open(f'{OUT}/_info.json', 'w'), ensure_ascii=False, indent=1)
 print('municípios', muns, 'tamanho total', round(total / 1e6), 'MB')
