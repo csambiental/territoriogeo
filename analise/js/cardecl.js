@@ -4,7 +4,7 @@ let CD_INFO = null;   // data da base temática do SICAR (e complemento de temas
 const cdBaseTxt = () => { const i = CD_INFO || {}, d = (i.baixado_em || '').split('-').reverse().join('/'); return `${d ? `base de ${d}` : 'base mais recente processada'}${i.complemento ? `; ${i.complemento.replace('base de 01/11/2026', 'base de 01/11/2026 (não publicados na base nova)')}` : ''}`; };
 async function cdDeclarado(nome) {
     const m = /^PR-(\d{7})-/.exec(nome || ''); if (!m) return null;
-    if (!CD_INFO) CD_INFO = await rxJSON('data/car_declarado/_info.json').catch(() => ({}));
+    if (!CD_INFO) CD_INFO = await rxJSON('data/car_declarado/info.json').catch(() => ({}));
     const d = await rxJSON(`data/car_declarado/${m[1]}.json`).catch(() => null);
     if (!d || !d.imoveis) return null;
     const l = d.imoveis[nome] || [];   // imóvel ausente da base temática = nenhum tema georreferenciado declarado

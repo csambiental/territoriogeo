@@ -65,5 +65,5 @@ for mun, imv in acum.items():
     json.dump({'temas': temas, 'imoveis': {c: [[i, round(v[0], 4), v[1]] for i, v in sorted(d.items())] for c, d in imv.items()}},
               open(f'{OUT}/{mun}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'fonte': 'SICAR – base de downloads (temas declarados), PR', 'complemento': 'APP total e APP em área antropizada/consolidada/vegetação: base de 01/11/2026' if 'APPS_ANTERIOR' in ARQ else '', 'baixado_em': os.environ.get('DATA_BASE') or time.strftime('%Y-%m-%d'), 'temas': temas, 'feicoes': resumo,
-           'municipios': len(acum)}, open(f'{OUT}/_info.json', 'w'), ensure_ascii=False, indent=1)
+           'municipios': len(acum)}, open(f'{OUT}/info.json', 'w'), ensure_ascii=False, indent=1)
 print('municípios', len(acum), 'temas', temas)
