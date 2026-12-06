@@ -1,5 +1,7 @@
 name: Análise rural – processar municípios
 on:
+  schedule:
+    - cron: '41 5 * * *'   # todo dia: atualiza os 3 municípios com a base mais antiga (CAR, SIGEF, licenças, outorgas…)
   workflow_dispatch:
     inputs:
       municipios: { description: 'Municípios do PR (nomes ou códigos IBGE, separados por ;)', required: true }
@@ -21,6 +23,10 @@ jobs:
         env: { ETAPAS_IN: '${{ github.event.inputs.etapas }}', MUNS: '${{ github.event.inputs.municipios }}' }
         run: |
           mkdir -p data/_diag
+          if [ -z "$MUNS" ]; then
+            MUNS=$(python3 -c "import json;d=json.load(open('data/municipios.json'));L=d if isinstance(d,list) else d.get('municipios',[]);print(';'.join(str(m['codigo']) for m in sorted(L,key=lambda m:m.get('atualizado_em',''))[:3]))")
+            echo "Atualização automática: $MUNS"
+          fi
           IFS=';' read -ra LISTA <<< "$MUNS"
           for m in "${LISTA[@]}"; do
             if [ -n "$ETAPAS_IN" ]; then export ETAPAS="$ETAPAS_IN"; fi
@@ -29,4 +35,4 @@ jobs:
       - if: always()
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analise/data; git commit -q -m "Análise rural: ${{ github.event.inputs.municipios }}" || true; git pull -q --rebase origin main || true; git push
+          git add analise/data; git commit -q -m "Análise rural: ${{ github.event.inputs.municipios || 'atualização automática' }}" || true; git pull -q --rebase origin main || true; git push

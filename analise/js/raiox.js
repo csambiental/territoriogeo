@@ -196,6 +196,7 @@ function rxNecessidades(p, r, area, uso) {
     const sit = p.situacao || '', mf = rxNum(p['Módulos fiscais']), hoje = new Date(), em12m = new Date(hoje.getTime() + 365 * 864e5);
     // CAR
     if (sit === 'Analisado – regularização ambiental pendente') add(1, 'CAR / PRA', 'CAR analisado com regularização ambiental pendente', 'Adesão ao Programa de Regularização Ambiental (PRA) e termo de compromisso com o órgão ambiental');
+    else if (sit === 'Aguardando análise' && /após revisão|atendimento da notifica/i.test(p['Condição'] || '')) add(3, 'CAR', 'Notificação do SICAR já respondida; o CAR aguarda nova análise do órgão', 'Acompanhar a nova análise no SICAR e guardar o protocolo da resposta');
     else if (sit === 'Analisado – notificação pendente') add(1, 'CAR', 'Notificação do órgão no SICAR sem resposta', 'Responder a notificação do SICAR (ajustes de perímetro, APP, Reserva Legal ou documentos)');
     else if (sit === 'Aguardando análise' || sit === 'Em análise') add(3, 'CAR', `CAR ${sit.toLowerCase()}`, 'Revisar o CAR antes da análise do órgão (perímetro, APP, Reserva Legal, uso consolidado) e retificar se necessário');
     // embargos e alertas
@@ -275,14 +276,58 @@ function rxResumoHtml(N) {
         <p class="hint">Lista indicativa para orientar o orçamento de adequação ambiental e fundiária. Itens e quantidades devem ser confirmados em vistoria.</p>`;
 }
 
+// ---------- CAR conferido ao vivo no SICAR no momento do Raio-X (situação, condição, área e perímetro) ----------
+function rxSituacaoCar(cond, status) {
+    const c = String(cond || '').toLowerCase();
+    if (status === 'CA' || c.startsWith('cancel')) return 'Cancelado';
+    if (c.startsWith('analisado, em conformidade')) return 'Analisado – em conformidade';
+    if (c.includes('aguardando regulariza') || c.includes('regularização ambiental pendente')) return 'Analisado – regularização ambiental pendente';
+    if (c.startsWith('analisado') && c.includes('notifica')) return 'Analisado – notificação pendente';
+    if (c.startsWith('em an')) return 'Em análise';
+    return 'Aguardando análise';
+}
+async function rxCarAoVivo(cod) {
+    const q = new URLSearchParams({ service: 'WFS', version: '1.0.0', request: 'GetFeature', typeName: 'sicar:sicar_imoveis_pr', outputFormat: 'application/json', srsName: 'EPSG:4326', CQL_FILTER: `cod_imovel='${String(cod).replace(/'/g, '')}'` });
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+    try { const r = await fetch('https://geoserver.car.gov.br/geoserver/sicar/wfs?' + q, { signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return ((await r.json()).features || [])[0] || false; }
+    finally { clearTimeout(t); }
+}
+const RX_CARST = { AT: 'Ativo', PE: 'Pendente', SU: 'Suspenso', CA: 'Cancelado' };
+async function rxConferirCar(alvo, baseData) {
+    const info = { em: new Date(), base: baseData || '', ok: false, mudou: [] };
+    let v; try { v = await rxCarAoVivo(alvo.properties.nome); } catch (e) { info.erro = 'SICAR fora do ar ou sem resposta'; return { alvo, info }; }
+    if (v === false) { info.erro = 'imóvel não encontrado no SICAR (pode ter sido cancelado, retificado com novo código ou excluído)'; return { alvo, info }; }
+    info.ok = true;
+    const vp = v.properties, p = alvo.properties, novo = { ...p };
+    const sit = rxSituacaoCar(vp.condicao, vp.status_imovel), st = RX_CARST[vp.status_imovel] || vp.status_imovel || '', haN = Number(vp.area || 0);
+    if (sit !== p.situacao) info.mudou.push(`situação: ${p.situacao || '–'} → ${sit}`);
+    if ((vp.condicao || '') !== (p['Condição'] || '')) info.mudou.push(`condição: “${vp.condicao || '–'}”`);
+    if (st && st !== p['Status do CAR']) info.mudou.push(`status: ${p['Status do CAR'] || '–'} → ${st}`);
+    Object.assign(novo, { situacao: sit, 'Condição': vp.condicao || '', 'Status do CAR': st, 'Área (ha)': rxF(haN, 2), 'Módulos fiscais': rxF(Number(vp.m_fiscal || 0), 2) });
+    const dt = (vp.dat_criacao || '').slice(0, 10).split('-').reverse().join('/'); if (dt) novo['Data de cadastro/atualização'] = dt;
+    let geo = alvo.geometry;
+    if (v.geometry) {
+        const nf = { type: 'Feature', geometry: v.geometry, properties: {} }, a1 = rxHa(alvo), a2 = rxHa(nf), i = rxInter(alvo, nf), hi = i ? rxHa(i) : 0;
+        const dif = a1 + a2 - 2 * hi;
+        if (dif > Math.max(0.05, 0.01 * a1)) { info.mudou.push(`perímetro: ${rxF(dif, 2)} ha de diferença em relação à base (área ${rxF(a1, 2)} → ${rxF(a2, 2)} ha) – usado o perímetro atual`); info.perimetro = true; }
+        geo = v.geometry;
+    }
+    return { alvo: { type: 'Feature', geometry: geo, properties: novo }, info };
+}
 async function analisarImovel(nome, alvoCustom) {
     const dlg = document.getElementById('raioxDialog'), corpo = document.getElementById('raioxCorpo');
     corpo.innerHTML = '<p class="hint">Cruzando o imóvel com as camadas do mapa…</p>'; dlg.showModal();
     try {
         const C = dadosGerais.raiox || {};
         const cars = (camadasData.imoveis || (await rxJSON(C.car))).features;
-        const alvo = alvoCustom || cars.find(f => f.properties.nome === nome);
+        let alvo = alvoCustom || cars.find(f => f.properties.nome === nome);
         if (!alvo) { corpo.innerHTML = '<p>Imóvel não encontrado.</p>'; return; }
+        let carVivo = null;
+        if (!alvoCustom && !alvo.properties.ficticio) {
+            corpo.innerHTML = '<p class="hint">Conferindo a situação e o perímetro atuais do CAR no SICAR…</p>';
+            const cv = await rxConferirCar(alvo, dadosGerais.atualizado_em || ''); alvo = cv.alvo; carVivo = cv.info;
+            corpo.innerHTML = '<p class="hint">Cruzando o imóvel com as camadas do mapa…</p>';
+        }
         // área desenhada ou importada: sem dados do CAR; o uso do solo é calculado na hora
         const p = alvoCustom ? { nome: alvo.properties.nome || 'Área informada', situacao: '', 'Status do CAR': 'Área sem CAR (desenhada ou importada)', Tipo: '' } : alvo.properties, area = rxHa(alvo);
         if (alvoCustom) nome = p.nome;
@@ -325,7 +370,7 @@ async function analisarImovel(nome, alvoCustom) {
             ucSob: ucA ? rxSobreposicoes(alvo, ucA.features, 0.0001) : null,
             mbac: mbac.features.filter(m => rxCaixasCruzam(turf.bbox(m), turf.bbox(alvo)) && turf.booleanPointInPolygon(turf.pointOnFeature(alvo), m)).map(m => m.properties.nome || m.properties.rio).slice(0, 1)
         };
-        rxJuntarSitios(r); r.areaHa = area;
+        rxJuntarSitios(r); r.areaHa = area; r.carVivo = carVivo;
         if (!p.ficticio) rxAplicarTitulares(r, licLista);
         const uso = usoArea ? usoArea.uso : Object.keys(p).filter(k => /^(MapBiomas|Uso do solo) \d{4} – /.test(k)).map(k => [k.replace(/^(MapBiomas|Uso do solo) \d{4} – /, '').replace(' (%)', ''), rxNum(p[k])]).sort((a, b) => b[1] - a[1]);
         const pend = Object.keys(p).filter(k => /^Pendência \d+$/.test(k)).map(k => p[k]).filter(t => !/Comunidade tradicional|Unidade de conserva|georreferenciamento|SIGEF|Embargo|Alerta|arqueol|minera|risco geol/i.test(t));
@@ -945,7 +990,7 @@ function rxRelatorioHtml(u, F) {
 
 ${sec('Detalhes do imóvel', 'Informações cadastrais e localização', `
   <div class="cds">${card('CAR', `<span class="mono">${esc(u.nome)}</span>`, '', 'l2')}${card('Status do CAR', esc(p['Status do CAR'] || '–'))}
-  ${card('Condição', esc(p.situacao || p['Condição'] || '–'), '', 'l2')}${card('Cadastro / atualização', esc(p['Data de cadastro/atualização'] || '–'))}
+  ${card('Condição', esc(p.situacao || p['Condição'] || '–'), (() => { const v = u.r.carVivo; if (!v) return ''; const d = v.em.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }); return v.ok ? `conferido no SICAR em ${d}${v.mudou.length ? ' – ATUALIZADO' : ''}` : `não conferido ao vivo (${v.erro}); base de ${v.base.split('-').reverse().join('/')}`; })(), 'l2')}${card('Cadastro / atualização', esc(p['Data de cadastro/atualização'] || '–'))}
   ${card('Área calculada', `${rxF(area)} ha`, decl ? `declarada: ${rxF(decl)} ha` : '')}${card('Módulos fiscais', esc(p['Módulos fiscais'] || '–'), esc(p.Porte || ''))}${card('Tipo', esc(p.Tipo || '–'))}
   ${card('Município', esc(mun))}${card('Microbacia', esc(r.mbac[0] || '–'), '', 'l2')}</div>
   ${F.foto ? `<img class="mapa" src="${F.foto}" alt="Localização"><div class="leg">Perímetro do imóvel (vermelho) sobre imagem de satélite (Esri World Imagery).</div>` : ''}`)}
@@ -964,7 +1009,7 @@ ${sec('Cobertura do solo e relevo', 'Declarado no CAR × medido por satélite', 
    <tr><td>Reserva Legal (mín. 20%)</td><td>${rxF(area * .2, 1)} ha</td><td>${pv === null ? '–' : rxF(pv / 100 * area, 1) + ' ha de vegetação'}</td><td class="${pv !== null && pv < 20 ? 'def' : 'bom'}">${pv === null ? '–' : pv < 20 ? `Déficit: ${rxF((20 - pv) / 100 * area, 1)} ha` : 'Atende'}</td></tr>
    <tr><td>Sobreposição com outros CAR</td><td>0 ha</td><td>${rxF(r.car.reduce((a, x) => a + x.ha, 0))} ha</td><td class="${r.car[0] && r.car[0].ha >= Math.max(1, area * .02) ? 'def' : 'bom'}">${r.car[0] && r.car[0].ha >= Math.max(1, area * .02) ? 'Sobreposição relevante' : 'Só ajustes de divisa'}</td></tr></table>
   <div class="duas"><div><h4>Uso e cobertura do solo (${u.B.usoFonte})</h4>${barras(uso, corUso)}</div><div><h4>Declividade (classes Embrapa)</h4>${barras(r.decl.filter(d => d.pct >= .05).map(d => [d.nome, d.pct]), corDecl)}</div></div>
-  ${(() => { const ob = [...(u.pend || []), ...(window.RX_NOTAS || []).map(n => n.a)]; return ob.length ? `<h4>Observações do cadastro</h4>${ob.map(t => `<div class="obs">${esc(t)}</div>`).join('')}` : ''; })()}`)}
+  ${(() => { const cv = u.r.carVivo, ob = [...(cv && cv.ok && cv.mudou.length ? [`CAR atualizado no SICAR desde a base do mapa (${(cv.base || '').split('-').reverse().join('/')}): ${cv.mudou.join('; ')}. O relatório usa os dados atuais.`] : []), ...(u.pend || []).filter(t => !(cv && cv.ok && /^CAR analisado/.test(t))), ...(window.RX_NOTAS || []).map(n => n.a)]; return ob.length ? `<h4>Observações do cadastro</h4>${ob.map(t => `<div class="obs">${esc(t)}</div>`).join('')}` : ''; })()}`)}
 
 ${typeof cdSecoesHtml === 'function' ? cdSecoesHtml(u, F.cd, sec, F.foto) : ''}
 

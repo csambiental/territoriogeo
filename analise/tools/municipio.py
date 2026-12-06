@@ -886,7 +886,9 @@ def config():
     est = json.load(open(f'{D}/mapbiomas_estatisticas.json')) if os.path.exists(f'{D}/mapbiomas_estatisticas.json') else {'grupos': []}
     c['cliente'] = {'nome': f'Análise Rural – {NOME}/PR', 'subtitulo': 'Imóveis rurais, restrições e Raio-X do imóvel · CS Consultoria Ambiental', 'selo': 'Uso interno',
                     'centro': [MUN.centroid.x, MUN.centroid.y], 'zoom': 10.5}
-    c['atualizado_em'] = datetime.date.today().isoformat()
+    # data da base = dia em que o CAR foi baixado; rodadas só de pendências/config mantêm a data anterior
+    ant = next((m.get('atualizado_em') for m in (json.load(open('data/municipios.json')) if os.path.exists('data/municipios.json') else []) if str(m.get('codigo')) == str(COD)), None)
+    c['atualizado_em'] = datetime.date.today().isoformat() if ('car' in [e.strip() for e in ETAPAS] or not ant) else ant
     try: c['cliente']['selo'] = json.load(open(f'{D}/config.json'))['cliente'].get('selo', c['cliente'].get('selo'))  # mantém o selo escolhido
     except Exception: pass
     c['resumo'] = [{'valor': f'{len(ativos):,}'.replace(',', '.'), 'rotulo': 'imóveis rurais ativos no CAR'},
