@@ -780,7 +780,8 @@ document.addEventListener('DOMContentLoaded', () => {
 const rxReais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 function rxOrcamento(N, u) {
     const P = window.RX_PRECOS; if (!P || !Array.isArray(P.servicos)) return null;
-    const S = P.servicos.map(x => ({ ...x, re: new RegExp((x.temas || []).join('|') || '^$', 'i') }));
+    const fora = new Set((window.RX_ORC_EXCLUIR || []).map(String));   // serviços já contratados (ex.: diag) não entram no orçamento
+    const S = P.servicos.filter(x => !fora.has(x.id)).map(x => ({ ...x, re: new RegExp((x.temas || []).join('|') || '^$', 'i') }));
     const itens = new Map();
     N.forEach((n, i) => {
         // serviço principal pelo tema; serviços marcados "tambem_achado" entram também pelo texto do achado (ex.: APP a recompor → PRAD)
