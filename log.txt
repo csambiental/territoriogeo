@@ -1,0 +1,13 @@
+/home/runner/work/territoriogeo/territoriogeo/tools/sondagem_gpkg_car.py:4: UserWarning: More than one layer found in 'ur.gpkg': 'USO_RESTRITO' (default), 'DICIONARIO'. Specify layer parameter to avoid this warning.
+  print(pyogrio.list_layers(z)); inf = pyogrio.read_info(z); print(inf['fields'], inf['features'], inf['crs'], inf['geometry_type'], inf.get('encoding'))
+[['USO_RESTRITO' 'MultiPolygon']
+ ['DICIONARIO' None]]
+['cod_imovel' 'cod_estado' 'municipio' 'nom_tema' 'des_condic'
+ 'ind_status' 'num_area'] 4421 EPSG:4326 MultiPolygon UTF-8
+Traceback (most recent call last):
+  File "/home/runner/work/territoriogeo/territoriogeo/tools/sondagem_gpkg_car.py", line 5, in <module>
+    df = pyogrio.read_dataframe(z, max_features=3); print(df.drop(columns='geometry').to_dict('records'))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.12/site-packages/pyogrio/geopandas.py", line 361, in read_dataframe
+    raise ImportError("geopandas is required to use pyogrio.read_dataframe()")
+ImportError: geopandas is required to use pyogrio.read_dataframe()
