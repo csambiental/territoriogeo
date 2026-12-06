@@ -15,7 +15,7 @@ ARQ = {  # tema do SICAR → id do arquivo no Drive (pasta "TESTE - BASE CAR 24-
     'HIDROGRAFIA': '1j_9y2iGqkdElmxX4aAU7avHCUI5jfGxn',
     'APPS': '18KF8eLSKrc7aN7TMyCgCodDG-o6D4o30',
 }
-import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids, valido as _valido, fontes as _fontes
+import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids, valido as _valido, fontes as _fontes, sem_acento as _sa
 ARQ = _ids(ARQ)   # pasta nova do Drive (PASTA_CAR) substitui os ids padrão
 OUT = 'data/car_declarado'; os.makedirs(OUT, exist_ok=True)
 temas = []; ti = {}
@@ -42,6 +42,7 @@ for nome, fid in ARQ.items():
         cod = col.get('cod_imovel'); tem = col.get('nom_tema'); area = col.get('num_area')
         if cod is None: continue
         if tem is None: tem = [None] * len(cod)
+        tem = [_sa(t) for t in tem]
         if area is None: area = [0] * len(cod)
         for c, t, a in zip(cod, tem, area):
             m = re.match(r'^\s*PR-?(\d{7})', str(c or ''), re.I)
@@ -62,6 +63,6 @@ for nome, fid in ARQ.items():
 for mun, imv in acum.items():
     json.dump({'temas': temas, 'imoveis': {c: [[i, round(v[0], 4), v[1]] for i, v in sorted(d.items())] for c, d in imv.items()}},
               open(f'{OUT}/{mun}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-json.dump({'fonte': 'SICAR – base de downloads (temas declarados), PR', 'baixado_em': time.strftime('%Y-%m-%d'), 'temas': temas, 'feicoes': resumo,
+json.dump({'fonte': 'SICAR – base de downloads (temas declarados), PR', 'baixado_em': os.environ.get('DATA_BASE') or time.strftime('%Y-%m-%d'), 'temas': temas, 'feicoes': resumo,
            'municipios': len(acum)}, open(f'{OUT}/_info.json', 'w'), ensure_ascii=False, indent=1)
 print('municípios', len(acum), 'temas', temas)

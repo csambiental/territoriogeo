@@ -32,3 +32,8 @@ def fontes(z):
     if zipfile.is_zipfile(z):
         with zipfile.ZipFile(z) as zf: return [(f'/vsizip/{z}/{i.filename}', 'ISO-8859-1') for i in zf.infolist() if i.filename.lower().endswith('.shp')]
     return [(z, None)]
+
+def sem_acento(t):
+    """Temas do GeoPackage vêm acentuados (UTF-8); a base antiga vinha sem acento – padroniza para a forma antiga."""
+    import unicodedata
+    return None if t is None else unicodedata.normalize('NFD', str(t)).encode('ascii', 'ignore').decode()
