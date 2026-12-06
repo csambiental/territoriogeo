@@ -13,7 +13,7 @@ def ids(padrao):
     out = {}
     for f in lst:
         nome = os.path.basename(getattr(f, 'path', '') or getattr(f, 'local_path', '')).upper()
-        if not nome.endswith('.ZIP'): continue
+        if not (nome.endswith('.ZIP') or nome.endswith('.GPKG')): continue   # ignora cópias incompletas (ex.: .gpkg-2)
         for t, rx in CHAVE.items():
             if t not in out and re.search(rx, nome): out[t] = f.id; print('  pasta:', t, '←', nome, flush=True); break
     falta = [t for t in TEMAS if t not in out]
