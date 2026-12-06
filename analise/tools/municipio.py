@@ -81,10 +81,15 @@ MINX, MINY, MAXX, MAXY = MUN.bounds
 HA = lambda g: g.area * (111320 * np.cos(np.radians(MUN.centroid.y))) * 110574 / 1e4
 
 # ---------- 1) CAR (SICAR, WFS público) ----------
-SIT = [('cancel', 'Cancelado'), ('conformidade', 'Analisado – em conformidade'), ('regular', 'Analisado – em conformidade'),
-       ('notifica', 'Analisado – notificação pendente'), ('pendente', 'Analisado – regularização ambiental pendente'),
-       ('regulariza', 'Analisado – regularização ambiental pendente'), ('em análise', 'Em análise'), ('em analise', 'Em análise'),
-       ('aguardando', 'Aguardando análise')]
+def situacao_car(cond, status=''):
+    """Condição do SICAR → situação usada nos mapas e no Raio-X (texto exato do SICAR; a ordem importa)."""
+    c = (cond or '').lower()
+    if status == 'CA' or c.startswith('cancel'): return 'Cancelado'
+    if c.startswith('analisado, em conformidade'): return 'Analisado – em conformidade'
+    if 'aguardando regulariza' in c or 'regularização ambiental pendente' in c: return 'Analisado – regularização ambiental pendente'
+    if c.startswith('analisado') and 'notifica' in c: return 'Analisado – notificação pendente'
+    if c.startswith('em an'): return 'Em análise'
+    return 'Aguardando análise'   # inclui "Aguardando análise, após revisão ou atendimento da notificação"
 STATUS = {'AT': 'Ativo', 'PE': 'Pendente', 'SU': 'Suspenso', 'CA': 'Cancelado'}
 TIPO = {'IRU': 'Imóvel rural', 'AST': 'Assentamento', 'PCT': 'Povos e comunidades tradicionais'}
 @etapa('CAR')
@@ -98,7 +103,7 @@ def car():
     for f in feats:
         p = f['properties']; g = shape(f['geometry']).buffer(0)
         cond = p.get('condicao') or ''
-        sit = 'Cancelado' if p.get('status_imovel') == 'CA' else next((v for k, v in SIT if k in cond.lower()), 'Aguardando análise')
+        sit = situacao_car(cond, p.get('status_imovel'))
         mf = p.get('m_fiscal') or 0
         dt = (p.get('dat_criacao') or '')[:10]
         out.append({'type': 'Feature', 'geometry': mapping(g.simplify(0.00001, preserve_topology=True)), 'properties': {
