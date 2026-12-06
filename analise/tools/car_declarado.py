@@ -15,7 +15,7 @@ ARQ = {  # tema do SICAR → id do arquivo no Drive (pasta "TESTE - BASE CAR 24-
     'HIDROGRAFIA': '1j_9y2iGqkdElmxX4aAU7avHCUI5jfGxn',
     'APPS': '18KF8eLSKrc7aN7TMyCgCodDG-o6D4o30',
 }
-import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids, valido as _valido, fontes as _fontes, sem_acento as _sa
+import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids, valido as _valido, fontes as _fontes, sem_acento as _sa, apagar as _apagar
 ARQ = _ids(ARQ)   # pasta nova do Drive (PASTA_CAR) substitui os ids padrão
 OUT = 'data/car_declarado'; os.makedirs(OUT, exist_ok=True)
 temas = []; ti = {}
@@ -33,8 +33,8 @@ for nome, fid in ARQ.items():
     else:
         print('FALHOU download', nome, flush=True); continue
     cont = collections.Counter()
-    for shp, enc in _fontes(z):
-        meta, _, _, campos = raw.read(shp, read_geometry=False, **({'encoding': enc} if enc else {}))
+    for shp, kw in _fontes(z):
+        meta, _, _, campos = raw.read(shp, read_geometry=False, **kw)
         nomes = [str(n).lower() for n in meta['fields']]
         col = {n: campos[i] for i, n in enumerate(nomes)}
         print(f'  {shp}: campos {nomes}, {len(campos[0]) if campos else 0} registros; exemplo',
@@ -57,7 +57,7 @@ for nome, fid in ARQ.items():
             if v: v[0] += a; v[1] += 1
             else: d[i] = [a, 1]
             cont[t] += 1
-    os.remove(z)
+    _apagar(z)
     resumo[nome] = dict(cont)
     print(f'{nome}: {len(shps)} shp, {sum(cont.values())} feições, {time.time() - t0:.0f}s', dict(cont), flush=True)
 for mun, imv in acum.items():

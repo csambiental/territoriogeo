@@ -27,13 +27,22 @@ def valido(z):
     if zipfile.is_zipfile(z): return True
     with open(z, 'rb') as f: return f.read(16).startswith(b'SQLite format 3')
 def fontes(z):
-    """Caminhos que o pyogrio lê: cada .shp dentro do zip, ou o próprio GeoPackage. Devolve (caminho, encoding)."""
+    """Caminhos que o pyogrio lê: o GeoPackage (renomeado para .gpkg, exigência do GDAL) ou cada .shp dentro do zip. Devolve [(caminho, opções do pyogrio)]."""
     import zipfile
-    if zipfile.is_zipfile(z):
-        with zipfile.ZipFile(z) as zf: return [(f'/vsizip/{z}/{i.filename}', 'ISO-8859-1') for i in zf.infolist() if i.filename.lower().endswith('.shp')]
-    return [(z, None)]
+    with open(z, 'rb') as f: sqlite = f.read(16).startswith(b'SQLite format 3')
+    if sqlite:
+        g = os.path.splitext(z)[0] + '.gpkg'
+        if g != z: os.replace(z, g)
+        import pyogrio
+        cam = [str(n) for n, t in pyogrio.list_layers(g) if t]   # camada com geometria (ignora DICIONARIO)
+        return [(g, {'layer': cam[0]} if cam else {})]
+    with zipfile.ZipFile(z) as zf: return [(f'/vsizip/{z}/{i.filename}', {'encoding': 'ISO-8859-1'}) for i in zf.infolist() if i.filename.lower().endswith('.shp')]
 
 def sem_acento(t):
     """Temas do GeoPackage vêm acentuados (UTF-8); a base antiga vinha sem acento – padroniza para a forma antiga."""
     import unicodedata
     return None if t is None else unicodedata.normalize('NFD', str(t)).encode('ascii', 'ignore').decode()
+
+def apagar(z):
+    for c in (z, os.path.splitext(z)[0] + '.gpkg'):
+        if os.path.exists(c): os.remove(c)

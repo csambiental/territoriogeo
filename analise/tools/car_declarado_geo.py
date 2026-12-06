@@ -18,7 +18,7 @@ ARQ = {
     'HIDROGRAFIA': '1j_9y2iGqkdElmxX4aAU7avHCUI5jfGxn',
     'APPS': '18KF8eLSKrc7aN7TMyCgCodDG-o6D4o30',
 }
-import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids, valido as _valido, fontes as _fontes, sem_acento as _sa
+import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids, valido as _valido, fontes as _fontes, sem_acento as _sa, apagar as _apagar
 ARQ = _ids(ARQ)   # pasta nova do Drive (PASTA_CAR) substitui os ids padrão
 # só os temas usados nos mapas (os subtipos de APP ficam de fora, exceto os que viram apontamento)
 MANTER = re.compile(r"^(APP Total|Area de Preservacao Permanente a Recompor|Area de Preservacao Permanente de Nascentes|Area de Preservacao Permanente em area antropizada"
@@ -76,8 +76,7 @@ for nome, fid in ARQ.items():
     else:
         print('FALHOU download', nome, flush=True); continue
     cont = collections.Counter()
-    for shp, enc in _fontes(z):
-        kw = {'encoding': enc} if enc else {}
+    for shp, kw in _fontes(z):
         campos = {str(c).lower(): c for c in pyogrio.read_info(shp, **kw)['fields']}   # GeoPackage pode vir com outra caixa
         if 'cod_imovel' not in campos or 'nom_tema' not in campos: print('  colunas inesperadas', list(campos)[:20], flush=True); continue
         df = pyogrio.read_dataframe(shp, columns=[campos['cod_imovel'], campos['nom_tema']], **kw)
@@ -99,7 +98,7 @@ for nome, fid in ARQ.items():
             cont[t] += 1
         print(f'  {shp}: {len(df)} feições mantidas, {time.time() - t0:.0f}s', flush=True)
         del df, geo, orig
-    os.remove(z)
+    _apagar(z)
     resumo[nome] = dict(cont)
     print(f'{nome}: {sum(cont.values())} feições, {time.time() - t0:.0f}s', dict(cont), flush=True)
 
