@@ -5,14 +5,14 @@
  "area_municipio_ha": 23733.6,
  "car": {
   "imoveis_total": 888,
-  "imoveis_ativos": 865,
-  "area_ativos_ha": 23133.1,
+  "imoveis_ativos": 864,
+  "area_ativos_ha": 23128.3,
   "status": {
-   "Ativo": 865,
-   "Cancelado": 23
+   "Ativo": 864,
+   "Cancelado": 24
   },
   "condicao": {
-   "Aguardando análise": 517,
+   "Aguardando análise": 516,
    "Em análise": 7,
    "Analisado, aguardando atendimento a notificação": 39,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 25,
@@ -21,35 +21,35 @@
    "Aguardando análise, após revisão ou atendimento da notificação": 17
   },
   "porte": {
-   "Pequena (até 4 MF)": 813,
+   "Pequena (até 4 MF)": 812,
    "Média (4 a 15 MF)": 49,
    "Grande (acima de 15 MF)": 3
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 15650.2,
+   "Pequena (até 4 MF)": 15645.3,
    "Média (4 a 15 MF)": 6200.4,
    "Grande (acima de 15 MF)": 1282.5
   },
   "faixa_vegetacao": {
-   "Menos de 5%": 225,
+   "10% a 20%": 205,
+   "Menos de 5%": 224,
    "5% a 10%": 159,
-   "20% ou mais": 269,
-   "Sem informação": 8,
-   "10% a 20%": 204
+   "20% ou mais": 268,
+   "Sem informação": 8
   },
   "pendencia_nivel": {
-   "Atenção": 514,
-   "Prioridade média": 87,
+   "Atenção": 510,
+   "Prioridade média": 91,
    "Prioridade alta": 8,
-   "Sem pendência identificada": 256
+   "Sem pendência identificada": 255
   },
   "georreferenciamento": {
+   "Não localizado no SIGEF": 665,
    "Certificado (≥ 50% da área)": 172,
-   "Não localizado no SIGEF": 666,
    "Parcial": 27
   },
   "possivel_deficit_rl": 31,
-  "atividade_sem_outorga": 3,
+  "atividade_sem_outorga": 7,
   "com_alerta": 2,
   "com_embargo_vigente": 0
  },
@@ -67,24 +67,27 @@
   "situacao": {}
  },
  "outorgas_rurais": {
-  "n": 73,
+  "n": 70,
   "tipo": {
-   "Poço (água subterrânea)": 21,
-   "Captação superficial": 52
+   "Poço (água subterrânea)": 19,
+   "Captação superficial": 51
   }
  },
  "licencas": {
-  "n": 51,
+  "n": 82,
   "tipo": {
-   "Dispensa de licenciamento": 35,
-   "Licença Simplificada": 1,
-   "Licença de Operação": 14,
-   "Licença Prévia / de Instalação": 1
+   "Licença de Operação": 19,
+   "Licença Simplificada": 7,
+   "Dispensa de licenciamento": 47,
+   "Licença Prévia / de Instalação": 5,
+   "Licença por Adesão e Compromisso": 1,
+   "Autorização Ambiental": 3
   },
   "situacao": {
-   "Vigente": 51
+   "Vigente": 79,
+   "Vence em até 6 meses": 3
   },
-  "vencidas_sem_renovacao": 103
+  "vencidas_sem_renovacao": 104
  },
  "mineracao": {
   "n": 1,
@@ -103,7 +106,7 @@
   "imoveis_perto_sitio": 7,
   "comunidades": 0
  },
- "barragens": 1,
+ "barragens": 0,
  "massas_dagua": 12,
  "nascentes": 159,
  "rios_km": 58.3,

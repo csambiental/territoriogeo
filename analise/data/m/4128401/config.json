@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-22",
+ "atualizado_em": "2026-12-06",
  "resumo": [
   {
-   "valor": "865",
+   "valor": "864",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -37,11 +37,11 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 865 imóveis ativos, 23.132 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 864 imóveis ativos, 23.127 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (260)",
-      "pct": 17.24
+      "pct": 17.25
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (25)",
@@ -56,8 +56,8 @@
       "pct": 3.38
      },
      {
-      "rotulo": "Aguardando análise (534)",
-      "pct": 69.26
+      "rotulo": "Aguardando análise (533)",
+      "pct": 69.25
      }
     ]
    },
@@ -461,7 +461,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (51)",
+   "nome": "Licenças ambientais IAT – vigentes (82)",
    "arquivo": "data/m/4128401/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -524,7 +524,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (103)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (104)",
    "arquivo": "data/m/4128401/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -609,7 +609,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (73)",
+   "nome": "Outorgas em imóveis do CAR (70)",
    "arquivo": "data/m/4128401/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -766,7 +766,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (1)",
+   "nome": "Barragens cadastradas – SNISB/IAT (0)",
    "arquivo": "data/m/4128401/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",

@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-06",
  "resumo": [
   {
-   "valor": "968",
+   "valor": "971",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "58,0 mil",
+   "valor": "58,1 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -37,27 +37,27 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 968 imóveis ativos, 57.978 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 971 imóveis ativos, 58.072 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (304)",
-      "pct": 8.2
+      "rotulo": "Analisado – em conformidade (303)",
+      "pct": 8.17
      },
      {
-      "rotulo": "Analisado – regularização ambiental pendente (55)",
-      "pct": 8.78
+      "rotulo": "Analisado – regularização ambiental pendente (54)",
+      "pct": 8.74
      },
      {
-      "rotulo": "Analisado – notificação pendente (78)",
-      "pct": 21.66
+      "rotulo": "Analisado – notificação pendente (76)",
+      "pct": 20.09
      },
      {
-      "rotulo": "Em análise (23)",
-      "pct": 14.73
+      "rotulo": "Em análise (27)",
+      "pct": 17.36
      },
      {
-      "rotulo": "Aguardando análise (508)",
-      "pct": 46.63
+      "rotulo": "Aguardando análise (511)",
+      "pct": 45.64
      }
     ]
    },
@@ -465,7 +465,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (190)",
+   "nome": "Licenças ambientais IAT – vigentes (257)",
    "arquivo": "data/m/4106407/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -528,7 +528,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (336)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (337)",
    "arquivo": "data/m/4106407/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -613,7 +613,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (53)",
+   "nome": "Outorgas em imóveis do CAR (52)",
    "arquivo": "data/m/4106407/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -671,7 +671,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (19)",
+   "nome": "Outorgas fora do CAR (20)",
    "arquivo": "data/m/4106407/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },
@@ -770,7 +770,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (35)",
+   "nome": "Barragens cadastradas – SNISB/IAT (28)",
    "arquivo": "data/m/4106407/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",

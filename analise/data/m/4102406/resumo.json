@@ -8,13 +8,13 @@
   "imoveis_ativos": 1607,
   "area_ativos_ha": 44192.3,
   "status": {
-   "Ativo": 1603,
-   "Pendente": 4,
+   "Ativo": 1601,
+   "Pendente": 6,
    "Cancelado": 28
   },
   "condicao": {
-   "Aguardando análise": 874,
-   "Em análise": 20,
+   "Aguardando análise": 872,
+   "Em análise": 22,
    "Analisado, aguardando atendimento a notificação": 125,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 36,
    "Analisado, em conformidade com a Lei nº 12.651/2012": 523,
@@ -32,25 +32,25 @@
    "Média (4 a 15 MF)": 10551.4
   },
   "faixa_vegetacao": {
+   "5% a 10%": 258,
    "Sem informação": 17,
-   "Menos de 5%": 858,
-   "5% a 10%": 256,
-   "10% a 20%": 277,
+   "Menos de 5%": 857,
+   "10% a 20%": 276,
    "20% ou mais": 199
   },
   "pendencia_nivel": {
-   "Atenção": 991,
+   "Atenção": 987,
    "Prioridade alta": 44,
-   "Prioridade média": 194,
-   "Sem pendência identificada": 378
+   "Prioridade média": 199,
+   "Sem pendência identificada": 377
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 224,
    "Não localizado no SIGEF": 1332,
+   "Certificado (≥ 50% da área)": 224,
    "Parcial": 51
   },
   "possivel_deficit_rl": 76,
-  "atividade_sem_outorga": 13,
+  "atividade_sem_outorga": 18,
   "com_alerta": 3,
   "com_embargo_vigente": 2
  },
@@ -70,27 +70,27 @@
   }
  },
  "outorgas_rurais": {
-  "n": 67,
+  "n": 74,
   "tipo": {
-   "Captação superficial": 35,
-   "Poço (água subterrânea)": 26,
-   "Obras e intervenções em rios": 6
+   "Captação superficial": 33,
+   "Poço (água subterrânea)": 27,
+   "Obras e intervenções em rios": 14
   }
  },
  "licencas": {
-  "n": 107,
+  "n": 134,
   "tipo": {
-   "Dispensa de licenciamento": 51,
-   "Licença de Operação": 21,
-   "Licença Simplificada": 15,
-   "Licença Prévia / de Instalação": 14,
-   "Licença por Adesão e Compromisso": 6
+   "Dispensa de licenciamento": 69,
+   "Licença Simplificada": 20,
+   "Licença Prévia / de Instalação": 15,
+   "Licença de Operação": 23,
+   "Licença por Adesão e Compromisso": 7
   },
   "situacao": {
-   "Vigente": 96,
-   "Vence em até 6 meses": 11
+   "Vigente": 124,
+   "Vence em até 6 meses": 10
   },
-  "vencidas_sem_renovacao": 187
+  "vencidas_sem_renovacao": 193
  },
  "mineracao": {
   "n": 16,
@@ -111,7 +111,7 @@
   "imoveis_perto_sitio": 34,
   "comunidades": 2
  },
- "barragens": 18,
+ "barragens": 16,
  "massas_dagua": 35,
  "nascentes": 158,
  "rios_km": 414.8,
