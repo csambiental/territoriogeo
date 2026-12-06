@@ -59,7 +59,7 @@ for nome, fid in ARQ.items():
             cont[t] += 1
     _apagar(z)
     resumo[nome] = dict(cont)
-    print(f'{nome}: {len(shps)} shp, {sum(cont.values())} feições, {time.time() - t0:.0f}s', dict(cont), flush=True)
+    print(f'{nome}: {sum(cont.values())} feições, {time.time() - t0:.0f}s', dict(cont), flush=True)
 for mun, imv in acum.items():
     json.dump({'temas': temas, 'imoveis': {c: [[i, round(v[0], 4), v[1]] for i, v in sorted(d.items())] for c, d in imv.items()}},
               open(f'{OUT}/{mun}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
