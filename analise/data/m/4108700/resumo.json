@@ -1,7 +1,7 @@
 {
  "codigo": "4108700",
  "nome": "Grandes Rios",
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-06",
  "area_municipio_ha": 31020.7,
  "car": {
   "imoveis_total": 915,
@@ -28,8 +28,8 @@
   },
   "porte_area_ha": {
    "Grande (acima de 15 MF)": 9849.1,
-   "Pequena (até 4 MF)": 12396.4,
-   "Média (4 a 15 MF)": 8109.4
+   "Média (4 a 15 MF)": 8109.4,
+   "Pequena (até 4 MF)": 12396.4
   },
   "faixa_vegetacao": {
    "Menos de 5%": 194,
@@ -39,10 +39,10 @@
    "Sem informação": 7
   },
   "pendencia_nivel": {
-   "Atenção": 628,
-   "Prioridade média": 95,
-   "Prioridade alta": 29,
-   "Sem pendência identificada": 159
+   "Atenção": 624,
+   "Prioridade média": 117,
+   "Prioridade alta": 40,
+   "Sem pendência identificada": 130
   },
   "georreferenciamento": {
    "Não localizado no SIGEF": 731,

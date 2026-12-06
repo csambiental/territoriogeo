@@ -2,12 +2,9 @@
   SSL_LEGADO.minimum_version = ssl.TLSVersion.TLSv1
 Município 4112801 Joaquim Távora
 
-===== Logística e agronegócio (OpenStreetMap) =====
-  overpass https://overpass.kumi.systems/api/interpreter HTTP Error 504: Gateway Timeout
-  overpass https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
-  overpass https://overpass.kumi.systems/api/interpreter HTTP Error 504: Gateway Timeout
-logística: pontos Counter() | linhas Counter({'Rodovia': 25, 'Ferrovia': 12})
------ Logística e agronegócio (OpenStreetMap) ok (610s)
+===== Pendências =====
+Counter({'Atenção': 529, 'Prioridade média': 137, 'Sem pendência identificada': 109, 'Prioridade alta': 70, 'Cancelado': 2})
+----- Pendências ok (0s)
 
 ===== Config =====
 config ok Joaquim Távora 845 imóveis

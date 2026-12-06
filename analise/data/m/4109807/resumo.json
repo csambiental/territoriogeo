@@ -1,7 +1,7 @@
 {
  "codigo": "4109807",
  "nome": "Ibiporã",
- "atualizado_em": "2026-11-24",
+ "atualizado_em": "2026-12-06",
  "area_municipio_ha": 29710.7,
  "car": {
   "imoveis_total": 1140,
@@ -26,9 +26,9 @@
    "Grande (acima de 15 MF)": 16
   },
   "porte_area_ha": {
-   "Média (4 a 15 MF)": 7730.0,
+   "Pequena (até 4 MF)": 13218.1,
    "Grande (acima de 15 MF)": 5239.8,
-   "Pequena (até 4 MF)": 13218.1
+   "Média (4 a 15 MF)": 7730.0
   },
   "faixa_vegetacao": {
    "Sem informação": 16,
@@ -39,9 +39,9 @@
   },
   "pendencia_nivel": {
    "Atenção": 586,
-   "Prioridade média": 109,
+   "Prioridade média": 127,
    "Prioridade alta": 62,
-   "Sem pendência identificada": 362
+   "Sem pendência identificada": 344
   },
   "georreferenciamento": {
    "Não localizado no SIGEF": 919,

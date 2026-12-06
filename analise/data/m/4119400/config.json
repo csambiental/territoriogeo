@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-26",
+ "atualizado_em": "2026-12-06",
  "resumo": [
   {
    "valor": "2.116",
@@ -20,7 +20,7 @@
    "rotulo": "hectares cadastrados"
   },
   {
-   "valor": "36%",
+   "valor": "32%",
    "rotulo": "analisados e em conformidade"
   },
   {
@@ -40,20 +40,24 @@
     "fonte": "Fonte: SICAR · 2.116 imóveis ativos, 131.140 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (771)",
-      "pct": 9.76
+      "rotulo": "Analisado – em conformidade (669)",
+      "pct": 4.46
      },
      {
-      "rotulo": "Analisado – notificação pendente (69)",
-      "pct": 9.89
+      "rotulo": "Analisado – regularização ambiental pendente (102)",
+      "pct": 5.3
+     },
+     {
+      "rotulo": "Analisado – notificação pendente (56)",
+      "pct": 7.81
      },
      {
       "rotulo": "Em análise (20)",
       "pct": 5.11
      },
      {
-      "rotulo": "Aguardando análise (1256)",
-      "pct": 75.24
+      "rotulo": "Aguardando análise (1269)",
+      "pct": 77.33
      }
     ]
    },

@@ -2,11 +2,9 @@
   SSL_LEGADO.minimum_version = ssl.TLSVersion.TLSv1
 Município 4106407 Cornélio Procópio
 
-===== Logística e agronegócio (OpenStreetMap) =====
-  overpass https://overpass.kumi.systems/api/interpreter HTTP Error 504: Gateway Timeout
-  overpass https://overpass.kumi.systems/api/interpreter HTTP Error 504: Gateway Timeout
-logística: pontos Counter({'Armazém, silo ou cooperativa': 56, 'Aeroporto com voos (IATA)': 40, 'Cidade': 32, 'Frigorífico / abatedouro': 20, 'Usina de açúcar / etanol': 8}) | linhas Counter({'Rodovia': 25, 'Ferrovia': 8})
------ Logística e agronegócio (OpenStreetMap) ok (461s)
+===== Pendências =====
+Counter({'Atenção': 468, 'Sem pendência identificada': 280, 'Prioridade média': 164, 'Prioridade alta': 56, 'Cancelado': 13})
+----- Pendências ok (0s)
 
 ===== Config =====
 config ok Cornélio Procópio 968 imóveis

@@ -1,7 +1,7 @@
 {
  "codigo": "4102802",
  "nome": "Bela Vista do Paraíso",
- "atualizado_em": "2026-11-27",
+ "atualizado_em": "2026-12-06",
  "area_municipio_ha": 24216.3,
  "car": {
   "imoveis_total": 563,
@@ -27,8 +27,8 @@
    "Média (4 a 15 MF)": 39
   },
   "porte_area_ha": {
-   "Grande (acima de 15 MF)": 10442.2,
    "Média (4 a 15 MF)": 4533.6,
+   "Grande (acima de 15 MF)": 10442.2,
    "Pequena (até 4 MF)": 9466.3
   },
   "faixa_vegetacao": {
@@ -39,10 +39,10 @@
    "Sem informação": 2
   },
   "pendencia_nivel": {
-   "Atenção": 241,
-   "Prioridade média": 29,
-   "Prioridade alta": 34,
-   "Sem pendência identificada": 244
+   "Atenção": 245,
+   "Prioridade média": 45,
+   "Prioridade alta": 27,
+   "Sem pendência identificada": 231
   },
   "georreferenciamento": {
    "Certificado (≥ 50% da área)": 171,

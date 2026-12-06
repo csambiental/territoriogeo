@@ -1,7 +1,7 @@
 {
  "codigo": "4126009",
  "nome": "São Sebastião da Amoreira",
- "atualizado_em": "2026-11-24",
+ "atualizado_em": "2026-12-06",
  "area_municipio_ha": 22647.6,
  "car": {
   "imoveis_total": 533,
@@ -26,9 +26,9 @@
    "Média (4 a 15 MF)": 27
   },
   "porte_area_ha": {
+   "Grande (acima de 15 MF)": 9600.4,
    "Pequena (até 4 MF)": 9096.4,
-   "Média (4 a 15 MF)": 3508.4,
-   "Grande (acima de 15 MF)": 9600.4
+   "Média (4 a 15 MF)": 3508.4
   },
   "faixa_vegetacao": {
    "10% a 20%": 126,
@@ -38,10 +38,10 @@
    "Sem informação": 5
   },
   "pendencia_nivel": {
-   "Atenção": 223,
-   "Prioridade média": 45,
-   "Prioridade alta": 5,
-   "Sem pendência identificada": 227
+   "Atenção": 232,
+   "Prioridade média": 55,
+   "Prioridade alta": 4,
+   "Sem pendência identificada": 209
   },
   "georreferenciamento": {
    "Certificado (≥ 50% da área)": 123,

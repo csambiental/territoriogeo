@@ -1,7 +1,7 @@
 {
  "codigo": "4124707",
  "nome": "São Jerônimo da Serra",
- "atualizado_em": "2026-11-24",
+ "atualizado_em": "2026-12-06",
  "area_municipio_ha": 82201.3,
  "car": {
   "imoveis_total": 1465,
@@ -39,10 +39,10 @@
    "10% a 20%": 221
   },
   "pendencia_nivel": {
-   "Prioridade média": 239,
-   "Atenção": 1144,
-   "Prioridade alta": 46,
-   "Sem pendência identificada": 20
+   "Prioridade média": 280,
+   "Atenção": 1102,
+   "Prioridade alta": 54,
+   "Sem pendência identificada": 13
   },
   "georreferenciamento": {
    "Não localizado no SIGEF": 1074,

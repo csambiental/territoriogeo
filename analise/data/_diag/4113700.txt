@@ -2,37 +2,10 @@
   SSL_LEGADO.minimum_version = ssl.TLSVersion.TLSv1
 Município 4113700 Londrina
 
-===== Aptidão: clima, solos, calcário e unidades de conservação =====
-  altitude: grade NASA 631.22 m, local 497.0 m, correção 0.87 °C
-clima Cfa 1519 mm []
-  tentativa 1 HTTP Error 503: Service Unavailable
-  tentativa 2 HTTP Error 503: Service Unavailable
-  tentativa 3 HTTP Error 503: Service Unavailable
-  tentativa 4 HTTP Error 503: Service Unavailable
-  tentativa 5 HTTP Error 503: Service Unavailable
-solos falhou falhou https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=BDIA:pedo_area&outputFormat=application/json&bbox=-51.331599999999995,-23.7891,-50.8663,-23.16139999
-  cadeia AIA não obtida para geo.anm.gov.br Unable to load PEM file. See https://cryptography.io/en/latest/faq/#why-can-t-i-import-my-pem-file for more details. MalformedFraming
-jazidas de calcário (PR, lavra/licenciamento) 462
-  camadas CNUC: ['cnuc_2025_08', 'cnuc_2025_08_pontos'] -> usando cnuc_2025_08
-unidades de conservação até 10 km 4 ['PARQUE NATURAL MUNICIPAL DANZIGER HOF', 'PARQUE NATURAL MUNICIPAL PEROBA ROSA', 'PARQUE ESTADUAL DE IBIPORÃ', 'PARQUE ESTADUAL DO PENHASCO VERDE']
------ Aptidão: clima, solos, calcário e unidades de conservação ok (708s)
-
-===== Logística e agronegócio (OpenStreetMap) =====
-  overpass https://overpass.kumi.systems/api/interpreter HTTP Error 504: Gateway Timeout
-  overpass https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
-  overpass https://overpass.private.coffee/api/interpreter The read operation timed out
-Traceback (most recent call last):
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 63, in run
-    try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
-         ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 842, in logistica
-    els = overpass(q)['elements']; pts = []
-          ^^^^^^^^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 829, in overpass
-    raise RuntimeError('Overpass indisponível')
-RuntimeError: Overpass indisponível
------ Logística e agronegócio (OpenStreetMap) FALHOU
+===== Pendências =====
+Counter({'Atenção': 2369, 'Sem pendência identificada': 1138, 'Prioridade média': 424, 'Prioridade alta': 230, 'Cancelado': 68})
+----- Pendências ok (2s)
 
 ===== Config =====
 config ok Londrina 4161 imóveis
------ Config ok (3s)
+----- Config ok (2s)

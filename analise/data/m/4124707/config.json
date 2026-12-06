@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-24",
+ "atualizado_em": "2026-12-06",
  "resumo": [
   {
    "valor": "1.449",
@@ -20,7 +20,7 @@
    "rotulo": "hectares cadastrados"
   },
   {
-   "valor": "20%",
+   "valor": "16%",
    "rotulo": "analisados e em conformidade"
   },
   {
@@ -40,20 +40,24 @@
     "fonte": "Fonte: SICAR · 1.449 imóveis ativos, 78.091 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (288)",
-      "pct": 8.4
+      "rotulo": "Analisado – em conformidade (227)",
+      "pct": 4.89
      },
      {
-      "rotulo": "Analisado – notificação pendente (96)",
-      "pct": 16.46
+      "rotulo": "Analisado – regularização ambiental pendente (61)",
+      "pct": 3.51
+     },
+     {
+      "rotulo": "Analisado – notificação pendente (80)",
+      "pct": 10.32
      },
      {
       "rotulo": "Em análise (12)",
       "pct": 3.8
      },
      {
-      "rotulo": "Aguardando análise (1053)",
-      "pct": 71.34
+      "rotulo": "Aguardando análise (1069)",
+      "pct": 77.48
      }
     ]
    },
@@ -983,6 +987,7 @@
   "microbacias": "data/m/4124707/microbacias.geojson",
   "declividade": "data/m/4124707/declividade.json",
   "municipio": "São Jerônimo da Serra/PR",
+  "logistica": "data/m/4124707/logistica.geojson",
   "aptidao": "data/m/4124707/aptidao.json",
   "solos": "data/m/4124707/solos.geojson",
   "calcario": "data/m/4124707/calcario.geojson",

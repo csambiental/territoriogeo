@@ -2,11 +2,9 @@
   SSL_LEGADO.minimum_version = ssl.TLSVersion.TLSv1
 Município 4126405 Sertaneja
 
-===== Logística e agronegócio (OpenStreetMap) =====
-  overpass https://overpass.kumi.systems/api/interpreter HTTP Error 504: Gateway Timeout
-  overpass https://overpass.kumi.systems/api/interpreter The read operation timed out
-logística: pontos Counter({'Armazém, silo ou cooperativa': 58, 'Aeroporto com voos (IATA)': 37, 'Cidade': 32, 'Frigorífico / abatedouro': 20, 'Usina de açúcar / etanol': 13}) | linhas Counter({'Rodovia': 22, 'Ferrovia': 12})
------ Logística e agronegócio (OpenStreetMap) ok (592s)
+===== Pendências =====
+Counter({'Atenção': 197, 'Sem pendência identificada': 116, 'Prioridade média': 86, 'Prioridade alta': 52, 'Cancelado': 4})
+----- Pendências ok (0s)
 
 ===== Config =====
 config ok Sertaneja 451 imóveis

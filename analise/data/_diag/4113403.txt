@@ -2,10 +2,9 @@
   SSL_LEGADO.minimum_version = ssl.TLSVersion.TLSv1
 Município 4113403 Leópolis
 
-===== Logística e agronegócio (OpenStreetMap) =====
-  overpass https://overpass.kumi.systems/api/interpreter HTTP Error 504: Gateway Timeout
-logística: pontos Counter({'Armazém, silo ou cooperativa': 54, 'Aeroporto com voos (IATA)': 37, 'Cidade': 29, 'Frigorífico / abatedouro': 20, 'Usina de açúcar / etanol': 9}) | linhas Counter({'Rodovia': 22, 'Ferrovia': 12})
------ Logística e agronegócio (OpenStreetMap) ok (570s)
+===== Pendências =====
+Counter({'Atenção': 342, 'Sem pendência identificada': 145, 'Prioridade média': 79, 'Prioridade alta': 38, 'Cancelado': 6})
+----- Pendências ok (0s)
 
 ===== Config =====
 config ok Leópolis 604 imóveis

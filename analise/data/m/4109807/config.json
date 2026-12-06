@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-24",
+ "atualizado_em": "2026-12-06",
  "resumo": [
   {
    "valor": "1.119",
@@ -20,7 +20,7 @@
    "rotulo": "hectares cadastrados"
   },
   {
-   "valor": "37%",
+   "valor": "34%",
    "rotulo": "analisados e em conformidade"
   },
   {
@@ -40,20 +40,24 @@
     "fonte": "Fonte: SICAR · 1.119 imóveis ativos, 26.188 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (410)",
-      "pct": 22.87
+      "rotulo": "Analisado – em conformidade (382)",
+      "pct": 18.92
      },
      {
-      "rotulo": "Analisado – notificação pendente (97)",
-      "pct": 31.47
+      "rotulo": "Analisado – regularização ambiental pendente (28)",
+      "pct": 3.95
+     },
+     {
+      "rotulo": "Analisado – notificação pendente (76)",
+      "pct": 21.84
      },
      {
       "rotulo": "Em análise (15)",
       "pct": 8.27
      },
      {
-      "rotulo": "Aguardando análise (597)",
-      "pct": 37.38
+      "rotulo": "Aguardando análise (618)",
+      "pct": 47.01
      }
     ]
    },
@@ -979,6 +983,7 @@
   "microbacias": "data/m/4109807/microbacias.geojson",
   "declividade": "data/m/4109807/declividade.json",
   "municipio": "Ibiporã/PR",
+  "logistica": "data/m/4109807/logistica.geojson",
   "aptidao": "data/m/4109807/aptidao.json",
   "solos": "data/m/4109807/solos.geojson",
   "calcario": "data/m/4109807/calcario.geojson",

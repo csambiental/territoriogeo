@@ -1,7 +1,7 @@
 {
  "codigo": "4112801",
  "nome": "Joaquim Távora",
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-06",
  "area_municipio_ha": 28752.7,
  "car": {
   "imoveis_total": 847,
@@ -27,9 +27,9 @@
    "Média (4 a 15 MF)": 57
   },
   "porte_area_ha": {
+   "Grande (acima de 15 MF)": 11319.9,
    "Pequena (até 4 MF)": 12787.3,
-   "Média (4 a 15 MF)": 8033.4,
-   "Grande (acima de 15 MF)": 11319.9
+   "Média (4 a 15 MF)": 8033.4
   },
   "faixa_vegetacao": {
    "Menos de 5%": 306,
@@ -39,10 +39,10 @@
    "5% a 10%": 101
   },
   "pendencia_nivel": {
-   "Atenção": 546,
-   "Prioridade média": 103,
-   "Prioridade alta": 51,
-   "Sem pendência identificada": 145
+   "Atenção": 529,
+   "Prioridade média": 137,
+   "Prioridade alta": 70,
+   "Sem pendência identificada": 109
   },
   "georreferenciamento": {
    "Certificado (≥ 50% da área)": 237,

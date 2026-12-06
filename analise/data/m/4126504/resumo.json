@@ -1,7 +1,7 @@
 {
  "codigo": "4126504",
  "nome": "Sertanópolis",
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-06",
  "area_municipio_ha": 50455.7,
  "car": {
   "imoveis_total": 1191,
@@ -27,9 +27,9 @@
    "Grande (acima de 15 MF)": 21
   },
   "porte_area_ha": {
+   "Média (4 a 15 MF)": 15859.8,
    "Grande (acima de 15 MF)": 8939.8,
-   "Pequena (até 4 MF)": 20697.0,
-   "Média (4 a 15 MF)": 15859.8
+   "Pequena (até 4 MF)": 20697.0
   },
   "faixa_vegetacao": {
    "Menos de 5%": 531,
@@ -39,10 +39,10 @@
    "Sem informação": 6
   },
   "pendencia_nivel": {
-   "Atenção": 531,
-   "Prioridade média": 83,
-   "Prioridade alta": 94,
-   "Sem pendência identificada": 473
+   "Atenção": 544,
+   "Prioridade média": 121,
+   "Prioridade alta": 69,
+   "Sem pendência identificada": 447
   },
   "georreferenciamento": {
    "Certificado (≥ 50% da área)": 420,

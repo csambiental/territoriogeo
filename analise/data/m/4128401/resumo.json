@@ -1,7 +1,7 @@
 {
  "codigo": "4128401",
  "nome": "Uraí",
- "atualizado_em": "2026-11-22",
+ "atualizado_em": "2026-12-06",
  "area_municipio_ha": 23733.6,
  "car": {
   "imoveis_total": 888,
@@ -26,9 +26,9 @@
    "Grande (acima de 15 MF)": 3
   },
   "porte_area_ha": {
+   "Pequena (até 4 MF)": 15650.2,
    "Média (4 a 15 MF)": 6200.4,
-   "Grande (acima de 15 MF)": 1282.5,
-   "Pequena (até 4 MF)": 15650.2
+   "Grande (acima de 15 MF)": 1282.5
   },
   "faixa_vegetacao": {
    "Menos de 5%": 225,
@@ -38,10 +38,10 @@
    "10% a 20%": 204
   },
   "pendencia_nivel": {
-   "Atenção": 499,
-   "Prioridade média": 78,
+   "Atenção": 514,
+   "Prioridade média": 87,
    "Prioridade alta": 8,
-   "Sem pendência identificada": 280
+   "Sem pendência identificada": 256
   },
   "georreferenciamento": {
    "Certificado (≥ 50% da área)": 172,

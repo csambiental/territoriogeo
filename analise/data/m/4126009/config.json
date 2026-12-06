@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-24",
+ "atualizado_em": "2026-12-06",
  "resumo": [
   {
    "valor": "500",
@@ -20,7 +20,7 @@
    "rotulo": "hectares cadastrados"
   },
   {
-   "valor": "46%",
+   "valor": "42%",
    "rotulo": "analisados e em conformidade"
   },
   {
@@ -40,20 +40,24 @@
     "fonte": "Fonte: SICAR · 500 imóveis ativos, 22.205 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (228)",
-      "pct": 19.82
+      "rotulo": "Analisado – em conformidade (210)",
+      "pct": 17.27
      },
      {
-      "rotulo": "Analisado – notificação pendente (32)",
-      "pct": 17.72
+      "rotulo": "Analisado – regularização ambiental pendente (18)",
+      "pct": 2.55
+     },
+     {
+      "rotulo": "Analisado – notificação pendente (22)",
+      "pct": 4.74
      },
      {
       "rotulo": "Em análise (4)",
       "pct": 1.54
      },
      {
-      "rotulo": "Aguardando análise (236)",
-      "pct": 60.92
+      "rotulo": "Aguardando análise (246)",
+      "pct": 73.91
      }
     ]
    },
@@ -975,6 +979,7 @@
   "microbacias": "data/m/4126009/microbacias.geojson",
   "declividade": "data/m/4126009/declividade.json",
   "municipio": "São Sebastião da Amoreira/PR",
+  "logistica": "data/m/4126009/logistica.geojson",
   "aptidao": "data/m/4126009/aptidao.json",
   "solos": "data/m/4126009/solos.geojson",
   "calcario": "data/m/4126009/calcario.geojson",

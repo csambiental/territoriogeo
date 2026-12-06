@@ -1,7 +1,7 @@
 {
  "codigo": "4102406",
  "nome": "Bandeirantes",
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-06",
  "area_municipio_ha": 44429.3,
  "car": {
   "imoveis_total": 1635,
@@ -39,10 +39,10 @@
    "20% ou mais": 199
   },
   "pendencia_nivel": {
-   "Atenção": 984,
-   "Prioridade alta": 46,
-   "Prioridade média": 173,
-   "Sem pendência identificada": 404
+   "Atenção": 991,
+   "Prioridade alta": 44,
+   "Prioridade média": 194,
+   "Sem pendência identificada": 378
   },
   "georreferenciamento": {
    "Certificado (≥ 50% da área)": 224,

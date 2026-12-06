@@ -1,7 +1,7 @@
 {
  "codigo": "4119400",
  "nome": "Piraí do Sul",
- "atualizado_em": "2026-11-26",
+ "atualizado_em": "2026-12-06",
  "area_municipio_ha": 134236.0,
  "car": {
   "imoveis_total": 2143,
@@ -27,8 +27,8 @@
    "Grande (acima de 15 MF)": 107
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 25791.7,
    "Grande (acima de 15 MF)": 78593.8,
+   "Pequena (até 4 MF)": 25791.7,
    "Média (4 a 15 MF)": 26756.2
   },
   "faixa_vegetacao": {
@@ -39,10 +39,10 @@
    "Sem informação": 18
   },
   "pendencia_nivel": {
-   "Atenção": 1293,
-   "Prioridade média": 369,
-   "Prioridade alta": 103,
-   "Sem pendência identificada": 351
+   "Atenção": 1269,
+   "Prioridade média": 398,
+   "Prioridade alta": 148,
+   "Sem pendência identificada": 301
   },
   "georreferenciamento": {
    "Não localizado no SIGEF": 1609,
