@@ -38,10 +38,25 @@ def fontes(z):
         return [(g, {'layer': cam[0]} if cam else {})]
     with zipfile.ZipFile(z) as zf: return [(f'/vsizip/{z}/{i.filename}', {'encoding': 'ISO-8859-1'}) for i in zf.infolist() if i.filename.lower().endswith('.shp')]
 
+# nomes de tema que mudaram no geoservices (dez/2026) → nome da base antiga (o Raio-X usa os nomes antigos)
+ALIAS = {'Area com Declividade entre 25 e 45': 'Area de Uso Restrito para declividade de 25 a 45 graus',
+         'Area Pantaneira': 'Area de Uso Restrito para regioes pantaneiras',
+         'Area de Infraestrutura Publica': 'Infraestrutura Publica', 'Area de Utilidade Publica': 'Utilidade Publica',
+         'Area do Entorno de Reservatorio de Energia': 'Entorno de Reservatorio para Abastecimento ou Geracao de Energia',
+         'Reservatorio de Energia': 'Reservatorio para Abastecimento ou Geracao de Energia'}
+# temas calculados pelo SICAR que o geoservices não publica: vêm da base anterior (zip antigo), só eles
+DERIVADOS = r'^(APP Total|APP segundo art|Area de Preservacao Permanente em area (antropizada|consolidada|de Vegetacao))'
+APPS_ANTERIOR = '18KF8eLSKrc7aN7TMyCgCodDG-o6D4o30'   # APPS.zip da base de 01/11/2026
 def sem_acento(t):
     """Temas do GeoPackage vêm acentuados (UTF-8); a base antiga vinha sem acento – padroniza para a forma antiga."""
     import unicodedata
-    return None if t is None else unicodedata.normalize('NFD', str(t)).encode('ascii', 'ignore').decode()
+    if t is None: return None
+    t = unicodedata.normalize('NFD', str(t)).encode('ascii', 'ignore').decode().strip()
+    return ALIAS.get(t, t)
+def com_complemento(arq):
+    """Se a base nova é do geoservices (pasta nova), acrescenta a fonte APPS_ANTERIOR (só os temas DERIVADOS)."""
+    if os.environ.get('PASTA_CAR', '').strip() and arq.get('APPS') != APPS_ANTERIOR: arq = {**arq, 'APPS_ANTERIOR': APPS_ANTERIOR}
+    return arq
 
 def apagar(z):
     for c in (z, os.path.splitext(z)[0] + '.gpkg'):

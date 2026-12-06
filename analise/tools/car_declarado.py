@@ -15,8 +15,8 @@ ARQ = {  # tema do SICAR → id do arquivo no Drive (pasta "TESTE - BASE CAR 24-
     'HIDROGRAFIA': '1j_9y2iGqkdElmxX4aAU7avHCUI5jfGxn',
     'APPS': '18KF8eLSKrc7aN7TMyCgCodDG-o6D4o30',
 }
-import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids, valido as _valido, fontes as _fontes, sem_acento as _sa, apagar as _apagar
-ARQ = _ids(ARQ)   # pasta nova do Drive (PASTA_CAR) substitui os ids padrão
+import sys as _s; _s.path.insert(0, 'tools'); from car_base_drive import ids as _ids, valido as _valido, fontes as _fontes, sem_acento as _sa, apagar as _apagar, com_complemento as _compl, DERIVADOS as _DERIV
+ARQ = _compl(_ids(ARQ))   # pasta nova do Drive (PASTA_CAR) substitui os ids padrão; temas calculados da base anterior
 OUT = 'data/car_declarado'; os.makedirs(OUT, exist_ok=True)
 temas = []; ti = {}
 # acumulado[mun][cod_imovel][i_tema] = [area, n]
@@ -49,6 +49,7 @@ for nome, fid in ARQ.items():
             if not m: continue
             c = str(c).strip().upper()
             t = (str(t).strip() if t is not None and str(t).strip() else nome)
+            if (nome == 'APPS_ANTERIOR') != bool(re.match(_DERIV, t)): continue   # da base anterior só os temas calculados; da nova, tudo menos eles
             if t not in ti: ti[t] = len(temas); temas.append(t)
             i = ti[t]; d = acum[m.group(1)][c]
             v = d.get(i)
@@ -63,6 +64,6 @@ for nome, fid in ARQ.items():
 for mun, imv in acum.items():
     json.dump({'temas': temas, 'imoveis': {c: [[i, round(v[0], 4), v[1]] for i, v in sorted(d.items())] for c, d in imv.items()}},
               open(f'{OUT}/{mun}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-json.dump({'fonte': 'SICAR – base de downloads (temas declarados), PR', 'baixado_em': os.environ.get('DATA_BASE') or time.strftime('%Y-%m-%d'), 'temas': temas, 'feicoes': resumo,
+json.dump({'fonte': 'SICAR – base de downloads (temas declarados), PR', 'complemento': 'APP total e APP em área antropizada/consolidada/vegetação: base de 01/11/2026' if 'APPS_ANTERIOR' in ARQ else '', 'baixado_em': os.environ.get('DATA_BASE') or time.strftime('%Y-%m-%d'), 'temas': temas, 'feicoes': resumo,
            'municipios': len(acum)}, open(f'{OUT}/_info.json', 'w'), ensure_ascii=False, indent=1)
 print('municípios', len(acum), 'temas', temas)
