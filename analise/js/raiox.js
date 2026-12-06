@@ -790,6 +790,7 @@ function rxOrcamento(N, u) {
             if (sv.area_do_achado) { const m = /([\d.]+,\d+|\d+)\s*ha/.exec(n.achado || ''); if (m) it.ha += parseFloat(m[1].replace(/\./g, '').replace(',', '.')); } }
     });
     for (const x of S.filter(x => x.sempre)) if (!itens.has(x.id)) itens.set(x.id, { sv: x, pend: [] });
+    for (const x of S.filter(x => x.junto_com && itens.has(x.junto_com))) if (!itens.has(x.id)) itens.set(x.id, { sv: x, pend: [...itens.get(x.junto_com).pend], ha: 0 });   // etapas que acompanham outro serviço (ex.: anuências do geo)
     const area = u.area || 0, linhas = [];
     for (const { sv, pend, ha } of [...itens.values()].sort((a, b) => (a.sv.ordem || 99) - (b.sv.ordem || 99))) {
         const aHa = sv.area_do_achado && ha ? ha : area, qtd = sv.base === 'ha' ? aHa : sv.base === 'item' ? Math.max(1, pend.length) : 1;
