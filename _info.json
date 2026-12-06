@@ -1,0 +1,83 @@
+{
+ "fonte": "SICAR – base de downloads (temas declarados), PR",
+ "complemento": "APP total e APP em área antropizada/consolidada/vegetação: base de 01/11/2026",
+ "baixado_em": "2026-12-05",
+ "temas": [
+  "Area de Uso Restrito para declividade de 25 a 45 graus",
+  "Area de Uso Restrito para regioes pantaneiras",
+  "Area de Pousio",
+  "Area de Servidao Administrativa Total",
+  "Reserva Legal Proposta",
+  "Reserva Legal Averbada",
+  "Reserva Legal Aprovada e nao Averbada",
+  "Area Consolidada",
+  "Remanescente de Vegetacao Nativa",
+  "Curso d'agua natural de ate 10 metros",
+  "Curso d'agua natural de 10 a 50 metros",
+  "Curso d'agua natural de 50 a 200 metros",
+  "Curso d'agua natural de 200 a 600 metros",
+  "Curso d'agua natural acima de 600 metros",
+  "Lago ou lagoa natural",
+  "Reservatorio artificial decorrente de barramento ou represamento de cursos d'agua naturais",
+  "Area de Preservacao Permanente a Recompor de Rios ate 10 metros",
+  "Area de Preservacao Permanente a Recompor de Rios de 10 ate 50 metros",
+  "Area de Preservacao Permanente a Recompor de Rios de 50 ate 200 metros",
+  "Area de Preservacao Permanente a Recompor de Rios de 200 ate 600 metros",
+  "Area de Preservacao Permanente a Recompor de Veredas",
+  "Area de Preservacao Permanente a Recompor de Lagos e Lagoas Naturais",
+  "Area de Preservacao Permanente a Recompor de Nascentes ou Olhos D'agua Perenes",
+  "Area de Preservacao Permanente de Nascentes ou Olhos D'agua Perenes",
+  "Area de Preservacao Permanente a Recompor de Rios com mais de 600 metros",
+  "APP Total",
+  "Area de Preservacao Permanente em area antropizada nao declarada como area consolidada"
+ ],
+ "feicoes": {
+  "USO_RESTRITO": {
+   "Area de Uso Restrito para declividade de 25 a 45 graus": 4121,
+   "Area de Uso Restrito para regioes pantaneiras": 300
+  },
+  "AREA_POUSIO": {
+   "Area de Pousio": 14415
+  },
+  "SERVIDAO_ADMINISTRATIVA": {
+   "Area de Servidao Administrativa Total": 150569
+  },
+  "RESERVA_LEGAL": {
+   "Reserva Legal Proposta": 305520,
+   "Reserva Legal Averbada": 39896,
+   "Reserva Legal Aprovada e nao Averbada": 4668
+  },
+  "AREA_CONSOLIDADA": {
+   "Area Consolidada": 507377
+  },
+  "VEGETACAO_NATIVA": {
+   "Remanescente de Vegetacao Nativa": 395337
+  },
+  "HIDROGRAFIA": {
+   "Curso d'agua natural de ate 10 metros": 373979,
+   "Curso d'agua natural de 10 a 50 metros": 14851,
+   "Curso d'agua natural de 50 a 200 metros": 4928,
+   "Curso d'agua natural de 200 a 600 metros": 1267,
+   "Curso d'agua natural acima de 600 metros": 546,
+   "Lago ou lagoa natural": 17125,
+   "Reservatorio artificial decorrente de barramento ou represamento de cursos d'agua naturais": 13084
+  },
+  "APPS": {
+   "Area de Preservacao Permanente a Recompor de Rios ate 10 metros": 413386,
+   "Area de Preservacao Permanente a Recompor de Rios de 10 ate 50 metros": 9476,
+   "Area de Preservacao Permanente a Recompor de Rios de 50 ate 200 metros": 2622,
+   "Area de Preservacao Permanente a Recompor de Rios de 200 ate 600 metros": 660,
+   "Area de Preservacao Permanente a Recompor de Veredas": 1303,
+   "Area de Preservacao Permanente a Recompor de Lagos e Lagoas Naturais": 1893,
+   "Area de Preservacao Permanente a Recompor de Nascentes ou Olhos D'agua Perenes": 50023,
+   "Area de Preservacao Permanente de Nascentes ou Olhos D'agua Perenes": 222875,
+   "Area de Preservacao Permanente a Recompor de Rios com mais de 600 metros": 144
+  },
+  "APPS_ANTERIOR": {
+   "APP Total": 388521,
+   "Area de Preservacao Permanente em area antropizada nao declarada como area consolidada": 289988
+  }
+ },
+ "municipios": 399,
+ "bytes": 1560524053
+}
