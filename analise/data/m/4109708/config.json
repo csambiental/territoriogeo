@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-07",
  "resumo": [
   {
-   "valor": "1.801",
+   "valor": "1.800",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -37,11 +37,11 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.801 imóveis ativos, 91.160 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.800 imóveis ativos, 91.208 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (484)",
-      "pct": 4.72
+      "rotulo": "Analisado – em conformidade (480)",
+      "pct": 4.69
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (145)",
@@ -49,26 +49,26 @@
      },
      {
       "rotulo": "Analisado – notificação pendente (130)",
-      "pct": 36.54
+      "pct": 36.39
      },
      {
       "rotulo": "Em análise (42)",
-      "pct": 13.53
+      "pct": 16.31
      },
      {
-      "rotulo": "Aguardando análise (1000)",
-      "pct": 41.55
+      "rotulo": "Aguardando análise (1003)",
+      "pct": 38.94
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 41.786 ha certificados = 48,2% da área rural do CAR e 46,5% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 41.786 ha certificados = 48,1% da área rural do CAR e 46,5% do território do município",
     "itens": [
      {
       "rotulo": "Registrada em cartório (407 parcelas)",
-      "pct": 48.06
+      "pct": 48.02
      },
      {
       "rotulo": "Titulada, aguardando registro (12 parcelas)",
@@ -76,7 +76,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 51.84
+      "pct": 51.87
      }
     ]
    }
@@ -469,7 +469,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (211)",
+   "nome": "Licenças ambientais IAT – vigentes (250)",
    "arquivo": "data/m/4109708/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -532,7 +532,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (221)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (225)",
    "arquivo": "data/m/4109708/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -617,7 +617,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (273)",
+   "nome": "Outorgas em imóveis do CAR (267)",
    "arquivo": "data/m/4109708/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -675,7 +675,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (32)",
+   "nome": "Outorgas fora do CAR (31)",
    "arquivo": "data/m/4109708/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },
@@ -987,6 +987,7 @@
   "microbacias": "data/m/4109708/microbacias.geojson",
   "declividade": "data/m/4109708/declividade.json",
   "municipio": "Ibaiti/PR",
+  "logistica": "data/m/4109708/logistica.geojson",
   "aptidao": "data/m/4109708/aptidao.json",
   "solos": "data/m/4109708/solos.geojson",
   "calcario": "data/m/4109708/calcario.geojson",

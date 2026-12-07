@@ -1,25 +1,25 @@
 {
  "codigo": "4108700",
  "nome": "Grandes Rios",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-07",
  "area_municipio_ha": 31020.7,
  "car": {
   "imoveis_total": 915,
   "imoveis_ativos": 911,
-  "area_ativos_ha": 30354.9,
+  "area_ativos_ha": 30349.1,
   "status": {
-   "Ativo": 905,
-   "Pendente": 6,
+   "Ativo": 890,
+   "Pendente": 21,
    "Cancelado": 4
   },
   "condicao": {
-   "Aguardando análise": 556,
-   "Em análise": 34,
+   "Aguardando análise": 554,
+   "Em análise": 36,
    "Analisado, aguardando atendimento a notificação": 47,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 45,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 200,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 43,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 199,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 9,
-   "Aguardando análise, após revisão ou atendimento da notificação": 20
+   "Aguardando análise, após revisão ou atendimento da notificação": 23
   },
   "porte": {
    "Pequena (até 4 MF)": 837,
@@ -28,29 +28,29 @@
   },
   "porte_area_ha": {
    "Grande (acima de 15 MF)": 9849.1,
-   "Média (4 a 15 MF)": 8109.4,
-   "Pequena (até 4 MF)": 12396.4
+   "Pequena (até 4 MF)": 12396.4,
+   "Média (4 a 15 MF)": 8103.7
   },
   "faixa_vegetacao": {
-   "Menos de 5%": 194,
-   "10% a 20%": 209,
-   "20% ou mais": 378,
-   "5% a 10%": 123,
+   "Menos de 5%": 195,
+   "20% ou mais": 379,
+   "10% a 20%": 208,
+   "5% a 10%": 122,
    "Sem informação": 7
   },
   "pendencia_nivel": {
-   "Atenção": 624,
-   "Prioridade média": 117,
-   "Prioridade alta": 40,
-   "Sem pendência identificada": 130
+   "Atenção": 621,
+   "Prioridade alta": 39,
+   "Prioridade média": 123,
+   "Sem pendência identificada": 128
   },
   "georreferenciamento": {
    "Não localizado no SIGEF": 731,
    "Certificado (≥ 50% da área)": 147,
    "Parcial": 33
   },
-  "possivel_deficit_rl": 36,
-  "atividade_sem_outorga": 15,
+  "possivel_deficit_rl": 35,
+  "atividade_sem_outorga": 22,
   "com_alerta": 0,
   "com_embargo_vigente": 0
  },
@@ -77,26 +77,26 @@
   }
  },
  "licencas": {
-  "n": 65,
+  "n": 85,
   "tipo": {
-   "Licença de Operação": 5,
-   "Dispensa de licenciamento": 46,
-   "Licença Prévia / de Instalação": 3,
-   "Licença Simplificada": 5,
+   "Licença Simplificada": 9,
+   "Dispensa de licenciamento": 55,
    "Licença por Adesão e Compromisso": 3,
-   "Autorização Ambiental": 3
+   "Licença de Operação": 7,
+   "Licença Prévia / de Instalação": 7,
+   "Autorização Ambiental": 4
   },
   "situacao": {
-   "Vence em até 6 meses": 1,
-   "Vigente": 64
+   "Vigente": 84,
+   "Vence em até 6 meses": 1
   },
-  "vencidas_sem_renovacao": 31
+  "vencidas_sem_renovacao": 33
  },
  "mineracao": {
   "n": 12,
   "fase": {
-   "Lavra / extração": 5,
    "Pesquisa mineral": 6,
+   "Lavra / extração": 5,
    "Disponibilidade": 1
   },
   "imoveis": 123

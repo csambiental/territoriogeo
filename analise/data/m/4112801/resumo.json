@@ -1,56 +1,56 @@
 {
  "codigo": "4112801",
  "nome": "Joaquim Távora",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-07",
  "area_municipio_ha": 28752.7,
  "car": {
-  "imoveis_total": 847,
-  "imoveis_ativos": 845,
-  "area_ativos_ha": 32140.6,
+  "imoveis_total": 849,
+  "imoveis_ativos": 847,
+  "area_ativos_ha": 32138.9,
   "status": {
-   "Ativo": 839,
-   "Pendente": 6,
+   "Ativo": 846,
+   "Pendente": 1,
    "Cancelado": 2
   },
   "condicao": {
-   "Aguardando análise": 468,
+   "Aguardando análise": 471,
    "Em análise": 2,
    "Analisado, aguardando atendimento a notificação": 59,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 61,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 239,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 238,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 4,
    "Aguardando análise, após revisão ou atendimento da notificação": 12
   },
   "porte": {
-   "Pequena (até 4 MF)": 772,
-   "Grande (acima de 15 MF)": 16,
-   "Média (4 a 15 MF)": 57
+   "Pequena (até 4 MF)": 774,
+   "Média (4 a 15 MF)": 57,
+   "Grande (acima de 15 MF)": 16
   },
   "porte_area_ha": {
-   "Grande (acima de 15 MF)": 11319.9,
-   "Pequena (até 4 MF)": 12787.3,
-   "Média (4 a 15 MF)": 8033.4
+   "Média (4 a 15 MF)": 8033.7,
+   "Pequena (até 4 MF)": 12785.3,
+   "Grande (acima de 15 MF)": 11319.9
   },
   "faixa_vegetacao": {
-   "Menos de 5%": 306,
-   "10% a 20%": 178,
-   "20% ou mais": 246,
+   "Menos de 5%": 311,
+   "20% ou mais": 247,
+   "10% a 20%": 175,
    "Sem informação": 14,
-   "5% a 10%": 101
+   "5% a 10%": 100
   },
   "pendencia_nivel": {
-   "Atenção": 529,
-   "Prioridade média": 137,
+   "Atenção": 523,
+   "Prioridade média": 146,
    "Prioridade alta": 70,
-   "Sem pendência identificada": 109
+   "Sem pendência identificada": 108
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 237,
-   "Não localizado no SIGEF": 575,
+   "Certificado (≥ 50% da área)": 238,
+   "Não localizado no SIGEF": 576,
    "Parcial": 33
   },
-  "possivel_deficit_rl": 50,
-  "atividade_sem_outorga": 48,
+  "possivel_deficit_rl": 49,
+  "atividade_sem_outorga": 58,
   "com_alerta": 0,
   "com_embargo_vigente": 0
  },
@@ -59,8 +59,8 @@
   "area_ha": 12979.3
  },
  "alertas": {
-  "n": 0,
-  "area_ha": 0,
+  "n": 1,
+  "area_ha": 0.0,
   "imoveis": 0
  },
  "embargos": {
@@ -70,24 +70,25 @@
  "outorgas_rurais": {
   "n": 83,
   "tipo": {
-   "Captação superficial": 63,
-   "Poço (água subterrânea)": 17,
-   "Barragem / soleira": 1,
+   "Captação superficial": 60,
+   "Poço (água subterrânea)": 19,
+   "Barragem / soleira": 2,
    "Lançamento de efluentes": 2
   }
  },
  "licencas": {
-  "n": 129,
+  "n": 152,
   "tipo": {
-   "Dispensa de licenciamento": 83,
-   "Licença Simplificada": 18,
-   "Licença de Operação": 18,
-   "Licença Prévia / de Instalação": 4,
-   "Licença por Adesão e Compromisso": 6
+   "Dispensa de licenciamento": 93,
+   "Licença Simplificada": 19,
+   "Licença de Operação": 21,
+   "Licença Prévia / de Instalação": 7,
+   "Licença por Adesão e Compromisso": 10,
+   "Autorização Ambiental": 2
   },
   "situacao": {
-   "Vigente": 126,
-   "Vence em até 6 meses": 3
+   "Vigente": 147,
+   "Vence em até 6 meses": 5
   },
   "vencidas_sem_renovacao": 157
  },
@@ -97,7 +98,7 @@
    "Lavra / extração": 6,
    "Pesquisa mineral": 13
   },
-  "imoveis": 380
+  "imoveis": 381
  },
  "risco_sgb": {
   "n": 0,
@@ -106,7 +107,7 @@
  },
  "patrimonio": {
   "sitios": 2,
-  "imoveis_perto_sitio": 36,
+  "imoveis_perto_sitio": 37,
   "comunidades": 1
  },
  "barragens": 4,
