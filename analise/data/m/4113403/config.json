@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-08",
  "resumo": [
   {
    "valor": "604",
@@ -461,7 +461,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (38)",
+   "nome": "Licenças ambientais IAT – vigentes (47)",
    "arquivo": "data/m/4113403/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",

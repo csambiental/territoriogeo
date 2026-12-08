@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-08",
  "resumo": [
   {
-   "valor": "4.161",
+   "valor": "4.163",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -37,27 +37,27 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 4.161 imóveis ativos, 146.720 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 4.163 imóveis ativos, 146.725 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (1323)",
       "pct": 9.75
      },
      {
-      "rotulo": "Analisado – regularização ambiental pendente (128)",
-      "pct": 8.34
+      "rotulo": "Analisado – regularização ambiental pendente (127)",
+      "pct": 8.05
      },
      {
-      "rotulo": "Analisado – notificação pendente (343)",
-      "pct": 33.24
+      "rotulo": "Analisado – notificação pendente (340)",
+      "pct": 33.06
      },
      {
-      "rotulo": "Em análise (34)",
-      "pct": 5.55
+      "rotulo": "Em análise (41)",
+      "pct": 6.24
      },
      {
-      "rotulo": "Aguardando análise (2333)",
-      "pct": 43.12
+      "rotulo": "Aguardando análise (2332)",
+      "pct": 42.9
      }
     ]
    },
@@ -481,7 +481,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (1351)",
+   "nome": "Licenças ambientais IAT – vigentes (1932)",
    "arquivo": "data/m/4113700/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -544,7 +544,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (3820)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (3822)",
    "arquivo": "data/m/4113700/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -629,7 +629,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (342)",
+   "nome": "Outorgas em imóveis do CAR (346)",
    "arquivo": "data/m/4113700/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -687,7 +687,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (484)",
+   "nome": "Outorgas fora do CAR (485)",
    "arquivo": "data/m/4113700/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },
@@ -999,7 +999,9 @@
   "microbacias": "data/m/4113700/microbacias.geojson",
   "declividade": "data/m/4113700/declividade.json",
   "municipio": "Londrina/PR",
+  "logistica": "data/m/4113700/logistica.geojson",
   "aptidao": "data/m/4113700/aptidao.json",
+  "solos": "data/m/4113700/solos.geojson",
   "calcario": "data/m/4113700/calcario.geojson",
   "ucs": "data/m/4113700/ucs.geojson",
   "rios": "data/m/4113700/rios_fbds.geojson",

@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-08",
  "resumo": [
   {
-   "valor": "404",
+   "valor": "403",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -37,38 +37,38 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 404 imóveis ativos, 13.639 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 403 imóveis ativos, 13.596 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (142)",
-      "pct": 19.1
+      "rotulo": "Analisado – em conformidade (140)",
+      "pct": 18.8
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (11)",
-      "pct": 2.3
+      "pct": 2.31
      },
      {
       "rotulo": "Analisado – notificação pendente (44)",
-      "pct": 17.27
+      "pct": 17.32
      },
      {
-      "rotulo": "Aguardando análise (207)",
-      "pct": 61.33
+      "rotulo": "Aguardando análise (208)",
+      "pct": 61.57
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 4.804 ha certificados = 29,9% da área rural do CAR e 28,7% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 4.804 ha certificados = 29,8% da área rural do CAR e 28,7% do território do município",
     "itens": [
      {
       "rotulo": "Registrada em cartório (169 parcelas)",
-      "pct": 29.86
+      "pct": 29.75
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 70.14
+      "pct": 70.25
      }
     ]
    }
@@ -457,7 +457,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (15)",
+   "nome": "Licenças ambientais IAT – vigentes (25)",
    "arquivo": "data/m/4121307/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -975,6 +975,7 @@
   "microbacias": "data/m/4121307/microbacias.geojson",
   "declividade": "data/m/4121307/declividade.json",
   "municipio": "Rancho Alegre/PR",
+  "logistica": "data/m/4121307/logistica.geojson",
   "aptidao": "data/m/4121307/aptidao.json",
   "solos": "data/m/4121307/solos.geojson",
   "calcario": "data/m/4121307/calcario.geojson",

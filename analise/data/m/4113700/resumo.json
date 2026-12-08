@@ -1,56 +1,56 @@
 {
  "codigo": "4113700",
  "nome": "Londrina",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-08",
  "area_municipio_ha": 164909.7,
  "car": {
-  "imoveis_total": 4229,
-  "imoveis_ativos": 4161,
-  "area_ativos_ha": 146727.8,
+  "imoveis_total": 4231,
+  "imoveis_ativos": 4163,
+  "area_ativos_ha": 146733.3,
   "status": {
-   "Ativo": 4157,
-   "Pendente": 4,
+   "Ativo": 4146,
+   "Pendente": 17,
    "Cancelado": 68
   },
   "condicao": {
-   "Aguardando análise": 2219,
-   "Em análise": 34,
-   "Analisado, aguardando atendimento a notificação": 343,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 128,
+   "Aguardando análise": 2215,
+   "Em análise": 41,
+   "Analisado, aguardando atendimento a notificação": 340,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 127,
    "Analisado, em conformidade com a Lei nº 12.651/2012": 1213,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 110,
-   "Aguardando análise, após revisão ou atendimento da notificação": 114
+   "Aguardando análise, após revisão ou atendimento da notificação": 117
   },
   "porte": {
-   "Pequena (até 4 MF)": 3659,
-   "Média (4 a 15 MF)": 365,
-   "Grande (acima de 15 MF)": 137
+   "Pequena (até 4 MF)": 3661,
+   "Grande (acima de 15 MF)": 137,
+   "Média (4 a 15 MF)": 365
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 48939.4,
-   "Média (4 a 15 MF)": 31450.5,
-   "Grande (acima de 15 MF)": 66337.9
+   "Grande (acima de 15 MF)": 66337.9,
+   "Pequena (até 4 MF)": 48944.9,
+   "Média (4 a 15 MF)": 31450.5
   },
   "faixa_vegetacao": {
    "20% ou mais": 1671,
-   "10% a 20%": 777,
-   "Menos de 5%": 1215,
+   "10% a 20%": 778,
+   "Menos de 5%": 1216,
    "Sem informação": 35,
    "5% a 10%": 463
   },
   "pendencia_nivel": {
-   "Atenção": 2369,
-   "Prioridade média": 424,
-   "Prioridade alta": 230,
-   "Sem pendência identificada": 1138
+   "Atenção": 2371,
+   "Prioridade média": 421,
+   "Prioridade alta": 234,
+   "Sem pendência identificada": 1137
   },
   "georreferenciamento": {
    "Certificado (≥ 50% da área)": 779,
-   "Não localizado no SIGEF": 3246,
+   "Não localizado no SIGEF": 3248,
    "Parcial": 136
   },
-  "possivel_deficit_rl": 249,
-  "atividade_sem_outorga": 26,
+  "possivel_deficit_rl": 248,
+  "atividade_sem_outorga": 40,
   "com_alerta": 14,
   "com_embargo_vigente": 0
  },
@@ -71,30 +71,31 @@
   }
  },
  "outorgas_rurais": {
-  "n": 342,
+  "n": 346,
   "tipo": {
-   "Poço (água subterrânea)": 178,
-   "Captação superficial": 123,
+   "Poço (água subterrânea)": 181,
+   "Captação superficial": 124,
    "Obras e intervenções em rios": 27,
    "Lançamento de efluentes": 6,
    "Barragem / soleira": 8
   }
  },
  "licencas": {
-  "n": 1351,
+  "n": 1932,
   "tipo": {
-   "Dispensa de licenciamento": 800,
-   "Licença Simplificada": 127,
-   "Licença de Operação": 257,
-   "Autorização Ambiental": 125,
-   "Licença Prévia / de Instalação": 38,
-   "Licença por Adesão e Compromisso": 4
+   "Dispensa de licenciamento": 978,
+   "Licença de Operação": 438,
+   "Licença Simplificada": 184,
+   "Autorização Ambiental": 228,
+   "Licença por Adesão e Compromisso": 14,
+   "Licença Prévia / de Instalação": 89,
+   "Sem informação": 1
   },
   "situacao": {
-   "Vigente": 1243,
-   "Vence em até 6 meses": 108
+   "Vigente": 1791,
+   "Vence em até 6 meses": 141
   },
-  "vencidas_sem_renovacao": 3820
+  "vencidas_sem_renovacao": 3822
  },
  "mineracao": {
   "n": 71,

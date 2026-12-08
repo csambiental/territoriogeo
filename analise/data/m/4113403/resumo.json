@@ -1,16 +1,16 @@
 {
  "codigo": "4113403",
  "nome": "Leópolis",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-08",
  "area_municipio_ha": 34421.7,
  "car": {
   "imoveis_total": 610,
   "imoveis_ativos": 604,
   "area_ativos_ha": 33702.9,
   "status": {
-   "Ativo": 603,
-   "Cancelado": 6,
-   "Pendente": 1
+   "Ativo": 601,
+   "Pendente": 3,
+   "Cancelado": 6
   },
   "condicao": {
    "Aguardando análise": 366,
@@ -28,8 +28,8 @@
   },
   "porte_area_ha": {
    "Pequena (até 4 MF)": 9713.9,
-   "Média (4 a 15 MF)": 9003.4,
-   "Grande (acima de 15 MF)": 14985.7
+   "Grande (acima de 15 MF)": 14985.7,
+   "Média (4 a 15 MF)": 9003.4
   },
   "faixa_vegetacao": {
    "10% a 20%": 100,
@@ -39,9 +39,9 @@
    "Sem informação": 6
   },
   "pendencia_nivel": {
-   "Atenção": 342,
-   "Prioridade média": 79,
-   "Prioridade alta": 38,
+   "Atenção": 340,
+   "Prioridade média": 80,
+   "Prioridade alta": 39,
    "Sem pendência identificada": 145
   },
   "georreferenciamento": {
@@ -50,7 +50,7 @@
    "Parcial": 46
   },
   "possivel_deficit_rl": 62,
-  "atividade_sem_outorga": 14,
+  "atividade_sem_outorga": 17,
   "com_alerta": 3,
   "com_embargo_vigente": 0
  },
@@ -75,17 +75,18 @@
   }
  },
  "licencas": {
-  "n": 38,
+  "n": 47,
   "tipo": {
-   "Dispensa de licenciamento": 31,
+   "Dispensa de licenciamento": 38,
    "Licença de Operação": 3,
-   "Licença Prévia / de Instalação": 1,
+   "Licença Simplificada": 1,
    "Licença por Adesão e Compromisso": 2,
-   "Licença Simplificada": 1
+   "Licença Prévia / de Instalação": 2,
+   "Autorização Ambiental": 1
   },
   "situacao": {
-   "Vigente": 37,
-   "Vence em até 6 meses": 1
+   "Vigente": 45,
+   "Vence em até 6 meses": 2
   },
   "vencidas_sem_renovacao": 47
  },
