@@ -236,6 +236,7 @@ async function itrAppEstimada(u) {   // APP pelas faixas do Código Florestal (L
         const unir = (a, b) => { try { return turf.union(a, b) || a; } catch (e) { try { return turf.union(turf.featureCollection([a, b])) || a; } catch (e2) { return a; } } };  // turf 6 e 7
         for (let i = 1; i < faixas.length; i++) uni = unir(uni, faixas[i]);
         const it = rxInter(alvo, uni); app = it ? rxHa(it) : 0;
+        u.appEstGeo = it || null;   // usado no mapa 'o que deveria estar declarado' (CAR sem temas)
         if (it) (u.r.massas || []).forEach(x => { const w = rxInter(it, x.f); if (w) app -= Math.min(app, rxHa(w)); });  // espelho d'água dentro da faixa não é APP
     }
     const encosta = ((u.r.decl[4] || {}).pct || 0) / 100 * u.area;   // relevo > 45% de declividade: conferir encostas > 45° (APP) em campo

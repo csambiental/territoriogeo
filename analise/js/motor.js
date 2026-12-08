@@ -2,7 +2,7 @@
 // O código do motor fica cifrado (AES-GCM) em data/motor/motor.bin; cada senha cadastrada abre a chave em data/motor/chaves.json.
 (function () {
     const BASE = 'data/motor/';
-    const ARQ_ABERTOS = ['js/itr.js?v=20261127a', 'js/cardecl.js?v=20261206b', 'js/raiox.js?v=20261206b'];   // só enquanto o motor cifrado não existir
+    const ARQ_ABERTOS = ['js/itr.js?v=20261208a', 'js/cardecl.js?v=20261208a', 'js/raiox.js?v=20261206b'];   // só enquanto o motor cifrado não existir
     let carregando = null;
     const hex = h => Uint8Array.from(h.match(/../g).map(x => parseInt(x, 16)));
     const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));

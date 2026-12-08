@@ -161,7 +161,7 @@ async function cdFoto(u, gs, extra) {
             addLay({ id: id + '-l', type: 'line', source: id, filter: pol, paint: Object.assign({ 'line-color': e.line, 'line-width': 1.6 }, e.dash ? { 'line-dasharray': [2, 1.5], 'line-width': 2.4 } : {}) });
             addLay({ id: id + '-r', type: 'line', source: id, filter: lin, paint: { 'line-color': e.line, 'line-width': e.w || 3 } });
         }
-        if (extra) extra.forEach(x => { addSrc(x.id, x.data); addLay(Object.assign({ source: x.id }, x.layer, { id: x.id })); });
+        if (extra) extra.forEach(x => { if (x.src) { map.addSource(x.id, x.src); src.push(x.id); } else addSrc(x.id, x.data); addLay(Object.assign({ source: x.id }, x.layer, { id: x.id })); });
         map.fitBounds(boundsDe(u.alvo), { padding: 70, maxZoom: 16, duration: 0 });
         return await rxCapturar(u.alvo);
     } finally {
@@ -222,7 +222,8 @@ function cdFrentes(u) {
     return F;
 }
 async function cdFotos(u, etapa) {
-    if (!u.decl || u.decl.vazio) { if (u.decl) await cdPrepararGeo(u).catch(() => null); return null; }
+    if (!u.decl) return null;
+    if (u.decl.vazio) return cdFotosVerificado(u, etapa);
     await cdPrepararGeo(u).catch(e => console.error('CAR declarado – geometrias', e));
     const F = cdFrentes(u); if (!u.declGeo) return { F, fotos: {} };
     const fotos = {}, X = u.cdX || {};
@@ -240,6 +241,42 @@ async function cdFotos(u, etapa) {
         fotos[fr.id] = await cdFoto(u, fr.gs, extra).catch(e => (console.error(e), null));
     }
     return { F, fotos };
+}
+// CAR sem temas desenhados: mapas do que foi verificado (APP pelas faixas legais, hidrografia, nascentes, vegetação por satélite) – o que deveria constar na retificação
+async function cdFotosVerificado(u, etapa) {
+    const X = await cdPrepararGeo(u).catch(() => u.cdX || {}) || {};
+    if (u.appEstGeo === undefined && typeof itrAppEstimada === 'function') await itrAppEstimada(u).catch(() => null);
+    const fotos = {}, app = u.appEstGeo ? turf.featureCollection([u.appEstGeo]) : null;
+    const camApp = app ? [{ id: 'cdv-app', data: app, layer: { type: 'fill', paint: { 'fill-color': '#b2ff59', 'fill-opacity': .45 } } },
+        { id: 'cdv-app-l', data: app, layer: { type: 'line', paint: { 'line-color': '#76ff03', 'line-width': 2.4, 'line-dasharray': [2, 1.5] } } }] : [];
+    const hid = [];
+    if (X.riosFbds && X.riosFbds.length) hid.push({ id: 'cdv-rios', data: turf.featureCollection(X.riosFbds), layer: { type: 'line', paint: { 'line-color': '#00b0ff', 'line-width': 3, 'line-dasharray': [2, 1.5] } } });
+    const mass = (u.r.massas || []).map(x => x.f);
+    if (mass.length) hid.push({ id: 'cdv-ana', data: turf.featureCollection(mass), layer: { type: 'line', paint: { 'line-color': '#ffea00', 'line-width': 2.5 } } });
+    if (X.nascFbds && X.nascFbds.length) hid.push({ id: 'cdv-nasc', data: turf.featureCollection(X.nascFbds), layer: { type: 'circle', paint: { 'circle-radius': 7, 'circle-color': '#ff1744', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5 } } });
+    etapa && etapa('CAR sem temas: APP e hidrografia verificadas (1/2)');
+    fotos.app = await cdFoto(u, [], [...camApp, ...hid]).catch(e => (console.error(e), null));
+    if (typeof s2Tiles === 'function') {
+        etapa && etapa('CAR sem temas: vegetação verificada por satélite (2/2)');
+        const nd = { id: 'cdv-ndvi', src: { type: 'raster', tiles: [s2Tiles('ndvi')], tileSize: 256 }, layer: { type: 'raster', paint: { 'raster-opacity': .6 } } };
+        const contorno = app ? [{ id: 'cdv-app-l2', data: app, layer: { type: 'line', paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-dasharray': [2, 1.5] } } }] : [];
+        fotos.veg = await cdFoto(u, [], [nd, ...contorno]).catch(e => (console.error(e), null));
+    }
+    return { F: [], fotos, verificado: true };
+}
+function cdVerificadoHtml(u, R) {
+    const f = (R && R.fotos) || {}, X = u.cdX || {}, area = u.area, rows = cdComparar(u), ach = re => rows.find(r => re.test(r.rot));
+    const appHa = u.previa && u.previa.A ? u.previa.A.app : (u.appEstGeo ? rxHa(u.appEstGeo) : 0);
+    const veg = ach(/^Remanescente/), rlMin = 0.2 * area;
+    const nN = (X.nascFbds || []).length, km = X.riosFbdsKm || 0, nM = (u.r.massas || []).length;
+    const leg1 = `<div class="leg"><span style="border:3px solid #ff1744"></span>perímetro do imóvel <span style="background:#b2ff59;border:1px dashed #76ff03"></span>APP pelas faixas legais (estimada) <span style="border-top:3px dashed #00b0ff;height:4px"></span>drenagem de referência (FBDS) <span style="background:#ff1744;border-radius:50%"></span>nascente de referência <span style="border:2px solid #ffea00"></span>espelho d'água (ANA)</div>`;
+    const leg2 = `<div class="leg"><span style="border:3px solid #ff1744"></span>perímetro do imóvel <span style="background:#2f8f2f"></span>vegetação densa <span style="background:#a6c93a"></span>moderada <span style="background:#e8d84a"></span>rala ou seca <span style="background:#b5651d"></span>solo exposto <span style="border-top:2px dashed #fff;background:#555;height:4px"></span>APP estimada</div>`;
+    return `<style>.cd-fr{break-inside:avoid;margin:0 0 12px}.cd-fr h4{margin:10px 0 4px}.cd-fr p{margin:4px 0 6px;text-align:justify}.cd-fr img.mapa{max-height:100mm;object-fit:cover}</style>
+      <p>Como o CAR não traz feições desenhadas, a análise mostra abaixo <b>o que as bases de referência e o satélite indicam dentro do perímetro</b> – é o que, confirmado em vistoria, deve ser mapeado na retificação do cadastro.</p>
+      <div class="cd-fr"><h4>APP e hidrografia verificadas</h4>${f.app ? `<img class="mapa" src="${f.app}" alt="APP e hidrografia verificadas">${leg1}` : ''}
+      <p>${km > 0.01 ? `A hidrografia de referência (FBDS, 1:25.000) mostra cerca de ${rxF(km, 2)} km de curso d'água dentro do imóvel` : `A hidrografia de referência (FBDS, 1:25.000) não traça curso d'água dentro do perímetro`}${nN ? `, com ${nN} nascente(s) mapeada(s)` : ''}${nM ? `; há ${nM} espelho(s) d'água da ANA no imóvel ou no entorno imediato` : ''}. Aplicando as faixas mínimas do Código Florestal (Lei nº 12.651/2012, art. 4º – 30 m para rios de até 10 m de largura, 50 m de raio em nascentes, entorno de lagos e represas), a APP estimada é de <b>${rxF(appHa, 2)} ha</b> (${rxF(appHa / area * 100, 1)}% do imóvel), contra 0,00 ha declarados. Rios que passam na divisa também geram APP dentro do imóvel; a largura real do leito e a posição das margens devem ser confirmadas em campo. Em área rural consolidada, a recomposição pode seguir as faixas reduzidas do art. 61-A conforme o tamanho do imóvel em módulos fiscais.</p></div>
+      ${f.veg ? `<div class="cd-fr"><h4>Vegetação verificada por satélite e Reserva Legal</h4><img class="mapa" src="${f.veg}" alt="Vegetação verificada">${leg2}
+      <p>NDVI do Sentinel-2 (cena mais recente sem nuvens) sobre a imagem do imóvel: os tons de verde escuro indicam vegetação densa. ${veg ? `${esc(veg.txt)}.` : ''} O mínimo de Reserva Legal no bioma Mata Atlântica é de 20% da área (${rxF(rlMin, 2)} ha), que pode ser localizado sobre a vegetação nativa existente, inclusive somando a APP nos casos do art. 15. Uma Reserva Legal averbada em matrícula ou em termo do SISLEG precisa ter o polígono desenhado no CAR na mesma posição do documento.</p></div>` : ''}`;
 }
 function cdResumoTabela(u) {
     const D = u.decl, area = u.area, ordem = [['APP', /^APP|^Area de Preservacao/], ['Hidrografia', /^Curso|^Lago|^Reservatorio artificial/], ['Nascentes', /Nascentes/], ['Reserva Legal', /^Reserva Legal/],
@@ -263,6 +300,7 @@ function cdSecoesHtml(u, R, sec, fotoImovel) {
     if (!u.decl) return '';
     if (u.decl.vazio) return sec('Análise da declaração do CAR', 'Temas declarados no SICAR comparados com o satélite e as bases públicas',
         `<div class="cd-ap" style="border-left:4px solid #8a5a00;background:#fff6dd;border-radius:6px;padding:8px 10px;font-size:9.5pt"><b style="color:#8a5a00">! Nenhum tema georreferenciado declarado</b><br>O CAR <span class="mono">${esc(u.nome)}</span> não traz, na base do SICAR, desenho de APP, Reserva Legal, vegetação nativa, área consolidada, cursos d'água ou nascentes – só o perímetro. Informações apenas documentais (como Reserva Legal averbada em matrícula) não aparecem no mapa do cadastro e precisam ser desenhadas na retificação do CAR.</div>`
+        + cdVerificadoHtml(u, R)
         + '<h4>Declarado × verificado</h4>' + cdQuadroHtml(u) + '<h4>Considerações</h4>' + cdConsideracoes(u));
     const { F, fotos } = R || { F: cdFrentes(u), fotos: {} };
     const ST = { ok: ['✓', 'Compatível', '#1b6b3a', '#e7f5ec'], at: ['!', 'Atenção', '#8a5a00', '#fff6dd'], no: ['✕', 'Divergência', '#b71c1c', '#fdecea'], na: ['•', 'Informação', '#5f6d66', '#eef1ef'] };
