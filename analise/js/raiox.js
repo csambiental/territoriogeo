@@ -108,7 +108,9 @@ async function rxRecuperacao(alvo, car) {
         for (const f of fc.features) if (!vistos.has(f.properties.id)) { vistos.add(f.properties.id); feats.push(f); }
     const sob = rxSobreposicoes(alvo, feats, 0.0001), pts = rxPontos(alvo, feats, 0.5);
     const porCar = car ? feats.filter(f => f.properties.car && f.properties.car.replace(/\W/g, '').toUpperCase() === String(car).replace(/\W/g, '').toUpperCase() && !sob.some(x => x.f === f)).map(f => ({ f, ha: 0, car: true })) : [];
-    return { dentro: [...sob, ...porCar, ...pts.dentro], perto: pts.perto, atualizado: idx.atualizado_em };
+    const vistosP = new Set(), unico = x => { const q = x.f.properties, k = q.protocolo ? `${q.fonte.replace(/ –.*/, '')}|${q.protocolo}` : `id${q.id}`; if (vistosP.has(k)) return false; vistosP.add(k); return true; };   // mesmo processo em mais de uma base do IAT: fica o registro com perímetro
+    const dentro = [...sob, ...porCar, ...pts.dentro].filter(unico);
+    return { dentro, perto: pts.perto.filter(unico), atualizado: idx.atualizado_em };
 }
 function rxRecTexto(x) { const q = x.f.properties; return `${q.tipo || q.fonte}${q.motivo ? ` (${q.motivo.toLowerCase()})` : ''}${q.situacao ? ` – ${q.situacao.toLowerCase()}` : ''}${q.data ? `, ${q.data}` : ''}`; }
 // sítios arqueológicos com perímetro (IPHAN/SICG): dentro (com área sobre o imóvel) ou a até raioKm
@@ -807,7 +809,7 @@ function rxOrcamento(N, u) {
     const itens = new Map();
     N.forEach((n, i) => {
         // serviço principal pelo tema; serviços marcados "tambem_achado" entram também pelo texto do achado (ex.: APP a recompor → PRAD)
-        const lista = [S.find(x => !x.so_achado && x.re.test(`${n.tema} |`)), ...S.filter(x => x.tambem_achado && x.re.test(n.achado || ''))].filter(Boolean);
+        const lista = [S.find(x => !x.so_achado && x.re.test(`${n.tema} |`)), ...S.filter(x => x.tambem_achado && !(n.tema === 'Recuperação ambiental' && !/pendente/i.test(n.achado || '')) && x.re.test(n.achado || ''))].filter(Boolean);
         for (const sv of new Set(lista)) { if (!itens.has(sv.id)) itens.set(sv.id, { sv, pend: [], ha: 0 }); const it = itens.get(sv.id); it.pend.push(i + 1);
             if (sv.area_do_achado) { const m = /([\d.]+,\d+|\d+)\s*ha/.exec(n.achado || ''); if (m) it.ha += parseFloat(m[1].replace(/\./g, '').replace(',', '.')); } }
     });
