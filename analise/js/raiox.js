@@ -97,6 +97,20 @@ function rxProximas(alvo, feats, raio = 10) {
     return feats.map(f => { let km; try { km = turf.booleanIntersects(alvo, f) ? 0 : Math.min(...turf.flatten(turf.polygonToLine(f)).features.map(l => turf.pointToLineDistance(c, l))); } catch (e) { km = 99; } return { f, km }; })
         .filter(x => x.km <= raio + 5).map(x => { if (x.km) { try { x.km = rxDistBordas(alvo, x.f); } catch (e) { } } return x; }).filter(x => x.km <= raio).sort((a, b) => a.km - b.km);
 }
+// áreas em recuperação ambiental (PRAD, Termo de Compromisso e TAC do IAT; Recooperar do Ibama), em blocos de 0,5°
+async function rxRecuperacao(alvo, car) {
+    const idx = await rxJSON('data/recuperacao/indice.json').catch(() => null);
+    if (!idx) return null;
+    const [x0, y0, x1, y1] = turf.bbox(alvo), m = 0.006, vistos = new Set(), feats = [];
+    const ks = [];
+    for (let i = Math.floor((x0 - m + 60) * 2); i <= Math.floor((x1 + m + 60) * 2); i++) for (let j = Math.floor((y0 - m + 30) * 2); j <= Math.floor((y1 + m + 30) * 2); j++) if (idx.blocos.includes(`${i}_${j}`)) ks.push(`${i}_${j}`);
+    for (const fc of await Promise.all(ks.map(k => rxJSON(`data/recuperacao/${k}.geojson`).catch(() => ({ features: [] })))))
+        for (const f of fc.features) if (!vistos.has(f.properties.id)) { vistos.add(f.properties.id); feats.push(f); }
+    const sob = rxSobreposicoes(alvo, feats, 0.0001), pts = rxPontos(alvo, feats, 0.5);
+    const porCar = car ? feats.filter(f => f.properties.car && f.properties.car.replace(/\W/g, '').toUpperCase() === String(car).replace(/\W/g, '').toUpperCase() && !sob.some(x => x.f === f)).map(f => ({ f, ha: 0, car: true })) : [];
+    return { dentro: [...sob, ...porCar, ...pts.dentro], perto: pts.perto, atualizado: idx.atualizado_em };
+}
+function rxRecTexto(x) { const q = x.f.properties; return `${q.tipo || q.fonte}${q.motivo ? ` (${q.motivo.toLowerCase()})` : ''}${q.situacao ? ` – ${q.situacao.toLowerCase()}` : ''}${q.data ? `, ${q.data}` : ''}`; }
 // sítios arqueológicos com perímetro (IPHAN/SICG): dentro (com área sobre o imóvel) ou a até raioKm
 function rxSitiosPoligono(alvo, feats, raioKm = 1) {
     const bb = turf.bbox(alvo), m = raioKm / 100, out = [];
@@ -202,6 +216,8 @@ function rxNecessidades(p, r, area, uso) {
     // embargos e alertas
     r.emb.filter(x => x.f.properties['Situação'] !== 'Desembargado').forEach(x => add(1, 'Embargo IBAMA', `${x.f.properties.nome} (${rxF(x.ha, 2)} ha no imóvel)`, 'Defesa administrativa e/ou regularização do embargo, com Projeto de Recuperação de Área Degradada (PRAD) se aplicável'));
     if (r.alertas.length) add(1, 'Desmatamento', `${r.alertas.length} alerta(s) MapBiomas (${rxF(r.alertas.reduce((a, x) => a + x.ha, 0), 2)} ha)`, 'Laudo técnico do alerta (supressão autorizada, falso positivo ou infração) e, se for o caso, PRAD ou regularização da supressão');
+    (r.recup?.dentro || []).forEach(x => { const q = x.f.properties; add(/pendente/i.test(q.situacao || '') ? 1 : 2, 'Recuperação ambiental', `${q.fonte}: ${rxRecTexto(x)}${x.ha ? ` – ${rxF(x.ha, 2)} ha no imóvel` : ''}${q.protocolo ? ` (protocolo ${q.protocolo})` : ''}`,
+        /termo|tac/i.test(q.tipo || '') ? `Conferir o cumprimento do ${q.tipo} no prazo (${q.prazo || 'ver termo'}) e protocolar os relatórios de execução no IAT` : 'Executar o PRAD e entregar os relatórios de monitoramento ao órgão até a quitação; guardar fotos e laudos de cada etapa'); });
     // mineração e risco geológico
     (r.min || []).forEach(x => add(x.f.properties.grupo === 'Lavra / extração' ? 2 : 3, 'Mineração (ANM)', `${x.f.properties.Fase || 'Processo'} ${x.f.properties.Processo || ''} – ${x.f.properties.Substância || ''} (${rxF(x.ha, 2)} ha no imóvel)`,
         'Verificar o direito minerário na ANM: fase, titular, servidão e renda/indenização ao superficiário (Código de Mineração, art. 11 e 27) e licenciamento ambiental da atividade'));
@@ -361,6 +377,7 @@ async function analisarImovel(nome, alvoCustom) {
             sitPol: rxSitiosPoligono(alvo, sitPolA.features, 1),
             comSob: rxSobreposicoes(alvo, comA.features, 0.0001),
             comun: rxProximas(alvo, comA.features),
+            recup: p.ficticio ? { dentro: [], perto: [] } : await rxRecuperacao(alvo, alvoCustom ? '' : p.nome).catch(e => { console.error(e); return null; }),
             decl: await rxDeclividade(alvo).catch(() => []),
             clima: aptJ && aptJ.clima || null, fontesApt: aptJ && aptJ.fontes || {},
             solos: solA ? Object.values(rxSobreposicoes(alvo, solA.features, 0.0001).reduce((m, x) => { const k = x.f.properties.legenda || x.f.properties.nom_unidad || 'Solo'; (m[k] = m[k] || { f: x.f, ha: 0 }).ha += x.ha; return m; }, {})).sort((a, b) => b.ha - a.ha) : null,
@@ -407,6 +424,9 @@ async function analisarImovel(nome, alvoCustom) {
           if (pes.length) flags.push(['amarelo', `${pes.length} processo(s) minerário(s) de pesquisa ou em disponibilidade (ANM) sobre o imóvel: ${d(pes)}`]); }
         if (r.sitios.dentro.length) flags.push(['vermelho', `${r.sitios.dentro.length} sítio(s) arqueológico(s) cadastrado(s) no IPHAN dentro do imóvel`]);
         if (r.sitios.perto.length) flags.push(['amarelo', `${r.sitios.perto.length} sítio(s) arqueológico(s) do IPHAN a até 1 km do imóvel (o mais próximo a ${rxF(r.sitios.perto[0].km * 1000, 0)} m)`]);
+        if (r.recup && r.recup.dentro.length) { const pend = r.recup.dentro.filter(x => /pendente/i.test(x.f.properties.situacao || ''));
+          flags.push([pend.length ? 'vermelho' : 'amarelo', `${r.recup.dentro.length} registro(s) de recuperação ambiental no imóvel (PRAD, termo de compromisso, TAC ou Ibama): ${r.recup.dentro.slice(0, 3).map(rxRecTexto).join('; ')}${r.recup.dentro.length > 3 ? ' …' : ''}`]); }
+        else if (r.recup && r.recup.perto.length) flags.push(['amarelo', `${r.recup.perto.length} registro(s) de recuperação ambiental a até 500 m do imóvel (o mais próximo a ${rxF(r.recup.perto[0].km * 1000, 0)} m) – conferir se é deste imóvel`]);
         if (r.comun.length) flags.push([r.comun[0].km <= 3 ? 'vermelho' : 'amarelo', r.comun.map(x => `${x.f.properties.nome} ${x.km ? `a ${rxF(x.km, 1)} km` : '(sobreposição)'}`).slice(0, 2).join('; ') + ' – comunidade tradicional a menos de 10 km']);
         if (r.risco.length) { const g = [...new Set(r.risco.map(x => (x.f.properties['Grau de risco'] || '').toLowerCase()))].join(', ');
           flags.push([/alto/.test(g) ? 'vermelho' : 'amarelo', `${r.risco.length} setor(es) de risco geológico mapeado(s) pelo SGB no imóvel (risco ${g})`]); }
@@ -440,6 +460,7 @@ async function analisarImovel(nome, alvoCustom) {
         B.ucs = r.ucs && r.ucs.length ? tab(['Unidade de conservação', 'Categoria', 'Grupo', 'Esfera', 'Distância'], r.ucs.map(x => [esc(x.f.properties.nome || ''), esc(x.f.properties.Categoria || ''), esc(x.f.properties.Grupo || ''), esc(x.f.properties.Esfera || ''), x.km ? `${rxF(x.km, 1)} km` : (() => { const sb = (r.ucSob || []).find(y => y.f === x.f); return `<b style="color:#c62828">sobreposição${sb ? `: ${rxF(sb.ha, 2)} ha (${rxF(sb.ha / area * 100, 1)}%)` : ''}</b>`; })()])) : '<p class="hint">Nenhuma unidade de conservação a menos de 10 km.</p>';
         B.prot = rxProtegidasHtml(r, tab);
         B.emb = tab(['Embargo', 'Situação', 'Data', 'Dentro do imóvel (ha)'], r.emb.map(x => [esc(x.f.properties.nome), esc(x.f.properties['Situação'] || ''), esc(x.f.properties['Data do embargo'] || ''), rxF(x.ha, 3)]));
+        B.recup = r.recup === null ? '<p class="hint">Base não carregada.</p>' : tab(['Registro', 'Motivo / local', 'Situação', 'Data', 'Área', 'No imóvel', 'Documento'], [...r.recup.dentro, ...r.recup.perto].slice(0, 15).map(x => { const q = x.f.properties; return [`<b>${esc(q.tipo || '')}</b><br><span class="hint">${esc(q.fonte || '')}${q.protocolo ? ` · ${esc(q.protocolo)}` : ''}</span>`, esc([q.motivo, q.local, q.metodo].filter(Boolean).join(' · ')), esc(q.situacao || ''), esc(q.data || ''), q.ha ? `${rxF(q.ha, 2)} ha` : '–', x.car ? 'mesmo nº de CAR' : x.km ? `a ${rxF(x.km * 1000, 0)} m` : x.ha ? `${rxF(x.ha, 2)} ha` : 'ponto dentro', /^https:\/\//.test(q.doc || '') ? `<a href="${esc(q.doc)}" target="_blank" rel="noopener">abrir</a>` : '–']; }));
         B.alertas = tab(['Alerta', 'Detectado em', 'Vetor', 'Dentro do imóvel (ha)'], r.alertas.map(x => [esc(x.f.properties.nome), esc(x.f.properties['Detectado em'] || ''), esc(x.f.properties['Vetor'] || ''), rxF(x.ha, 2)]));
         B.outorgas = (() => { const lista = [...r.agua.dentro, ...r.agua.perto].slice(0, 12), linhas = pts(r.agua, 'Interferência', 'agua'), hoje = new Date();
                 const venc = q => { const v = q.Vencimento || q['Validade'] || ''; const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v); if (!v) return '–';
@@ -489,6 +510,7 @@ async function analisarImovel(nome, alvoCustom) {
             <h3>Imóveis certificados no SIGEF/INCRA</h3>${B.sigefCob}${B.sigef}
             <h3>Embargos do IBAMA</h3>${B.emb}
             <h3>Alertas de desmatamento (MapBiomas Alerta)</h3>${B.alertas}
+            <h3>Recuperação ambiental: PRAD, termos de compromisso e TAC (IAT) e Ibama, no imóvel ou a até 500 m</h3>${B.recup}
             <h3>Processos minerários (ANM/SIGMINE)</h3>${B.min}
             <h3>Setores de risco geológico (SGB)</h3>${B.risco}
             <h3>Sítios arqueológicos (IPHAN) no imóvel ou a até 1 km</h3>${B.sitios}
@@ -1024,7 +1046,7 @@ ${u.previa ? sec(u.itr ? 'Prévia do ITR – base da comparação' : 'Prévia do
 ${sec('Situação fundiária', 'Sobreposições com o CAR e certificação no SIGEF/INCRA', `
   ${F.foto2 ? `<img class="mapa" src="${F.foto2}" alt="Sobreposições">${legSob}` : ''}${tabela('Sobreposição com outros imóveis do CAR', u.B.car)}
   ${F.foto3 ? `<img class="mapa" src="${F.foto3}" alt="SIGEF">${legSig}` : ''}${tabela('Parcelas certificadas no SIGEF/INCRA', u.B.sigefCob + u.B.sigef)}
-  ${tabela('Embargos do IBAMA', u.B.emb)}${tabela('Alertas de desmatamento (MapBiomas Alerta)', u.B.alertas)}`)}
+  ${tabela('Embargos do IBAMA', u.B.emb)}${tabela('Alertas de desmatamento (MapBiomas Alerta)', u.B.alertas)}${tabela('Recuperação ambiental – PRAD, termos de compromisso e TAC (IAT) e Ibama, no imóvel ou a até 500 m', u.B.recup || '<p class="hint">Sem informação.</p>')}`)}
 
 ${sec('Mineração e riscos geológicos', 'Direitos minerários da ANM e setores de risco mapeados pelo SGB sobre o imóvel', `
   ${tabela('Processos minerários (ANM/SIGMINE)', u.B.min || '<p class="hint">Sem informação.</p>')}${tabela('Setores de risco geológico (SGB)', u.B.risco || '<p class="hint">Sem informação.</p>')}`)}
@@ -1166,6 +1188,7 @@ function rxProtegidasHtml(r, tab) {
     lin(i++, 'Sítios arqueológicos', r.sitios ? `${r.sitios.dentro.length} no imóvel · ${r.sitios.perto.length} a até 1 km` : '–', r.sitios ? !r.sitios.dentro.length : null, 'IPHAN/CNSA');
     const embAt = r.emb.filter(x => x.f.properties['Situação'] !== 'Desembargado');
     lin(i++, 'Embargos ambientais', embAt.length ? `${embAt.length} embargo(s) ativo(s) no imóvel` : r.emb.length ? 'Apenas embargos já desembargados' : 'Nenhum', !embAt.length, 'IBAMA');
+    lin(i++, 'PRAD, termo de compromisso ou TAC', !r.recup ? 'Base não carregada' : r.recup.dentro.length ? `${r.recup.dentro.length} registro(s) no imóvel` : r.recup.perto.length ? `Nenhum no imóvel · ${r.recup.perto.length} a até 500 m` : 'Nenhum', r.recup ? !r.recup.dentro.length : null, 'IAT (Monitora PRAD) / Ibama');
     lin(i++, 'Alertas de desmatamento', r.alertas.length ? `${r.alertas.length} alerta(s) no imóvel` : 'Nenhum', !r.alertas.length, 'MapBiomas Alerta');
     lin(i++, 'Processos minerários', (r.min || []).length ? `${r.min.length} processo(s) sobre o imóvel` : 'Nenhum', !(r.min || []).length, 'ANM/SIGMINE');
     lin(i++, 'Setores de risco geológico', !r.riscoMapeado ? 'Município não mapeado pelo SGB' : (r.risco || []).length ? `${r.risco.length} setor(es) no imóvel` : 'Nenhum', !r.riscoMapeado ? null : !(r.risco || []).length, 'SGB');

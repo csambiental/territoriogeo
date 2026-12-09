@@ -1,0 +1,16 @@
+name: Recuperação ambiental PR (PRAD, TC, TAC, Ibama)
+on:
+  workflow_dispatch: {}
+  schedule: [{ cron: '17 7 3 * *' }]
+permissions: { contents: write }
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 analise/tools/recuperacao_pr.py
+      - run: |
+          git config user.name ci && git config user.email ci@local
+          git add analise/data/recuperacao && git commit -qm "Áreas em recuperação ambiental (PR) atualizadas" || exit 0
+          git pull -q --rebase origin main && git push -q
