@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-09",
  "resumo": [
   {
    "valor": "1.181",
@@ -37,11 +37,11 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.181 imóveis ativos, 45.496 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.181 imóveis ativos, 45.523 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (471)",
-      "pct": 20.36
+      "rotulo": "Analisado – em conformidade (470)",
+      "pct": 20.29
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (27)",
@@ -49,30 +49,30 @@
      },
      {
       "rotulo": "Analisado – notificação pendente (81)",
-      "pct": 25.43
+      "pct": 25.42
      },
      {
-      "rotulo": "Em análise (26)",
-      "pct": 11.73
+      "rotulo": "Em análise (27)",
+      "pct": 11.88
      },
      {
       "rotulo": "Aguardando análise (576)",
-      "pct": 39.92
+      "pct": 39.86
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 26.365 ha certificados = 59,1% da área rural do CAR e 52,2% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 26.365 ha certificados = 59,2% da área rural do CAR e 52,2% do território do município",
     "itens": [
      {
       "rotulo": "Registrada em cartório (889 parcelas)",
-      "pct": 59.14
+      "pct": 59.16
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 40.86
+      "pct": 40.84
      }
     ]
    }
@@ -461,7 +461,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (87)",
+   "nome": "Licenças ambientais IAT – vigentes (135)",
    "arquivo": "data/m/4126504/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -524,7 +524,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (227)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (226)",
    "arquivo": "data/m/4126504/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -979,6 +979,7 @@
   "microbacias": "data/m/4126504/microbacias.geojson",
   "declividade": "data/m/4126504/declividade.json",
   "municipio": "Sertanópolis/PR",
+  "logistica": "data/m/4126504/logistica.geojson",
   "aptidao": "data/m/4126504/aptidao.json",
   "solos": "data/m/4126504/solos.geojson",
   "calcario": "data/m/4126504/calcario.geojson",

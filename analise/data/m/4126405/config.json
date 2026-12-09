@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-09",
  "resumo": [
   {
-   "valor": "451",
+   "valor": "452",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -37,27 +37,27 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 451 imóveis ativos, 34.780 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 452 imóveis ativos, 34.838 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (120)",
-      "pct": 7.99
+      "pct": 7.97
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (11)",
       "pct": 1.49
      },
      {
-      "rotulo": "Analisado – notificação pendente (68)",
-      "pct": 31.87
+      "rotulo": "Analisado – notificação pendente (67)",
+      "pct": 31.78
      },
      {
       "rotulo": "Em análise (14)",
-      "pct": 8.68
+      "pct": 8.67
      },
      {
-      "rotulo": "Aguardando análise (238)",
-      "pct": 49.96
+      "rotulo": "Aguardando análise (240)",
+      "pct": 50.08
      }
     ]
    },
@@ -68,11 +68,11 @@
     "itens": [
      {
       "rotulo": "Registrada em cartório (366 parcelas)",
-      "pct": 54.95
+      "pct": 55.03
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 45.05
+      "pct": 44.97
      }
     ]
    }
@@ -465,7 +465,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (53)",
+   "nome": "Licenças ambientais IAT – vigentes (88)",
    "arquivo": "data/m/4126405/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",

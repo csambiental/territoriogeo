@@ -1,52 +1,52 @@
 {
  "codigo": "4126405",
  "nome": "Sertaneja",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-09",
  "area_municipio_ha": 44361.6,
  "car": {
-  "imoveis_total": 455,
-  "imoveis_ativos": 451,
-  "area_ativos_ha": 34779.8,
+  "imoveis_total": 456,
+  "imoveis_ativos": 452,
+  "area_ativos_ha": 34837.6,
   "status": {
-   "Ativo": 450,
-   "Pendente": 1,
+   "Ativo": 444,
+   "Pendente": 8,
    "Cancelado": 4
   },
   "condicao": {
-   "Aguardando análise": 231,
+   "Aguardando análise": 233,
    "Em análise": 14,
-   "Analisado, aguardando atendimento a notificação": 68,
+   "Analisado, aguardando atendimento a notificação": 67,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 11,
    "Analisado, em conformidade com a Lei nº 12.651/2012": 119,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 1,
    "Aguardando análise, após revisão ou atendimento da notificação": 7
   },
   "porte": {
-   "Pequena (até 4 MF)": 344,
+   "Pequena (até 4 MF)": 345,
    "Média (4 a 15 MF)": 78,
    "Grande (acima de 15 MF)": 29
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 7906.9,
    "Média (4 a 15 MF)": 10050.7,
-   "Grande (acima de 15 MF)": 16822.2
+   "Grande (acima de 15 MF)": 16822.2,
+   "Pequena (até 4 MF)": 7964.7
   },
   "faixa_vegetacao": {
-   "Menos de 5%": 332,
+   "Menos de 5%": 333,
    "5% a 10%": 55,
    "10% a 20%": 37,
    "20% ou mais": 26,
    "Sem informação": 1
   },
   "pendencia_nivel": {
-   "Atenção": 197,
-   "Prioridade média": 86,
+   "Atenção": 199,
+   "Prioridade média": 85,
    "Prioridade alta": 52,
    "Sem pendência identificada": 116
   },
   "georreferenciamento": {
    "Não localizado no SIGEF": 203,
-   "Certificado (≥ 50% da área)": 230,
+   "Certificado (≥ 50% da área)": 231,
    "Parcial": 18
   },
   "possivel_deficit_rl": 101,
@@ -78,18 +78,19 @@
   }
  },
  "licencas": {
-  "n": 53,
+  "n": 88,
   "tipo": {
-   "Licença de Operação": 17,
-   "Dispensa de licenciamento": 15,
-   "Licença Simplificada": 7,
-   "Licença Prévia / de Instalação": 10,
-   "Licença por Adesão e Compromisso": 1,
+   "Licença Simplificada": 11,
+   "Licença de Operação": 23,
+   "Dispensa de licenciamento": 33,
+   "Licença Prévia / de Instalação": 14,
+   "Licença por Adesão e Compromisso": 2,
+   "Sem informação": 2,
    "Autorização Ambiental": 3
   },
   "situacao": {
-   "Vigente": 43,
-   "Vence em até 6 meses": 10
+   "Vence em até 6 meses": 10,
+   "Vigente": 78
   },
   "vencidas_sem_renovacao": 102
  },
@@ -114,8 +115,8 @@
  },
  "barragens": 15,
  "massas_dagua": 22,
- "nascentes": 72,
- "rios_km": 342.1,
+ "nascentes": 0,
+ "rios_km": 0.0,
  "uso_solo": {
   "ano": 2023,
   "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",

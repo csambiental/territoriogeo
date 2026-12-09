@@ -1,20 +1,20 @@
 {
  "codigo": "4126678",
  "nome": "Tamarana",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-09",
  "area_municipio_ha": 47110.0,
  "car": {
-  "imoveis_total": 641,
-  "imoveis_ativos": 634,
-  "area_ativos_ha": 41534.3,
+  "imoveis_total": 644,
+  "imoveis_ativos": 637,
+  "area_ativos_ha": 41552.7,
   "status": {
    "Ativo": 631,
-   "Pendente": 3,
+   "Pendente": 6,
    "Cancelado": 7
   },
   "condicao": {
-   "Aguardando análise": 353,
-   "Em análise": 30,
+   "Aguardando análise": 355,
+   "Em análise": 31,
    "Analisado, aguardando atendimento a notificação": 63,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 24,
    "Analisado, em conformidade com a Lei nº 12.651/2012": 115,
@@ -22,35 +22,35 @@
    "Aguardando análise, após revisão ou atendimento da notificação": 38
   },
   "porte": {
-   "Pequena (até 4 MF)": 486,
+   "Pequena (até 4 MF)": 489,
    "Grande (acima de 15 MF)": 47,
    "Média (4 a 15 MF)": 101
   },
   "porte_area_ha": {
    "Grande (acima de 15 MF)": 20501.6,
-   "Média (4 a 15 MF)": 9279.1,
-   "Pequena (até 4 MF)": 11753.6
+   "Pequena (até 4 MF)": 11772.0,
+   "Média (4 a 15 MF)": 9279.1
   },
   "faixa_vegetacao": {
-   "20% ou mais": 408,
+   "20% ou mais": 409,
+   "Menos de 5%": 67,
+   "Sem informação": 14,
    "10% a 20%": 101,
-   "Sem informação": 13,
-   "Menos de 5%": 66,
    "5% a 10%": 46
   },
   "pendencia_nivel": {
-   "Atenção": 396,
-   "Prioridade média": 135,
-   "Prioridade alta": 57,
+   "Atenção": 399,
+   "Prioridade média": 136,
+   "Prioridade alta": 56,
    "Sem pendência identificada": 46
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 464,
-   "Certificado (≥ 50% da área)": 155,
+   "Não localizado no SIGEF": 465,
+   "Certificado (≥ 50% da área)": 157,
    "Parcial": 15
   },
   "possivel_deficit_rl": 40,
-  "atividade_sem_outorga": 14,
+  "atividade_sem_outorga": 13,
   "com_alerta": 7,
   "com_embargo_vigente": 0
  },
@@ -70,28 +70,29 @@
   }
  },
  "outorgas_rurais": {
-  "n": 78,
+  "n": 81,
   "tipo": {
-   "Poço (água subterrânea)": 17,
-   "Captação superficial": 55,
+   "Poço (água subterrânea)": 18,
+   "Captação superficial": 57,
    "Obras e intervenções em rios": 6
   }
  },
  "licencas": {
-  "n": 72,
+  "n": 92,
   "tipo": {
-   "Licença de Operação": 21,
-   "Dispensa de licenciamento": 33,
-   "Licença Simplificada": 10,
-   "Autorização Ambiental": 4,
-   "Licença Prévia / de Instalação": 1,
-   "Licença por Adesão e Compromisso": 3
+   "Dispensa de licenciamento": 37,
+   "Licença Simplificada": 14,
+   "Licença de Operação": 24,
+   "Licença por Adesão e Compromisso": 4,
+   "Licença Prévia / de Instalação": 2,
+   "Autorização Ambiental": 10,
+   "Licença de Instalação de Regularização": 1
   },
   "situacao": {
-   "Vence em até 6 meses": 8,
-   "Vigente": 64
+   "Vigente": 84,
+   "Vence em até 6 meses": 8
   },
-  "vencidas_sem_renovacao": 213
+  "vencidas_sem_renovacao": 210
  },
  "mineracao": {
   "n": 48,

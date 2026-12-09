@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-09",
  "resumo": [
   {
-   "valor": "634",
+   "valor": "637",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "41,5 mil",
+   "valor": "41,6 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -37,11 +37,11 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 634 imóveis ativos, 41.530 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 637 imóveis ativos, 41.548 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (126)",
-      "pct": 7.7
+      "pct": 7.69
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (24)",
@@ -49,15 +49,15 @@
      },
      {
       "rotulo": "Analisado – notificação pendente (63)",
-      "pct": 19.4
+      "pct": 19.39
      },
      {
-      "rotulo": "Em análise (30)",
-      "pct": 15.98
+      "rotulo": "Em análise (31)",
+      "pct": 16.26
      },
      {
-      "rotulo": "Aguardando análise (391)",
-      "pct": 51.03
+      "rotulo": "Aguardando análise (393)",
+      "pct": 50.76
      }
     ]
    },
@@ -76,7 +76,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 55.47
+      "pct": 55.46
      }
     ]
    }
@@ -473,7 +473,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (72)",
+   "nome": "Licenças ambientais IAT – vigentes (92)",
    "arquivo": "data/m/4126678/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -536,7 +536,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (213)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (210)",
    "arquivo": "data/m/4126678/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -621,7 +621,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (78)",
+   "nome": "Outorgas em imóveis do CAR (81)",
    "arquivo": "data/m/4126678/outorgas_rural.geojson",
    "cor": "#00acc1"
   },

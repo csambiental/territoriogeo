@@ -1,23 +1,23 @@
 {
  "codigo": "4126504",
  "nome": "Sertanópolis",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-09",
  "area_municipio_ha": 50455.7,
  "car": {
-  "imoveis_total": 1191,
+  "imoveis_total": 1192,
   "imoveis_ativos": 1181,
-  "area_ativos_ha": 45496.6,
+  "area_ativos_ha": 45522.9,
   "status": {
-   "Ativo": 1180,
-   "Pendente": 1,
-   "Cancelado": 10
+   "Ativo": 1176,
+   "Pendente": 5,
+   "Cancelado": 11
   },
   "condicao": {
    "Aguardando análise": 535,
-   "Em análise": 26,
+   "Em análise": 27,
    "Analisado, aguardando atendimento a notificação": 81,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 27,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 453,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 452,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 18,
    "Aguardando análise, após revisão ou atendimento da notificação": 41
   },
@@ -27,30 +27,30 @@
    "Grande (acima de 15 MF)": 21
   },
   "porte_area_ha": {
-   "Média (4 a 15 MF)": 15859.8,
-   "Grande (acima de 15 MF)": 8939.8,
-   "Pequena (até 4 MF)": 20697.0
+   "Média (4 a 15 MF)": 15863.4,
+   "Pequena (até 4 MF)": 20719.7,
+   "Grande (acima de 15 MF)": 8939.8
   },
   "faixa_vegetacao": {
+   "20% ou mais": 238,
    "Menos de 5%": 531,
    "10% a 20%": 233,
-   "20% ou mais": 237,
-   "5% a 10%": 174,
+   "5% a 10%": 173,
    "Sem informação": 6
   },
   "pendencia_nivel": {
-   "Atenção": 544,
-   "Prioridade média": 121,
+   "Atenção": 540,
+   "Prioridade média": 128,
    "Prioridade alta": 69,
-   "Sem pendência identificada": 447
+   "Sem pendência identificada": 444
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 420,
-   "Não localizado no SIGEF": 704,
+   "Certificado (≥ 50% da área)": 421,
+   "Não localizado no SIGEF": 703,
    "Parcial": 57
   },
   "possivel_deficit_rl": 121,
-  "atividade_sem_outorga": 25,
+  "atividade_sem_outorga": 34,
   "com_alerta": 0,
   "com_embargo_vigente": 1
  },
@@ -80,20 +80,21 @@
   }
  },
  "licencas": {
-  "n": 87,
+  "n": 135,
   "tipo": {
-   "Licença Simplificada": 15,
-   "Dispensa de licenciamento": 48,
-   "Licença de Operação": 18,
-   "Licença Prévia / de Instalação": 4,
+   "Dispensa de licenciamento": 66,
+   "Licença Simplificada": 21,
+   "Licença de Operação": 30,
    "Renovação de Licença de Instalação (Ampliação)": 1,
-   "Licença por Adesão e Compromisso": 1
+   "Licença Prévia / de Instalação": 10,
+   "Autorização Ambiental": 5,
+   "Licença por Adesão e Compromisso": 2
   },
   "situacao": {
-   "Vence em até 6 meses": 6,
-   "Vigente": 81
+   "Vigente": 126,
+   "Vence em até 6 meses": 9
   },
-  "vencidas_sem_renovacao": 227
+  "vencidas_sem_renovacao": 226
  },
  "mineracao": {
   "n": 4,

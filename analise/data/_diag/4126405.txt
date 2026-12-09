@@ -2,10 +2,151 @@
   SSL_LEGADO.minimum_version = ssl.TLSVersion.TLSv1
 Município 4126405 Sertaneja
 
+===== CAR =====
+  CAR baixados 456
+imóveis 456 Counter({'Aguardando análise': 240, 'Analisado – em conformidade': 120, 'Analisado – notificação pendente': 67, 'Em análise': 14, 'Analisado – regularização ambiental pendente': 11, 'Cancelado': 4}) [('Aguardando análise', 233), ('Analisado, em conformidade com a Lei nº 12.651/2012', 119), ('Analisado, aguardando atendimento a notificação', 67), ('Em análise', 14), ('Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)', 11), ('Aguardando análise, após revisão ou atendimento da notificação', 7), ('Cancelado por decisão administrativa', 4), ('Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais', 1)]
+----- CAR ok (3s)
+
+===== SIGEF =====
+parcelas 366 Counter({'Registrada': 366})
+----- SIGEF ok (13s)
+
+===== IBAMA =====
+/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:176: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = transform(geo, transform(utm, Point(lon, lat)).buffer(60)); aprox = True
+embargos 1 Counter({'Embargo vigente': 1})
+----- IBAMA ok (31s)
+
+===== Microbacias =====
+microbacias 79
+----- Microbacias ok (12s)
+
+===== MapBiomas cobertura =====
+  indisponível: lulc_10m/collection_2/integration/mapbiomas_10m_collection2_integration_v1-classification_2023.tif HTTP response code: 403
+  indisponível: collection_10/lulc/coverage/brazil_coverage_2024.tif HTTP response code: 403
+  indisponível: collection_10/lulc/coverage/brasil_coverage_2024.tif HTTP response code: 403
+  indisponível: collection_10/lclu/coverage/brazil_coverage_2024.tif HTTP response code: 403
+  indisponível: collection_10/lclu/coverage/brasil_coverage_2024.tif HTTP response code: 403
+  indisponível: collection_10/lulc/coverage/brazil_coverage_2023.tif HTTP response code: 403
+  indisponível: collection_9/lclu/coverage/brasil_coverage_2023.tif HTTP response code: 403
+  indisponível: collection_9/lulc/coverage/brasil_coverage_2023.tif HTTP response code: 403
+  indisponível: collection_8/lclu/coverage/brasil_coverage_2022.tif HTTP response code: 403
+uso do solo: reserva Impact Observatory 2023 (3882, 2781)
+grupos (%) {'Vegetação arbórea': 6.8, 'Agricultura': 71.1, 'Pastagem e campos': 1.0, 'Área urbanizada': 1.2, 'Água': 19.9, 'Outras áreas': 0.0}
+----- MapBiomas cobertura ok (6s)
+
+===== MapBiomas alertas =====
+camada mapbiomas-alertas:dashboard-alert-rural-properties-shapefile
+alertas 1
+----- MapBiomas alertas ok (1s)
+
+===== Outorgas SIGARH =====
+   00_PUBLICACOES/outorgas_sigarh/FeatureServer camada 0 lote 132
+outorgas rural 8 fora do CAR 14
+----- Outorgas SIGARH ok (11s)
+
+===== Licenças ambientais IAT (SGA/SIA) =====
+  GeoPR: 337 licenças (com histórico); SGA consulta pública: 90
+  1 licenças só no SGA (sem coordenada no GeoPR)
+  330 licenças, 88 vigentes e 102 vencidas no mapa; pontos genéricos: 3; {'Vence em até 6 meses': 10, 'Vigente': 81, 'Vencida': 136, 'Vencida (substituída por licença mais recente)': 103}
+  grupos: {'Licença Prévia / de Instalação': 117, 'Licença de Operação': 77, 'Dispensa de licenciamento': 59, 'Autorização Ambiental': 48, 'Licença Simplificada': 25, 'Licença por Adesão e Compromisso': 2, '': 2}
+----- Licenças ambientais IAT (SGA/SIA) ok (17s)
+
+===== Barragens IAT + SNISB =====
+   IG/SNISB/FeatureServer camada 0 lote 14
+   Hosted/barragens_dashboard_publico/FeatureServer camada 0 lote 22
+barragens 15 SNISB 9 IAT 9
+----- Barragens IAT + SNISB ok (13s)
+
+===== Massas d'água (ANA) =====
+   SPR/Massa_dagua/FeatureServer camada 0 lote 61
+massas d'água 22
+----- Massas d'água (ANA) ok (3s)
+
+===== Hidrografia FBDS (IAT) =====
+  POST recusado, tentando GET {'code': 400, 'message': 'Unable to complete operation.', 'details': ['Unable to perform query operation.']}
+   00_PUBLICACOES/fbds_rio_ate10m_larg/FeatureServer camada 0 lote 0
+fbds_rio_ate10m_larg 0
+  POST recusado, tentando GET {'code': 400, 'message': 'Unable to complete operation.', 'details': ['Unable to perform query operation.']}
+   00_PUBLICACOES/fbds_nascentes/FeatureServer camada 0 lote 0
+fbds_nascentes 0
+----- Hidrografia FBDS (IAT) ok (5s)
+
+===== Relevo =====
+relevo: cotas 328.6483459472656 519.3721313476562
+----- Relevo ok (8s)
+
+===== Mineração (ANM/SIGMINE) =====
+  cadeia AIA não obtida para geo.anm.gov.br [Errno 110] Connection timed out
+  tentativa 1 <urlopen error [Errno 110] Connection timed out>
+  tentativa 2 <urlopen error [Errno 110] Connection timed out>
+  tentativa 3 <urlopen error [Errno 110] Connection timed out>
+  tentativa 4 <urlopen error [Errno 110] Connection timed out>
+  tentativa 5 <urlopen error [Errno 110] Connection timed out>
+Traceback (most recent call last):
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 63, in run
+    try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
+         ^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 664, in mineracao
+    fs = arcgis_geojson('https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/FeatureServer/0')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 646, in arcgis_geojson
+    r = http(base + '/query?' + urllib.parse.urlencode(q), timeout=240)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 49, in http
+    raise RuntimeError('falhou ' + url[:200])
+RuntimeError: falhou https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/FeatureServer/0/query?geometry=%7B%22xmin%22%3A+-51.0077%2C+%22ymin%22%3A+-23.1212%2C+%22xmax%22%3A+-50.7708%2C+%22ymax%22%3A+-22.7821%2C+
+----- Mineração (ANM/SIGMINE) FALHOU
+
+===== Setores de risco (SGB) =====
+setores de risco SGB 0
+----- Setores de risco (SGB) ok (1s)
+
+===== Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas =====
+  tentativa 1 <urlopen error [Errno 110] Connection timed out>
+  tentativa 2 <urlopen error [Errno 110] Connection timed out>
+  tentativa 3 <urlopen error [Errno 110] Connection timed out>
+  tentativa 4 <urlopen error [Errno 110] Connection timed out>
+  tentativa 5 <urlopen error [Errno 110] Connection timed out>
+Traceback (most recent call last):
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 63, in run
+    try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
+         ^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 700, in patrimonio
+    for f in arcgis_geojson(SC + '/1', margem=0.012):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 646, in arcgis_geojson
+    r = http(base + '/query?' + urllib.parse.urlencode(q), timeout=240)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 49, in http
+    raise RuntimeError('falhou ' + url[:200])
+RuntimeError: falhou https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/sociedade_cultura/MapServer/1/query?geometry=%7B%22xmin%22%3A+-51.0197%2C+%22ymin%22%3A+-23.133200000000002%2C+%22xmax%22%3A+-50.7588%2C+%22ymax%22%
+----- Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas FALHOU
+
+===== Aptidão: clima, solos, calcário e unidades de conservação =====
+  altitude: grade NASA 453.47 m, local 370.0 m, correção 0.54 °C
+clima Am 1369 mm ['ago']
+solos 10 ['id1', 'cd_fcim', 'legenda', 'ar_poli_km', 'leg_ordem', 'legenda_2', 'cd_ord_id', 'cd_leg2_id']
+  tentativa 1 <urlopen error [Errno 110] Connection timed out>
+  tentativa 2 <urlopen error [Errno 110] Connection timed out>
+  tentativa 3 <urlopen error [Errno 110] Connection timed out>
+  tentativa 4 <urlopen error [Errno 110] Connection timed out>
+  tentativa 5 <urlopen error [Errno 110] Connection timed out>
+calcário falhou falhou https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/FeatureServer/0/query?geometry=%7B%22xmin%22%3A+-54.5077%2C+%22ymin%22%3A+-26.6212%2C+%22xmax%22%3A+-47.2708%2C+%22ymax%22%3A+-19.2821%2C+
+  camadas CNUC: ['cnuc_2025_08', 'cnuc_2025_08_pontos'] -> usando cnuc_2025_08
+unidades de conservação até 10 km 0 []
+----- Aptidão: clima, solos, calcário e unidades de conservação ok (1459s)
+
+===== Logística e agronegócio (OpenStreetMap) =====
+  overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+logística: pontos Counter({'Armazém, silo ou cooperativa': 58, 'Aeroporto com voos (IATA)': 37, 'Cidade': 32, 'Frigorífico / abatedouro': 20, 'Usina de açúcar / etanol': 13}) | linhas Counter({'Rodovia': 22, 'Ferrovia': 12})
+----- Logística e agronegócio (OpenStreetMap) ok (220s)
+
 ===== Pendências =====
-Counter({'Atenção': 197, 'Sem pendência identificada': 116, 'Prioridade média': 86, 'Prioridade alta': 52, 'Cancelado': 4})
+Counter({'Atenção': 199, 'Sem pendência identificada': 116, 'Prioridade média': 85, 'Prioridade alta': 52, 'Cancelado': 4})
 ----- Pendências ok (0s)
 
 ===== Config =====
-config ok Sertaneja 451 imóveis
+config ok Sertaneja 452 imóveis
 ----- Config ok (0s)
