@@ -1,62 +1,62 @@
 {
  "codigo": "4128500",
  "nome": "Wenceslau Braz",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-10",
  "area_municipio_ha": 39704.4,
  "car": {
-  "imoveis_total": 1720,
-  "imoveis_ativos": 1704,
-  "area_ativos_ha": 45647.7,
+  "imoveis_total": 1723,
+  "imoveis_ativos": 1707,
+  "area_ativos_ha": 45628.9,
   "status": {
-   "Ativo": 1703,
-   "Pendente": 1,
+   "Ativo": 1705,
+   "Pendente": 2,
    "Cancelado": 16
   },
   "condicao": {
-   "Aguardando análise": 1374,
-   "Em análise": 43,
+   "Aguardando análise": 1378,
+   "Em análise": 42,
    "Analisado, aguardando atendimento a notificação": 45,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 24,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 170,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 169,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 21,
-   "Aguardando análise, após revisão ou atendimento da notificação": 27
+   "Aguardando análise, após revisão ou atendimento da notificação": 28
   },
   "porte": {
-   "Pequena (até 4 MF)": 1578,
+   "Pequena (até 4 MF)": 1581,
    "Média (4 a 15 MF)": 117,
    "Grande (acima de 15 MF)": 9
   },
   "porte_area_ha": {
-   "Média (4 a 15 MF)": 14528.7,
-   "Pequena (até 4 MF)": 27663.4,
-   "Grande (acima de 15 MF)": 3455.6
+   "Grande (acima de 15 MF)": 3455.6,
+   "Pequena (até 4 MF)": 27664.0,
+   "Média (4 a 15 MF)": 14509.4
   },
   "faixa_vegetacao": {
+   "Sem informação": 190,
+   "Menos de 5%": 233,
    "20% ou mais": 935,
-   "Sem informação": 188,
    "5% a 10%": 101,
-   "Menos de 5%": 230,
-   "10% a 20%": 250
+   "10% a 20%": 248
   },
   "pendencia_nivel": {
-   "Atenção": 1357,
-   "Prioridade média": 154,
-   "Prioridade alta": 15,
-   "Sem pendência identificada": 178
+   "Atenção": 1354,
+   "Prioridade média": 160,
+   "Prioridade alta": 16,
+   "Sem pendência identificada": 177
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 294,
-   "Não localizado no SIGEF": 1315,
-   "Parcial": 95
+   "Não localizado no SIGEF": 1300,
+   "Certificado (≥ 50% da área)": 309,
+   "Parcial": 98
   },
   "possivel_deficit_rl": 27,
-  "atividade_sem_outorga": 38,
+  "atividade_sem_outorga": 46,
   "com_alerta": 3,
   "com_embargo_vigente": 0
  },
  "sigef": {
-  "parcelas": 463,
-  "area_ha": 11172.5
+  "parcelas": 490,
+  "area_ha": 11658.2
  },
  "alertas": {
   "n": 1,
@@ -68,29 +68,29 @@
   "situacao": {}
  },
  "outorgas_rurais": {
-  "n": 92,
+  "n": 89,
   "tipo": {
    "Poço (água subterrânea)": 28,
-   "Captação superficial": 61,
+   "Captação superficial": 58,
    "Obras e intervenções em rios": 1,
    "Lançamento de efluentes": 2
   }
  },
  "licencas": {
-  "n": 154,
+  "n": 186,
   "tipo": {
-   "Dispensa de licenciamento": 89,
-   "Licença Simplificada": 15,
-   "Licença de Operação": 31,
-   "Autorização Ambiental": 11,
-   "Licença Prévia / de Instalação": 3,
-   "Licença por Adesão e Compromisso": 5
+   "Dispensa de licenciamento": 100,
+   "Licença Simplificada": 16,
+   "Licença de Operação": 45,
+   "Licença Prévia / de Instalação": 7,
+   "Licença por Adesão e Compromisso": 8,
+   "Autorização Ambiental": 10
   },
   "situacao": {
-   "Vigente": 140,
-   "Vence em até 6 meses": 14
+   "Vigente": 177,
+   "Vence em até 6 meses": 9
   },
-  "vencidas_sem_renovacao": 187
+  "vencidas_sem_renovacao": 189
  },
  "mineracao": {
   "n": 19,

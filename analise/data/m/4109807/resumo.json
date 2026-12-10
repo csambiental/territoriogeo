@@ -1,61 +1,62 @@
 {
  "codigo": "4109807",
  "nome": "Ibiporã",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-10",
  "area_municipio_ha": 29710.7,
  "car": {
   "imoveis_total": 1140,
-  "imoveis_ativos": 1119,
-  "area_ativos_ha": 26187.9,
+  "imoveis_ativos": 1117,
+  "area_ativos_ha": 26214.9,
   "status": {
-   "Ativo": 1119,
-   "Cancelado": 21
+   "Ativo": 1110,
+   "Pendente": 7,
+   "Cancelado": 23
   },
   "condicao": {
-   "Aguardando análise": 597,
-   "Em análise": 15,
-   "Analisado, aguardando atendimento a notificação": 76,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 28,
+   "Aguardando análise": 595,
+   "Em análise": 17,
+   "Analisado, aguardando atendimento a notificação": 72,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 27,
    "Analisado, em conformidade com a Lei nº 12.651/2012": 369,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 13,
-   "Aguardando análise, após revisão ou atendimento da notificação": 21
+   "Aguardando análise, após revisão ou atendimento da notificação": 24
   },
   "porte": {
-   "Pequena (até 4 MF)": 1008,
-   "Média (4 a 15 MF)": 95,
+   "Pequena (até 4 MF)": 1007,
+   "Média (4 a 15 MF)": 94,
    "Grande (acima de 15 MF)": 16
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 13218.1,
-   "Grande (acima de 15 MF)": 5239.8,
-   "Média (4 a 15 MF)": 7730.0
+   "Grande (acima de 15 MF)": 5393.3,
+   "Pequena (até 4 MF)": 13195.9,
+   "Média (4 a 15 MF)": 7625.7
   },
   "faixa_vegetacao": {
-   "Sem informação": 16,
    "10% a 20%": 193,
+   "Sem informação": 16,
    "20% ou mais": 332,
    "Menos de 5%": 427,
-   "5% a 10%": 151
+   "5% a 10%": 149
   },
   "pendencia_nivel": {
-   "Atenção": 586,
-   "Prioridade média": 127,
-   "Prioridade alta": 62,
-   "Sem pendência identificada": 344
+   "Atenção": 585,
+   "Prioridade média": 131,
+   "Prioridade alta": 58,
+   "Sem pendência identificada": 343
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 919,
-   "Certificado (≥ 50% da área)": 168,
-   "Parcial": 32
+   "Não localizado no SIGEF": 902,
+   "Certificado (≥ 50% da área)": 178,
+   "Parcial": 37
   },
-  "possivel_deficit_rl": 75,
-  "atividade_sem_outorga": 18,
+  "possivel_deficit_rl": 74,
+  "atividade_sem_outorga": 21,
   "com_alerta": 5,
   "com_embargo_vigente": 0
  },
  "sigef": {
-  "parcelas": 301,
-  "area_ha": 8903.4
+  "parcelas": 332,
+  "area_ha": 9264.7
  },
  "alertas": {
   "n": 2,
@@ -69,9 +70,9 @@
   }
  },
  "outorgas_rurais": {
-  "n": 57,
+  "n": 58,
   "tipo": {
-   "Poço (água subterrânea)": 35,
+   "Poço (água subterrânea)": 36,
    "Captação superficial": 12,
    "Lançamento de efluentes": 4,
    "Obras e intervenções em rios": 3,
@@ -79,20 +80,20 @@
   }
  },
  "licencas": {
-  "n": 414,
+  "n": 663,
   "tipo": {
-   "Dispensa de licenciamento": 252,
-   "Licença de Operação": 74,
-   "Licença por Adesão e Compromisso": 16,
-   "Licença Prévia / de Instalação": 19,
-   "Licença Simplificada": 36,
-   "Autorização Ambiental": 17
+   "Dispensa de licenciamento": 344,
+   "Licença de Operação": 124,
+   "Licença Simplificada": 61,
+   "Licença Prévia / de Instalação": 47,
+   "Autorização Ambiental": 54,
+   "Licença por Adesão e Compromisso": 33
   },
   "situacao": {
-   "Vigente": 383,
-   "Vence em até 6 meses": 31
+   "Vigente": 626,
+   "Vence em até 6 meses": 37
   },
-  "vencidas_sem_renovacao": 749
+  "vencidas_sem_renovacao": 748
  },
  "mineracao": {
   "n": 44,

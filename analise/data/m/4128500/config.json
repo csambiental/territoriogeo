@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-23",
+ "atualizado_em": "2026-12-10",
  "resumo": [
   {
-   "valor": "1.704",
+   "valor": "1.707",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "29%",
+   "valor": "31%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -37,11 +37,11 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.704 imóveis ativos, 45.647 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.707 imóveis ativos, 45.628 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (191)",
-      "pct": 5.18
+      "rotulo": "Analisado – em conformidade (190)",
+      "pct": 5.11
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (24)",
@@ -49,26 +49,26 @@
      },
      {
       "rotulo": "Analisado – notificação pendente (45)",
-      "pct": 10.72
+      "pct": 10.73
      },
      {
-      "rotulo": "Em análise (43)",
-      "pct": 11.32
+      "rotulo": "Em análise (42)",
+      "pct": 11.1
      },
      {
-      "rotulo": "Aguardando análise (1401)",
-      "pct": 71.49
+      "rotulo": "Aguardando análise (1406)",
+      "pct": 71.79
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 10.547 ha certificados = 29,4% da área rural do CAR e 26,5% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 11.032 ha certificados = 30,6% da área rural do CAR e 27,7% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (399 parcelas)",
-      "pct": 29.15
+      "rotulo": "Registrada em cartório (426 parcelas)",
+      "pct": 30.4
      },
      {
       "rotulo": "Titulada, aguardando registro (10 parcelas)",
@@ -80,7 +80,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 70.65
+      "pct": 69.4
      }
     ]
    }
@@ -252,7 +252,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (29% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (31% da área do CAR)",
    "arquivo": "data/m/4128500/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -279,7 +279,7 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 399 parcelas, 10.476 ha",
+     "rotulo": "Registrada em cartório – 426 parcelas, 10.961 ha",
      "cor": "#2e7d32"
     },
     {
@@ -481,7 +481,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (154)",
+   "nome": "Licenças ambientais IAT – vigentes (186)",
    "arquivo": "data/m/4128500/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -544,7 +544,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (187)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (189)",
    "arquivo": "data/m/4128500/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -629,7 +629,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (92)",
+   "nome": "Outorgas em imóveis do CAR (89)",
    "arquivo": "data/m/4128500/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -687,7 +687,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (16)",
+   "nome": "Outorgas fora do CAR (14)",
    "arquivo": "data/m/4128500/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },
@@ -999,6 +999,7 @@
   "microbacias": "data/m/4128500/microbacias.geojson",
   "declividade": "data/m/4128500/declividade.json",
   "municipio": "Wenceslau Braz/PR",
+  "logistica": "data/m/4128500/logistica.geojson",
   "aptidao": "data/m/4128500/aptidao.json",
   "solos": "data/m/4128500/solos.geojson",
   "calcario": "data/m/4128500/calcario.geojson",

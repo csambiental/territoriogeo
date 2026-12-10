@@ -1,20 +1,20 @@
 {
  "codigo": "4124707",
  "nome": "São Jerônimo da Serra",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-10",
  "area_municipio_ha": 82201.3,
  "car": {
-  "imoveis_total": 1465,
-  "imoveis_ativos": 1449,
-  "area_ativos_ha": 78096.8,
+  "imoveis_total": 1467,
+  "imoveis_ativos": 1451,
+  "area_ativos_ha": 78256.7,
   "status": {
-   "Ativo": 1431,
-   "Pendente": 18,
+   "Ativo": 1430,
+   "Pendente": 21,
    "Cancelado": 16
   },
   "condicao": {
-   "Aguardando análise": 1053,
-   "Em análise": 12,
+   "Aguardando análise": 1054,
+   "Em análise": 13,
    "Analisado, aguardando atendimento a notificação": 80,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 61,
    "Analisado, em conformidade com a Lei nº 12.651/2012": 212,
@@ -22,41 +22,41 @@
    "Aguardando análise, após revisão ou atendimento da notificação": 16
   },
   "porte": {
-   "Pequena (até 4 MF)": 1241,
-   "Média (4 a 15 MF)": 172,
+   "Pequena (até 4 MF)": 1242,
+   "Média (4 a 15 MF)": 173,
    "Grande (acima de 15 MF)": 36
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 32349.9,
-   "Grande (acima de 15 MF)": 17792.2,
-   "Média (4 a 15 MF)": 27954.7
+   "Pequena (até 4 MF)": 32359.0,
+   "Média (4 a 15 MF)": 28105.6,
+   "Grande (acima de 15 MF)": 17792.2
   },
   "faixa_vegetacao": {
-   "20% ou mais": 901,
-   "Menos de 5%": 202,
-   "Sem informação": 24,
+   "20% ou mais": 903,
+   "Menos de 5%": 200,
+   "Sem informação": 25,
    "5% a 10%": 101,
-   "10% a 20%": 221
+   "10% a 20%": 222
   },
   "pendencia_nivel": {
-   "Prioridade média": 280,
-   "Atenção": 1102,
-   "Prioridade alta": 54,
+   "Prioridade alta": 55,
+   "Atenção": 1108,
+   "Prioridade média": 275,
    "Sem pendência identificada": 13
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 1074,
-   "Certificado (≥ 50% da área)": 281,
-   "Parcial": 94
+   "Não localizado no SIGEF": 992,
+   "Certificado (≥ 50% da área)": 354,
+   "Parcial": 105
   },
   "possivel_deficit_rl": 34,
-  "atividade_sem_outorga": 5,
+  "atividade_sem_outorga": 10,
   "com_alerta": 10,
   "com_embargo_vigente": 0
  },
  "sigef": {
-  "parcelas": 402,
-  "area_ha": 28757.3
+  "parcelas": 488,
+  "area_ha": 31908.3
  },
  "alertas": {
   "n": 9,
@@ -68,27 +68,27 @@
   "situacao": {}
  },
  "outorgas_rurais": {
-  "n": 64,
+  "n": 63,
   "tipo": {
-   "Captação superficial": 52,
+   "Captação superficial": 51,
    "Obras e intervenções em rios": 4,
    "Poço (água subterrânea)": 8
   }
  },
  "licencas": {
-  "n": 71,
+  "n": 92,
   "tipo": {
-   "Dispensa de licenciamento": 50,
-   "Licença por Adesão e Compromisso": 7,
-   "Licença de Operação": 8,
+   "Dispensa de licenciamento": 70,
+   "Licença Prévia / de Instalação": 4,
+   "Licença de Operação": 9,
    "Licença Simplificada": 3,
-   "Licença Prévia / de Instalação": 3
+   "Licença por Adesão e Compromisso": 6
   },
   "situacao": {
-   "Vigente": 66,
-   "Vence em até 6 meses": 5
+   "Vigente": 88,
+   "Vence em até 6 meses": 4
   },
-  "vencidas_sem_renovacao": 70
+  "vencidas_sem_renovacao": 72
  },
  "mineracao": {
   "n": 54,
@@ -97,7 +97,7 @@
    "Pesquisa mineral": 14,
    "Disponibilidade": 8
   },
-  "imoveis": 108
+  "imoveis": 109
  },
  "risco_sgb": {
   "n": 0,
