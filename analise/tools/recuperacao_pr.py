@@ -82,7 +82,7 @@ for nome, url in [('Termo de Compromisso', 'Termo_Compromisso'), ('TAC', 'Termo_
         p = f['properties']; link = str(p.get('link_site') or '').strip().replace(' ', '%20')
         add(f, {'fonte': f'IAT – {nome}', 'tipo': nome, 'motivo': ' – '.join(x for x in [txt(p.get('relativo_motivo')).capitalize(), txt(p.get('tipo_atividade')).capitalize()] if x),
                 'data': data(p.get('data_aprovacao')), 'situacao': 'Assinado', 'prazo': txt(p.get('prazo_cumprimento')).lower(),
-                'protocolo': txt(p.get('num_protocolo')), 'doc': link if link.startswith('https://') else ''})
+                'protocolo': txt(p.get('num_protocolo'))})   # links do site do IAT para os termos estão fora do ar (404 em dez/2026)
 # 5) Ibama – Recooperar (áreas de recuperação no PR)
 for f in camada('https://pamgia.ibama.gov.br/server/rest/services/01_Publicacoes/recooperar_dash_publico/FeatureServer/38', "sg_uf='PR'"):
     p = f['properties']
