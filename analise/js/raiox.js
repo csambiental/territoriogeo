@@ -32,14 +32,19 @@ const RX_PUBLICO = /\b(PREFEITURA|MUNICIPIO|ESTADO DO PARANA|GOVERNO|SECRETARIA|
 const RX_STOP = new Set(('LTDA EIRELI EPP MEI SOCIEDADE ANONIMA COMERCIO INDUSTRIA AGRO AGROPECUARIA AGRICOLA AGROINDUSTRIAL SEMENTES FAZENDA FAZENDAS SITIO TRANSPORTES TRANSPORTADORA SERVICOS CEREAIS ARMAZENS ' +
     'IMPORTACAO EXPORTACAO FILHO FILHOS JUNIOR NETO SOBRINHO COOPERATIVA GRAOS POSTO POSTOS COMBUSTIVEIS GRUPO HOLDING PARTICIPACOES EMPREENDIMENTOS ADMINISTRACAO ' +
     'SILVA SANTOS OLIVEIRA SOUZA SOUSA PEREIRA LIMA FERREIRA COSTA RODRIGUES ALVES GOMES RIBEIRO MARTINS CARVALHO ALMEIDA LOPES SOARES FERNANDES VIEIRA BARBOSA ROCHA DIAS NASCIMENTO ' +
-    'ANDRADE MOREIRA NUNES MARQUES MACHADO MENDES FREITAS CARDOSO RAMOS GONCALVES SANTANA TEIXEIRA CORREA BATISTA CAMPOS MIRANDA ARAUJO MORAES BORGES PINTO CAVALCANTI').split(' '));
+    'ANDRADE MOREIRA NUNES MARQUES MACHADO MENDES FREITAS CARDOSO RAMOS GONCALVES SANTANA TEIXEIRA CORREA BATISTA CAMPOS MIRANDA ARAUJO MORAES BORGES PINTO CAVALCANTI ' +
+    'BRASIL BRASILEIRA PARANA NORTE CONSTRUTORA CONSTRUCOES CONSTRUCAO INCORPORADORA INCORPORACOES LOTEADORA IMOVEIS IMOBILIARIA DISTRIBUIDORA DISTRIBUICAO DERIVADOS PRODUTOS PETROLEO ' +
+    'INFRAESTRUTURA TELECOM TELECOMUNICACOES MERCADOS MERCADO ATACADISTA VAREJISTA ALIMENTOS ALIMENTICIOS QUIMICA MATERIAIS EQUIPAMENTOS SOLUCOES ENGENHARIA CONSULTORIA GESTAO RESIDUOS LONDRINA').split(' '));
 const rxTokens = s => rxNomeNorm(s).split(' ').filter(t => t.length >= 4 && !RX_STOP.has(t));
 // grupo de titulares: os informados pelo analista ou, sem isso, os titulares (não públicos) das licenças dentro do imóvel + nomes da base com o mesmo sobrenome/razão
 function rxTitulares(r, lista) {
     const inf = (Array.isArray(window.RX_TITULARES) ? window.RX_TITULARES : []).map(x => String(x).trim()).filter(Boolean);
     const dentro = (r.lic?.dentro || []).map(x => x.f.properties.nome).filter(Boolean);
     const base = inf.length ? inf : dentro.filter(n => !RX_PUBLICO.test(rxNomeNorm(n)));
-    const tk = new Set(base.flatMap(rxTokens)), exatos = new Set(base.map(rxNomeNorm));
+    // palavra só identifica o grupo se for rara na base (ex.: TRIUNFO sim; BRASIL, CONSTRUTORA, DISTRIBUIDORA não)
+    const df = new Map(); for (const n of new Set(lista.map(l => rxNomeNorm(l.nome)))) for (const t of new Set(rxTokens(n))) df.set(t, (df.get(t) || 0) + 1);
+    const lim = Math.max(3, Math.round(df.size ? new Set(lista.map(l => rxNomeNorm(l.nome))).size * 0.002 : 3));
+    const tk = new Set(base.flatMap(rxTokens).filter(t => inf.length || (df.get(t) || 0) <= lim)), exatos = new Set(base.map(rxNomeNorm));
     const doGrupo = n => { const N = rxNomeNorm(n); if (!N) return false; if (exatos.has(N)) return true; if (RX_PUBLICO.test(N)) return false; return rxTokens(n).some(t => tk.has(t)); };
     const nomes = [...new Set([...dentro, ...lista.map(l => l.nome)].filter(doGrupo).map(n => n.trim()))].sort();
     return { informados: inf.length > 0, nomes, doGrupo };
