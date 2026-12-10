@@ -46,7 +46,8 @@ function rxTitulares(r, lista) {
     const lim = Math.max(3, Math.round(df.size ? new Set(lista.map(l => rxNomeNorm(l.nome))).size * 0.002 : 3));
     const tk = new Set(base.flatMap(rxTokens).filter(t => inf.length || (df.get(t) || 0) <= lim)), exatos = new Set(base.map(rxNomeNorm));
     const doGrupo = n => { const N = rxNomeNorm(n); if (!N) return false; if (exatos.has(N)) return true; if (RX_PUBLICO.test(N)) return false; return rxTokens(n).some(t => tk.has(t)); };
-    const nomes = [...new Set([...dentro, ...lista.map(l => l.nome)].filter(doGrupo).map(n => n.trim()))].sort();
+    const porNorm = new Map(); for (const n of [...dentro, ...lista.map(l => l.nome)].filter(doGrupo).map(n => n.trim())) if (!porNorm.has(rxNomeNorm(n))) porNorm.set(rxNomeNorm(n), n);   // grafias da mesma razão social (S.A / S/A) viram uma linha
+    const nomes = [...porNorm.values()].sort();
     return { informados: inf.length > 0, nomes, doGrupo };
 }
 // atividades equivalentes para reconhecer a licença que substituiu outra (lista a validar pela equipe técnica)
