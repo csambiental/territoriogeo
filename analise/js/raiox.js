@@ -363,7 +363,7 @@ async function analisarImovel(nome, alvoCustom) {
         const [aptJ, solA, calA, ucA, logA] = await Promise.all([C.aptidao, C.solos, C.calcario, C.ucs, C.logistica].map(a => a ? rxJSON(a).catch(() => null) : Promise.resolve(null)));
         RX_DERAL = RX_DERAL || await rxJSON('data/itr/precos_deral_2026.json').catch(() => null);
         let licV = (C.licencas ? C.licencas.replace('.geojson', '_vencidas.geojson') : null) ? await rxJSON(C.licencas ? C.licencas.replace('.geojson', '_vencidas.geojson') : null).catch(() => ({ features: [] })) : { features: [] };
-        let vizinhos = cars.filter(f => f.properties.situacao !== 'Cancelado' && !f.properties.ficticio);
+        let vizinhos = cars.filter(f => f.properties.situacao !== 'Cancelado' && !f.properties.ficticio && f !== alvo && (alvoCustom || f.properties.nome !== p.nome));   // o próprio imóvel não conta como vizinho (o perímetro do SICAR pode vir como cópia)
         if (p.ficticio && C.demo) {  // imóvel de exemplo: só as camadas fictícias, nada de dados reais de terceiros
             const dm = await rxJSON(C.demo), so = k => ({ features: dm.features.filter(f => f.properties.camada === k) }), vazio = { features: [] };
             vizinhos = so('car').features; sigef = so('sigef'); emb = vazio; alertas = vazio; outR = so('outorga'); outU = vazio;
