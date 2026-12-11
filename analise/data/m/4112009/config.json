@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-26",
+ "atualizado_em": "2026-12-11",
  "resumo": [
   {
    "valor": "1.860",
@@ -64,15 +64,15 @@
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 94.881 ha certificados = 69,9% da área rural do CAR e 65,3% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 95.169 ha certificados = 70,1% da área rural do CAR e 65,5% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (726 parcelas)",
-      "pct": 66.0
+      "rotulo": "Registrada em cartório (745 parcelas)",
+      "pct": 66.21
      },
      {
-      "rotulo": "Titulada, aguardando registro (133 parcelas)",
-      "pct": 3.9
+      "rotulo": "Titulada, aguardando registro (134 parcelas)",
+      "pct": 3.91
      },
      {
       "rotulo": "Certificada no INCRA, sem registro (em processo) (1 parcelas)",
@@ -80,7 +80,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 30.07
+      "pct": 29.86
      }
     ]
    }
@@ -279,11 +279,11 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 726 parcelas, 88.875 ha",
+     "rotulo": "Registrada em cartório – 745 parcelas, 89.159 ha",
      "cor": "#2e7d32"
     },
     {
-     "rotulo": "Titulada, aguardando registro – 133 parcelas, 5.969 ha",
+     "rotulo": "Titulada, aguardando registro – 134 parcelas, 5.974 ha",
      "cor": "#29b6f6"
     },
     {
@@ -479,6 +479,103 @@
    "fonte": "Funai (terras indígenas) e Incra (territórios quilombolas), via serviço geográfico da ANM. Inclui as áreas a até 10 km do município."
   },
   {
+   "id": "licencas",
+   "secao": "Licenciamento",
+   "nome": "Licenças ambientais IAT – vigentes (316)",
+   "arquivo": "data/m/4112009/licencas.geojson",
+   "geometria": "ponto",
+   "icone": "dot",
+   "cor": "#1565c0",
+   "cor_por": "grupo",
+   "cores": {
+    "Licença de Operação": "#1565c0",
+    "Licença Simplificada": "#26a69a",
+    "Licença por Adesão e Compromisso": "#7e57c2",
+    "Licença Prévia / de Instalação": "#ef6c00",
+    "Dispensa de licenciamento": "#9e9e9e",
+    "Autorização Ambiental": "#c2185b"
+   },
+   "rotulo_campo": "nome",
+   "rotulo_minzoom": 14,
+   "clicavel": true,
+   "prioridade": true,
+   "campos": [
+    "Modalidade",
+    "Situação",
+    "Atividade",
+    "Atividade específica",
+    "Grupo de atividade",
+    "Outorga de captação",
+    "Nº do documento",
+    "Emissão",
+    "Validade",
+    "Protocolo",
+    "Sistema",
+    "Localização"
+   ],
+   "legenda_itens": [
+    {
+     "rotulo": "Licença de Operação",
+     "cor": "#1565c0"
+    },
+    {
+     "rotulo": "Licença Simplificada",
+     "cor": "#26a69a"
+    },
+    {
+     "rotulo": "Licença por Adesão e Compromisso",
+     "cor": "#7e57c2"
+    },
+    {
+     "rotulo": "Licença Prévia / de Instalação",
+     "cor": "#ef6c00"
+    },
+    {
+     "rotulo": "Dispensa de licenciamento",
+     "cor": "#9e9e9e"
+    },
+    {
+     "rotulo": "Autorização Ambiental",
+     "cor": "#c2185b"
+    }
+   ],
+   "fonte": "IAT-PR – licenciamento ambiental (SGA e SIA): camada pública do GeoPR e consulta pública do SGA"
+  },
+  {
+   "id": "licencas-vencidas",
+   "secao": "Licenciamento",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (286)",
+   "arquivo": "data/m/4112009/licencas_vencidas.geojson",
+   "geometria": "ponto",
+   "icone": "dot",
+   "cor": "#9e9e9e",
+   "rotulo_campo": "nome",
+   "rotulo_minzoom": 14,
+   "clicavel": true,
+   "prioridade": false,
+   "campos": [
+    "Modalidade",
+    "Situação",
+    "Atividade",
+    "Atividade específica",
+    "Grupo de atividade",
+    "Outorga de captação",
+    "Nº do documento",
+    "Emissão",
+    "Validade",
+    "Protocolo",
+    "Sistema",
+    "Localização"
+   ],
+   "legenda_itens": [
+    {
+     "rotulo": "Licença vencida sem licença mais recente do mesmo titular e atividade",
+     "cor": "#9e9e9e"
+    }
+   ],
+   "fonte": "IAT-PR – licenciamento ambiental (SGA e SIA): camada pública do GeoPR e consulta pública do SGA"
+  },
+  {
    "secao": "Outorgas de água (SIGARH)",
    "geometria": "ponto",
    "icone": "dot",
@@ -532,7 +629,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (108)",
+   "nome": "Outorgas em imóveis do CAR (110)",
    "arquivo": "data/m/4112009/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -869,6 +966,20 @@
    "texto": "Conheça o Instituto Biosimos"
   }
  },
+ "licencas": {
+  "arquivo": "data/m/4112009/licencas.json",
+  "camada": "licencas",
+  "cores": {
+   "Licença de Operação": "#1565c0",
+   "Licença Simplificada": "#26a69a",
+   "Licença por Adesão e Compromisso": "#7e57c2",
+   "Licença Prévia / de Instalação": "#ef6c00",
+   "Dispensa de licenciamento": "#9e9e9e",
+   "Autorização Ambiental": "#c2185b"
+  },
+  "titulo": "Licenças ambientais em Jaguariaíva",
+  "subtitulo": "Licenças, dispensas e autorizações emitidas pelo IAT (SGA e SIA), com a localização cadastrada no licenciamento. Titular conforme consta na consulta pública do SGA."
+ },
  "busca_niveis": [
   "Prioridade alta",
   "Prioridade média"
@@ -882,7 +993,7 @@
    "data/m/4112009/outorgas_rural.geojson",
    "data/m/4112009/outorgas_urbana.geojson"
   ],
-  "licencas": null,
+  "licencas": "data/m/4112009/licencas.geojson",
   "barragens": "data/m/4112009/barragens.geojson",
   "massas": "data/m/4112009/massas_dagua.geojson",
   "microbacias": "data/m/4112009/microbacias.geojson",

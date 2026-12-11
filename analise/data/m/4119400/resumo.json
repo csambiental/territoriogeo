@@ -1,7 +1,7 @@
 {
  "codigo": "4119400",
  "nome": "Piraí do Sul",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-11",
  "area_municipio_ha": 134236.0,
  "car": {
   "imoveis_total": 2143,
@@ -27,9 +27,9 @@
    "Grande (acima de 15 MF)": 107
   },
   "porte_area_ha": {
-   "Grande (acima de 15 MF)": 78593.8,
+   "Média (4 a 15 MF)": 26756.2,
    "Pequena (até 4 MF)": 25791.7,
-   "Média (4 a 15 MF)": 26756.2
+   "Grande (acima de 15 MF)": 78593.8
   },
   "faixa_vegetacao": {
    "20% ou mais": 1689,
@@ -39,24 +39,24 @@
    "Sem informação": 18
   },
   "pendencia_nivel": {
-   "Atenção": 1269,
-   "Prioridade média": 398,
-   "Prioridade alta": 148,
-   "Sem pendência identificada": 301
+   "Atenção": 1257,
+   "Prioridade média": 411,
+   "Prioridade alta": 150,
+   "Sem pendência identificada": 298
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 1609,
-   "Certificado (≥ 50% da área)": 455,
-   "Parcial": 52
+   "Não localizado no SIGEF": 1585,
+   "Certificado (≥ 50% da área)": 475,
+   "Parcial": 56
   },
   "possivel_deficit_rl": 40,
-  "atividade_sem_outorga": 150,
+  "atividade_sem_outorga": 167,
   "com_alerta": 58,
   "com_embargo_vigente": 11
  },
  "sigef": {
-  "parcelas": 772,
-  "area_ha": 72009.1
+  "parcelas": 820,
+  "area_ha": 73149.9
  },
  "alertas": {
   "n": 39,
@@ -71,9 +71,9 @@
   }
  },
  "outorgas_rurais": {
-  "n": 192,
+  "n": 193,
   "tipo": {
-   "Poço (água subterrânea)": 58,
+   "Poço (água subterrânea)": 59,
    "Captação superficial": 124,
    "Obras e intervenções em rios": 1,
    "Barragem / soleira": 7,
@@ -81,20 +81,20 @@
   }
  },
  "licencas": {
-  "n": 451,
+  "n": 522,
   "tipo": {
-   "Licença Simplificada": 103,
-   "Dispensa de licenciamento": 187,
-   "Licença por Adesão e Compromisso": 33,
-   "Licença de Operação": 76,
-   "Licença Prévia / de Instalação": 13,
-   "Autorização Ambiental": 39
+   "Dispensa de licenciamento": 202,
+   "Licença Simplificada": 118,
+   "Licença de Operação": 82,
+   "Licença Prévia / de Instalação": 15,
+   "Licença por Adesão e Compromisso": 65,
+   "Autorização Ambiental": 40
   },
   "situacao": {
-   "Vence em até 6 meses": 42,
-   "Vigente": 409
+   "Vigente": 484,
+   "Vence em até 6 meses": 38
   },
-  "vencidas_sem_renovacao": 436
+  "vencidas_sem_renovacao": 443
  },
  "mineracao": {
   "n": 68,

@@ -1,7 +1,7 @@
 {
  "codigo": "4112009",
  "nome": "Jaguariaíva",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-11",
  "area_municipio_ha": 144977.2,
  "car": {
   "imoveis_total": 1873,
@@ -39,29 +39,29 @@
    "5% a 10%": 37
   },
   "pendencia_nivel": {
-   "Atenção": 1173,
-   "Prioridade média": 269,
-   "Prioridade alta": 62,
-   "Sem pendência identificada": 356
+   "Atenção": 1157,
+   "Prioridade média": 278,
+   "Prioridade alta": 71,
+   "Sem pendência identificada": 354
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 552,
-   "Não localizado no SIGEF": 1249,
-   "Parcial": 59
+   "Certificado (≥ 50% da área)": 551,
+   "Não localizado no SIGEF": 1251,
+   "Parcial": 58
   },
   "possivel_deficit_rl": 39,
-  "atividade_sem_outorga": 0,
-  "com_alerta": 40,
+  "atividade_sem_outorga": 22,
+  "com_alerta": 41,
   "com_embargo_vigente": 3
  },
  "sigef": {
-  "parcelas": 862,
-  "area_ha": 96144.4
+  "parcelas": 882,
+  "area_ha": 96431.9
  },
  "alertas": {
-  "n": 34,
-  "area_ha": 246.1,
-  "imoveis": 50
+  "n": 35,
+  "area_ha": 260.4,
+  "imoveis": 52
  },
  "embargos": {
   "n": 3,
@@ -70,27 +70,37 @@
   }
  },
  "outorgas_rurais": {
-  "n": 108,
+  "n": 110,
   "tipo": {
-   "Poço (água subterrânea)": 24,
+   "Poço (água subterrânea)": 25,
    "Captação superficial": 77,
-   "Lançamento de efluentes": 2,
+   "Lançamento de efluentes": 3,
    "Barragem / soleira": 2,
    "Obras e intervenções em rios": 3
   }
  },
  "licencas": {
-  "n": 0,
-  "tipo": {},
-  "situacao": {},
-  "vencidas_sem_renovacao": 0
+  "n": 316,
+  "tipo": {
+   "Licença Simplificada": 34,
+   "Dispensa de licenciamento": 92,
+   "Licença de Operação": 66,
+   "Licença Prévia / de Instalação": 11,
+   "Licença por Adesão e Compromisso": 72,
+   "Autorização Ambiental": 41
+  },
+  "situacao": {
+   "Vigente": 285,
+   "Vence em até 6 meses": 31
+  },
+  "vencidas_sem_renovacao": 286
  },
  "mineracao": {
   "n": 67,
   "fase": {
-   "Lavra / extração": 24,
+   "Lavra / extração": 25,
    "Disponibilidade": 14,
-   "Pesquisa mineral": 29
+   "Pesquisa mineral": 28
   },
   "imoveis": 372
  },

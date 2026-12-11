@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-24",
+ "atualizado_em": "2026-12-11",
  "resumo": [
   {
    "valor": "500",
@@ -64,15 +64,15 @@
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 13.013 ha certificados = 62,3% da área rural do CAR e 57,4% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 13.034 ha certificados = 62,4% da área rural do CAR e 57,5% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (215 parcelas)",
-      "pct": 62.31
+      "rotulo": "Registrada em cartório (220 parcelas)",
+      "pct": 62.4
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 37.69
+      "pct": 37.6
      }
     ]
    }
@@ -267,7 +267,7 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 215 parcelas, 13.013 ha",
+     "rotulo": "Registrada em cartório – 220 parcelas, 13.034 ha",
      "cor": "#2e7d32"
     }
    ]
@@ -461,7 +461,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (34)",
+   "nome": "Licenças ambientais IAT – vigentes (39)",
    "arquivo": "data/m/4126009/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
