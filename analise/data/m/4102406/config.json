@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-12",
  "resumo": [
   {
    "valor": "1.607",
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "33%",
+   "valor": "36%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -64,15 +64,19 @@
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 13.299 ha certificados = 32,7% da área rural do CAR e 29,9% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 14.597 ha certificados = 35,9% da área rural do CAR e 32,8% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (389 parcelas)",
-      "pct": 32.69
+      "rotulo": "Registrada em cartório (408 parcelas)",
+      "pct": 35.9
+     },
+     {
+      "rotulo": "Certificada no INCRA, sem registro (em processo) (86 parcelas; área já contada como registrada)",
+      "pct": 0.0
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 67.31
+      "pct": 64.1
      }
     ]
    }
@@ -240,7 +244,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (33% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (36% da área do CAR)",
    "arquivo": "data/m/4102406/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -267,8 +271,12 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 389 parcelas, 13.299 ha",
+     "rotulo": "Registrada em cartório – 408 parcelas, 14.597 ha",
      "cor": "#2e7d32"
+    },
+    {
+     "rotulo": "Certificada no INCRA, sem registro (em processo) – 86 parcelas, 730 ha (quase toda sobre áreas já registradas)",
+     "cor": "#ff9800"
     }
    ]
   },
@@ -766,7 +774,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (16)",
+   "nome": "Barragens cadastradas – SNISB/IAT (18)",
    "arquivo": "data/m/4102406/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",

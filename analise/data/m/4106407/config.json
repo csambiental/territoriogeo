@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-12",
  "resumo": [
   {
    "valor": "971",
@@ -64,15 +64,19 @@
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 27.695 ha certificados = 49,6% da área rural do CAR e 43,6% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 27.908 ha certificados = 49,9% da área rural do CAR e 44,0% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (639 parcelas)",
-      "pct": 49.57
+      "rotulo": "Registrada em cartório (655 parcelas)",
+      "pct": 49.91
+     },
+     {
+      "rotulo": "Titulada, aguardando registro (2 parcelas)",
+      "pct": 0.02
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 50.43
+      "pct": 50.07
      }
     ]
    }
@@ -271,8 +275,12 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 639 parcelas, 27.695 ha",
+     "rotulo": "Registrada em cartório – 655 parcelas, 27.899 ha",
      "cor": "#2e7d32"
+    },
+    {
+     "rotulo": "Titulada, aguardando registro – 2 parcelas, 9 ha",
+     "cor": "#29b6f6"
     }
    ]
   },
@@ -465,7 +473,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (257)",
+   "nome": "Licenças ambientais IAT – vigentes (256)",
    "arquivo": "data/m/4106407/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -528,7 +536,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (337)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (338)",
    "arquivo": "data/m/4106407/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -770,7 +778,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (28)",
+   "nome": "Barragens cadastradas – SNISB/IAT (35)",
    "arquivo": "data/m/4106407/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",

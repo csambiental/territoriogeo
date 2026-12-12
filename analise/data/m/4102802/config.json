@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-11-27",
+ "atualizado_em": "2026-12-12",
  "resumo": [
   {
    "valor": "548",
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "52%",
+   "valor": "54%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -64,15 +64,19 @@
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 12.284 ha certificados = 52,0% da área rural do CAR e 50,7% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 12.758 ha certificados = 53,7% da área rural do CAR e 52,6% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (280 parcelas)",
-      "pct": 51.97
+      "rotulo": "Registrada em cartório (303 parcelas)",
+      "pct": 53.71
+     },
+     {
+      "rotulo": "Certificada no INCRA, sem registro (em processo) (6 parcelas)",
+      "pct": 0.01
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 48.03
+      "pct": 46.28
      }
     ]
    }
@@ -240,7 +244,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (52% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (54% da área do CAR)",
    "arquivo": "data/m/4102802/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -267,8 +271,12 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 280 parcelas, 12.284 ha",
+     "rotulo": "Registrada em cartório – 303 parcelas, 12.670 ha",
      "cor": "#2e7d32"
+    },
+    {
+     "rotulo": "Certificada no INCRA, sem registro (em processo) – 6 parcelas, 88 ha",
+     "cor": "#ff9800"
     }
    ]
   },
@@ -461,7 +469,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (55)",
+   "nome": "Licenças ambientais IAT – vigentes (91)",
    "arquivo": "data/m/4102802/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -524,7 +532,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (140)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (138)",
    "arquivo": "data/m/4102802/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -609,7 +617,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (12)",
+   "nome": "Outorgas em imóveis do CAR (13)",
    "arquivo": "data/m/4102802/outorgas_rural.geojson",
    "cor": "#00acc1"
   },

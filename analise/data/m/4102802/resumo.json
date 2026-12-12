@@ -1,7 +1,7 @@
 {
  "codigo": "4102802",
  "nome": "Bela Vista do Paraíso",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-12",
  "area_municipio_ha": 24216.3,
  "car": {
   "imoveis_total": 563,
@@ -27,9 +27,9 @@
    "Média (4 a 15 MF)": 39
   },
   "porte_area_ha": {
-   "Média (4 a 15 MF)": 4533.6,
    "Grande (acima de 15 MF)": 10442.2,
-   "Pequena (até 4 MF)": 9466.3
+   "Pequena (até 4 MF)": 9466.3,
+   "Média (4 a 15 MF)": 4533.6
   },
   "faixa_vegetacao": {
    "Menos de 5%": 281,
@@ -39,24 +39,24 @@
    "Sem informação": 2
   },
   "pendencia_nivel": {
-   "Atenção": 245,
-   "Prioridade média": 45,
-   "Prioridade alta": 27,
-   "Sem pendência identificada": 231
+   "Atenção": 243,
+   "Prioridade média": 47,
+   "Prioridade alta": 28,
+   "Sem pendência identificada": 230
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 171,
-   "Não localizado no SIGEF": 354,
-   "Parcial": 23
+   "Certificado (≥ 50% da área)": 180,
+   "Não localizado no SIGEF": 341,
+   "Parcial": 27
   },
   "possivel_deficit_rl": 43,
-  "atividade_sem_outorga": 12,
+  "atividade_sem_outorga": 16,
   "com_alerta": 1,
   "com_embargo_vigente": 0
  },
  "sigef": {
-  "parcelas": 280,
-  "area_ha": 12949.2
+  "parcelas": 309,
+  "area_ha": 13427.3
  },
  "alertas": {
   "n": 1,
@@ -70,27 +70,28 @@
   }
  },
  "outorgas_rurais": {
-  "n": 12,
+  "n": 13,
   "tipo": {
-   "Poço (água subterrânea)": 8,
+   "Poço (água subterrânea)": 9,
    "Captação superficial": 3,
    "Obras e intervenções em rios": 1
   }
  },
  "licencas": {
-  "n": 55,
+  "n": 91,
   "tipo": {
-   "Dispensa de licenciamento": 29,
-   "Licença de Operação": 7,
-   "Licença Simplificada": 11,
-   "Autorização Ambiental": 2,
-   "Licença Prévia / de Instalação": 6
+   "Dispensa de licenciamento": 39,
+   "Licença Simplificada": 14,
+   "Licença de Operação": 19,
+   "Licença Prévia / de Instalação": 12,
+   "Licença por Adesão e Compromisso": 5,
+   "Autorização Ambiental": 2
   },
   "situacao": {
-   "Vigente": 51,
-   "Vence em até 6 meses": 4
+   "Vigente": 89,
+   "Vence em até 6 meses": 2
   },
-  "vencidas_sem_renovacao": 140
+  "vencidas_sem_renovacao": 138
  },
  "mineracao": {
   "n": 1,
