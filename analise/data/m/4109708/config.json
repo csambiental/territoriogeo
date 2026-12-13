@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-07",
+ "atualizado_em": "2026-12-13",
  "resumo": [
   {
-   "valor": "1.800",
+   "valor": "1.799",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "91,2 mil",
+   "valor": "90,9 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "48%",
+   "valor": "52%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -37,46 +37,50 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.800 imóveis ativos, 91.208 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.799 imóveis ativos, 90.852 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (480)",
-      "pct": 4.69
+      "pct": 4.71
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (145)",
-      "pct": 3.66
+      "pct": 3.68
      },
      {
-      "rotulo": "Analisado – notificação pendente (130)",
-      "pct": 36.39
+      "rotulo": "Analisado – notificação pendente (129)",
+      "pct": 36.53
      },
      {
-      "rotulo": "Em análise (42)",
-      "pct": 16.31
+      "rotulo": "Em análise (43)",
+      "pct": 16.39
      },
      {
-      "rotulo": "Aguardando análise (1003)",
-      "pct": 38.94
+      "rotulo": "Aguardando análise (1002)",
+      "pct": 38.7
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 41.786 ha certificados = 48,1% da área rural do CAR e 46,5% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 44.859 ha certificados = 51,7% da área rural do CAR e 50,0% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (407 parcelas)",
-      "pct": 48.02
+      "rotulo": "Registrada em cartório (445 parcelas)",
+      "pct": 51.54
      },
      {
-      "rotulo": "Titulada, aguardando registro (12 parcelas)",
-      "pct": 0.11
+      "rotulo": "Titulada, aguardando registro (13 parcelas)",
+      "pct": 0.14
+     },
+     {
+      "rotulo": "Certificada no INCRA, sem registro (em processo) (302 parcelas; área já contada como registrada)",
+      "pct": 0.02
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 51.87
+      "pct": 48.29
      }
     ]
    }
@@ -244,7 +248,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (48% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (52% da área do CAR)",
    "arquivo": "data/m/4109708/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -271,12 +275,16 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 407 parcelas, 41.697 ha",
+     "rotulo": "Registrada em cartório – 445 parcelas, 44.721 ha",
      "cor": "#2e7d32"
     },
     {
-     "rotulo": "Titulada, aguardando registro – 12 parcelas, 89 ha",
+     "rotulo": "Titulada, aguardando registro – 13 parcelas, 123 ha",
      "cor": "#29b6f6"
+    },
+    {
+     "rotulo": "Certificada no INCRA, sem registro (em processo) – 302 parcelas, 3.709 ha (quase toda sobre áreas já registradas)",
+     "cor": "#ff9800"
     }
    ]
   },
@@ -469,7 +477,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (250)",
+   "nome": "Licenças ambientais IAT – vigentes (251)",
    "arquivo": "data/m/4109708/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -617,7 +625,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (267)",
+   "nome": "Outorgas em imóveis do CAR (265)",
    "arquivo": "data/m/4109708/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -675,7 +683,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (31)",
+   "nome": "Outorgas fora do CAR (32)",
    "arquivo": "data/m/4109708/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },

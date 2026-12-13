@@ -1,61 +1,60 @@
 {
  "codigo": "4128401",
  "nome": "Uraí",
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-13",
  "area_municipio_ha": 23733.6,
  "car": {
-  "imoveis_total": 888,
+  "imoveis_total": 864,
   "imoveis_ativos": 864,
-  "area_ativos_ha": 23128.3,
+  "area_ativos_ha": 22717.6,
   "status": {
-   "Ativo": 864,
-   "Cancelado": 24
+   "Ativo": 864
   },
   "condicao": {
-   "Aguardando análise": 516,
-   "Em análise": 7,
-   "Analisado, aguardando atendimento a notificação": 39,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 25,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 248,
-   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 12,
-   "Aguardando análise, após revisão ou atendimento da notificação": 17
+   "Aguardando analise": 516,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 248,
+   "Analisado, aguardando atendimento a notificacao": 39,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 17,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 12,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 25,
+   "Em analise": 7
   },
   "porte": {
-   "Pequena (até 4 MF)": 812,
+   "Pequena (até 4 MF)": 813,
    "Média (4 a 15 MF)": 49,
-   "Grande (acima de 15 MF)": 3
+   "Grande (acima de 15 MF)": 2
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 15645.3,
    "Média (4 a 15 MF)": 6200.4,
-   "Grande (acima de 15 MF)": 1282.5
+   "Grande (acima de 15 MF)": 830.6,
+   "Pequena (até 4 MF)": 15686.6
   },
   "faixa_vegetacao": {
-   "10% a 20%": 205,
-   "Menos de 5%": 224,
-   "5% a 10%": 159,
-   "20% ou mais": 268,
-   "Sem informação": 8
+   "Menos de 5%": 236,
+   "10% a 20%": 211,
+   "5% a 10%": 152,
+   "20% ou mais": 256,
+   "Sem informação": 9
   },
   "pendencia_nivel": {
-   "Atenção": 510,
-   "Prioridade média": 91,
+   "Atenção": 509,
+   "Sem pendência identificada": 255,
    "Prioridade alta": 8,
-   "Sem pendência identificada": 255
+   "Prioridade média": 92
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 665,
-   "Certificado (≥ 50% da área)": 172,
-   "Parcial": 27
+   "Não localizado no SIGEF": 646,
+   "Certificado (≥ 50% da área)": 189,
+   "Parcial": 29
   },
-  "possivel_deficit_rl": 31,
+  "possivel_deficit_rl": 32,
   "atividade_sem_outorga": 7,
   "com_alerta": 2,
   "com_embargo_vigente": 0
  },
  "sigef": {
-  "parcelas": 286,
-  "area_ha": 7137.2
+  "parcelas": 310,
+  "area_ha": 7413.6
  },
  "alertas": {
   "n": 2,
@@ -67,10 +66,10 @@
   "situacao": {}
  },
  "outorgas_rurais": {
-  "n": 70,
+  "n": 73,
   "tipo": {
    "Poço (água subterrânea)": 19,
-   "Captação superficial": 51
+   "Captação superficial": 54
   }
  },
  "licencas": {
@@ -106,7 +105,7 @@
   "imoveis_perto_sitio": 7,
   "comunidades": 0
  },
- "barragens": 0,
+ "barragens": 1,
  "massas_dagua": 12,
  "nascentes": 159,
  "rios_km": 58.3,

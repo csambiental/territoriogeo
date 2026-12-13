@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-06",
+ "atualizado_em": "2026-12-13",
  "resumo": [
   {
    "valor": "864",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "23,1 mil",
+   "valor": "22,7 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "31%",
+   "valor": "33%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -37,42 +37,46 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 864 imóveis ativos, 23.127 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 864 imóveis ativos, 22.717 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (260)",
-      "pct": 17.25
+      "pct": 17.56
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (25)",
-      "pct": 4.13
+      "pct": 4.21
      },
      {
       "rotulo": "Analisado – notificação pendente (39)",
-      "pct": 5.99
+      "pct": 6.1
      },
      {
       "rotulo": "Em análise (7)",
-      "pct": 3.38
+      "pct": 3.44
      },
      {
       "rotulo": "Aguardando análise (533)",
-      "pct": 69.25
+      "pct": 68.69
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 7.087 ha certificados = 31,5% da área rural do CAR e 29,8% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 7.363 ha certificados = 33,3% da área rural do CAR e 31,0% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (286 parcelas)",
-      "pct": 31.48
+      "rotulo": "Registrada em cartório (307 parcelas)",
+      "pct": 33.24
+     },
+     {
+      "rotulo": "Titulada, aguardando registro (3 parcelas)",
+      "pct": 0.11
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 68.52
+      "pct": 66.65
      }
     ]
    }
@@ -240,7 +244,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (31% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (33% da área do CAR)",
    "arquivo": "data/m/4128401/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -267,8 +271,12 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 286 parcelas, 7.087 ha",
+     "rotulo": "Registrada em cartório – 307 parcelas, 7.339 ha",
      "cor": "#2e7d32"
+    },
+    {
+     "rotulo": "Titulada, aguardando registro – 3 parcelas, 24 ha",
+     "cor": "#29b6f6"
     }
    ]
   },
@@ -609,7 +617,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (70)",
+   "nome": "Outorgas em imóveis do CAR (73)",
    "arquivo": "data/m/4128401/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -766,7 +774,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (0)",
+   "nome": "Barragens cadastradas – SNISB/IAT (1)",
    "arquivo": "data/m/4128401/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",

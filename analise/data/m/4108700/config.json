@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-07",
+ "atualizado_em": "2026-12-13",
  "resumo": [
   {
    "valor": "911",
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "50%",
+   "valor": "51%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -44,31 +44,31 @@
       "pct": 8.03
      },
      {
-      "rotulo": "Analisado – regularização ambiental pendente (43)",
-      "pct": 4.42
+      "rotulo": "Analisado – regularização ambiental pendente (44)",
+      "pct": 4.64
      },
      {
-      "rotulo": "Analisado – notificação pendente (47)",
-      "pct": 24.59
+      "rotulo": "Analisado – notificação pendente (46)",
+      "pct": 24.41
      },
      {
-      "rotulo": "Em análise (36)",
-      "pct": 10.46
+      "rotulo": "Em análise (37)",
+      "pct": 11.34
      },
      {
-      "rotulo": "Aguardando análise (577)",
-      "pct": 52.5
+      "rotulo": "Aguardando análise (576)",
+      "pct": 51.59
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 14.396 ha certificados = 50,2% da área rural do CAR e 46,3% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 14.657 ha certificados = 51,1% da área rural do CAR e 47,2% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (275 parcelas)",
-      "pct": 50.01
+      "rotulo": "Registrada em cartório (287 parcelas)",
+      "pct": 50.94
      },
      {
       "rotulo": "Titulada, aguardando registro (10 parcelas)",
@@ -76,7 +76,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 49.84
+      "pct": 48.9
      }
     ]
    }
@@ -245,7 +245,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (50% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (51% da área do CAR)",
    "arquivo": "data/m/4108700/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -272,7 +272,7 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 275 parcelas, 14.353 ha",
+     "rotulo": "Registrada em cartório – 287 parcelas, 14.613 ha",
      "cor": "#2e7d32"
     },
     {
