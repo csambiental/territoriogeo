@@ -103,7 +103,10 @@ def car():
     q = {'service': 'WFS', 'version': '1.0.0', 'request': 'GetFeature', 'typeName': f'sicar:sicar_imoveis_{UF.lower()}', 'outputFormat': 'application/json',
          'srsName': 'EPSG:4326', 'CQL_FILTER': f'cod_municipio_ibge={COD}'}
     try:
-        feats = http(base + '?' + urllib.parse.urlencode(q), timeout=600).get('features', [])
+        if os.path.exists(f'{D}/car_entrada.geojson'):   # perímetros enviados à mão (SICAR fora do ar): cod_imovel e, se houver, condicao/area/m_fiscal
+            feats = json.load(open(f'{D}/car_entrada.geojson'))['features']; log('  usando car_entrada.geojson', len(feats))
+        else:
+            feats = http(base + '?' + urllib.parse.urlencode(q), timeout=600).get('features', [])
     except Exception as e:   # SICAR fora do ar: usa a cópia do CAR publicada pelo IAT (mesmos imóveis, sem data de cadastro)
         if UF != 'PR': raise
         log('  SICAR indisponível, usando a base do CAR do IAT:', str(e)[:120])
