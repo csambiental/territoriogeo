@@ -311,7 +311,7 @@ function rxSituacaoCar(cond, status) {
     return 'Aguardando análise';
 }
 async function rxCarAoVivo(cod) {
-    const q = new URLSearchParams({ service: 'WFS', version: '1.0.0', request: 'GetFeature', typeName: 'sicar:sicar_imoveis_pr', outputFormat: 'application/json', srsName: 'EPSG:4326', CQL_FILTER: `cod_imovel='${String(cod).replace(/'/g, '')}'` });
+    const q = new URLSearchParams({ service: 'WFS', version: '1.0.0', request: 'GetFeature', typeName: `sicar:sicar_imoveis_${(String(cod).slice(0, 2) || 'pr').toLowerCase()}`, outputFormat: 'application/json', srsName: 'EPSG:4326', CQL_FILTER: `cod_imovel='${String(cod).replace(/'/g, '')}'` });
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
     try { const r = await fetch('https://geoserver.car.gov.br/geoserver/sicar/wfs?' + q, { signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return ((await r.json()).features || [])[0] || false; }
     finally { clearTimeout(t); }
@@ -337,6 +337,22 @@ async function rxConferirCar(alvo, baseData) {
         geo = v.geometry;
     }
     return { alvo: { type: 'Feature', geometry: geo, properties: novo }, info };
+}
+// fora do PR: as bases de outorgas, licenças e PRAD do IAT não se aplicam; o órgão estadual é outro
+const RX_ORGAO = { MS: 'IMASUL', MT: 'SEMA-MT', SP: 'CETESB/SP Águas', SC: 'IMA-SC', RS: 'FEPAM', GO: 'SEMAD-GO' };
+function rxUF(html) {
+    const uf = ((typeof dadosGerais !== 'undefined' && dadosGerais.raiox) || {}).uf;
+    if (!uf || uf === 'PR') return html;
+    const o = RX_ORGAO[uf] || 'órgão ambiental estadual';
+    return String(html)
+        .replace(/Nenhuma outorga do SIGARH localizada dentro do imóvel/g, `Outorgas estaduais de ${uf} não estão em base pública georreferenciada – consultar o ${o}`)
+        .replace(/Outorgas de uso da água no imóvel \(SIGARH\)/g, `Outorgas de uso da água (${o} – consultar o órgão)`)
+        .replace(/Outorgas de uso da água \(SIGARH\/IAT\)/g, `Outorgas de uso da água (${o})`)
+        .replace(/SIGARH \(IAT\)|IAT\/SIGARH\/SGA|IAT\/SIGARH|SIGARH\/IAT|SIGARH/g, o)
+        .replace(/SNISB\/ANA e IAT/g, 'SNISB/ANA').replace(/SNISB\/IAT/g, 'SNISB')
+        .replace(/PRAD, Termo de Compromisso e TAC do IAT; Recooperar do Ibama/g, 'Recooperar do Ibama; PRA e termos estaduais: consultar o ' + o)
+        .replace(/PRAD, termos de compromisso e TAC \(IAT\) e Ibama/g, 'Ibama (termos estaduais: consultar o ' + o + ')')
+        .replace(/no IAT \(SGA\)/g, 'no ' + o).replace(/no IAT/g, 'no ' + o).replace(/\(IAT\)/g, '(' + o + ')');
 }
 async function analisarImovel(nome, alvoCustom) {
     const dlg = document.getElementById('raioxDialog'), corpo = document.getElementById('raioxCorpo');
@@ -530,7 +546,7 @@ async function analisarImovel(nome, alvoCustom) {
             ${B.resumo}
             <p class="hint">Microbacia: ${esc(r.mbac[0] || '–')} · Dados do mapa atualizados em ${esc(dadosGerais.atualizado_em || '')}.</p>
             <p class="hint rx-aviso">Análise automática feita sobre bases públicas (SICAR, INCRA/SIGEF, IBAMA, MapBiomas, IAT/SIGARH/SGA, ANA/SNISB, Copernicus). As áreas são aproximadas e não substituem vistoria, levantamento topográfico ou consulta oficial aos órgãos.</p>`;
-        corpo.innerHTML = html;
+        corpo.innerHTML = rxUF(html);
         RX.itr = RX.itr || {};
         RX.ultimo = { nome, html, codigo, quando, alvo, viz: r.car, sigef: r.sigef, pontos: pontosFoto, p, r, area, uso, flags, N, pend, B, C, itr: (RX.itr || {})[nome] || null };
         rxMostrarItr();
@@ -779,7 +795,7 @@ async function gerarRelatorioRaiox() {
     const serie = u.serie || (typeof lsSerieNdvi === 'function' ? await lsSerieNdvi(u.alvo).catch(e => (console.error(e), null)) : null);
     const cd = typeof cdFotos === 'function' ? await cdFotos(u, etapa).catch(e => (console.error(e), null)) : null;
     map.jumpTo({ center: centro, zoom });
-    const janela = { partes: [rxRelatorioHtml(u, { foto, foto2, foto3, foto4, foto5, s2, serie, cd })] };
+    const janela = { partes: [rxUF(rxRelatorioHtml(u, { foto, foto2, foto3, foto4, foto5, s2, serie, cd }))] };
     const url = URL.createObjectURL(new Blob(janela.partes, { type: 'text/html;charset=utf-8' }));
     const urlCert = URL.createObjectURL(new Blob([rxCertificadoHtml(u)], { type: 'text/html;charset=utf-8' }));
     const nomeArq = `raio-x_${u.nome}.html`;
@@ -1254,7 +1270,7 @@ function rxValorTerraHtml(u) {
 const rxSemAcento = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function rxCertDados(u) {
     const v = u.verif || {}, f = (x, c = 2) => x == null ? '–' : rxF(x, c);
-    return [['Código de autenticidade', u.codigo || '–'], ['Imóvel (CAR)', v.car || u.nome], ['Município', v.mun ? (/\/PR$/.test(v.mun) ? v.mun : v.mun + '/PR') : '–'], ['Área analisada', f(v.ha) + ' ha'],
+    return [['Código de autenticidade', u.codigo || '–'], ['Imóvel (CAR)', v.car || u.nome], ['Município', v.mun ? (/\/[A-Z]{2}$/.test(v.mun) ? v.mun : v.mun + '/PR') : '–'], ['Área analisada', f(v.ha) + ' ha'],
         ['Localização (centro)', v.lat != null ? `${String(v.lat).replace('.', ',')}; ${String(v.lon).replace('.', ',')}` : '–'],
         ['Emitido em', u.quando.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })], ['Base de dados de', v.dados ? v.dados.split('-').reverse().join('/') : '–'],
         ['Alertas no relatório', `${v.alertas ? v.alertas.vermelho : 0} vermelho(s) · ${v.alertas ? v.alertas.amarelo : 0} amarelo(s)`],

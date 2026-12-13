@@ -16,10 +16,15 @@ from shapely import wkt
 
 COD = sys.argv[1].strip()
 # limites municipais do PR: IBGE (pode bloquear acesso de fora do Brasil) com reserva no geodata-br (malha IBGE)
+# UF pelo código IBGE (41 = PR, 50 = MS, ...); nome sem código = município do PR
+UFS = {'41': 'PR', '50': 'MS', '51': 'MT', '35': 'SP', '42': 'SC', '43': 'RS', '52': 'GO'}
+_arg = sys.argv[1].strip()
+PRE = _arg[:2] if _arg.isdigit() else '41'
+UF = UFS.get(PRE, 'PR')
 def _malha_pr():
-    cache = '/tmp/pr_municipios.json'
+    cache = f'/tmp/{PRE}_municipios.json'
     if os.path.exists(cache): return json.load(open(cache))
-    for url in ('https://raw.githubusercontent.com/tbrugz/geodata-br/master/geojson/geojs-41-mun.json',):
+    for url in (f'https://raw.githubusercontent.com/tbrugz/geodata-br/master/geojson/geojs-{PRE}-mun.json',):
         try:
             g = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'csambiental'}), timeout=120))
             json.dump(g, open(cache, 'w')); return g
@@ -95,11 +100,12 @@ TIPO = {'IRU': 'Imóvel rural', 'AST': 'Assentamento', 'PCT': 'Povos e comunidad
 @etapa('CAR')
 def car():
     base = 'https://geoserver.car.gov.br/geoserver/sicar/wfs'
-    q = {'service': 'WFS', 'version': '1.0.0', 'request': 'GetFeature', 'typeName': 'sicar:sicar_imoveis_pr', 'outputFormat': 'application/json',
+    q = {'service': 'WFS', 'version': '1.0.0', 'request': 'GetFeature', 'typeName': f'sicar:sicar_imoveis_{UF.lower()}', 'outputFormat': 'application/json',
          'srsName': 'EPSG:4326', 'CQL_FILTER': f'cod_municipio_ibge={COD}'}
     try:
         feats = http(base + '?' + urllib.parse.urlencode(q), timeout=600).get('features', [])
     except Exception as e:   # SICAR fora do ar: usa a cópia do CAR publicada pelo IAT (mesmos imóveis, sem data de cadastro)
+        if UF != 'PR': raise
         log('  SICAR indisponível, usando a base do CAR do IAT:', str(e)[:120])
         iat = 'https://geopr.iat.pr.gov.br/server/rest/services/00_PUBLICACOES/Base_Geo_Cadastro_Ambiental_rural/FeatureServer/8/query'
         feats, off = [], 0
@@ -156,6 +162,27 @@ def sigef():
             'link': f"https://sigef.incra.gov.br/geo/parcela/detalhe/{p.get('parcela_co')}/" if p.get('parcela_co') else '', 'link_texto': 'Ver a parcela no SIGEF ↗'}})
     json.dump(arred({'type': 'FeatureCollection', 'features': out}), open(f'{D}/sigef.geojson', 'w'), ensure_ascii=False, separators=(',', ':'))
     log('parcelas', len(out), Counter(x['properties']['Situação'] for x in out))
+
+@etapa('SIGEF (INCRA, nacional)')
+def sigef_incra():
+    base = 'https://acervofundiario.incra.gov.br/i3geo/ogc.php'
+    q = {'service': 'WFS', 'version': '1.0.0', 'request': 'GetFeature', 'typeName': f'certificada_sigef_particular_{UF.lower()}',
+         'outputFormat': 'geojson', 'BBOX': f'{MINX},{MINY},{MAXX},{MAXY}'}
+    j = http(base + '?' + urllib.parse.urlencode(q), timeout=600, tent=3)
+    out = []
+    for f in j.get('features', []):
+        if not f.get('geometry'): continue
+        g = shape(f['geometry']).buffer(0)
+        if not g.intersects(MUN) or g.intersection(MUN).area < 0.5 * g.area: continue
+        p = {k.lower(): v for k, v in f['properties'].items()}
+        pc = p.get('parcela_co') or p.get('parcela_codigo') or ''
+        out.append({'type': 'Feature', 'geometry': mapping(g.simplify(0.00002, preserve_topology=True)), 'properties': {
+            'nome': p.get('nome_area') or 'Imóvel certificado', 'Código SNCR (INCRA)': p.get('codigo_imo') or '', 'Parcela SIGEF': pc,
+            'Situação': (p.get('situacao_i') or '').replace('_', ' ').capitalize(), 'Status': (p.get('status') or '').capitalize(),
+            'Matrícula / registro': p.get('registro_m') or '', 'Certificado em': str(p.get('data_aprov') or '')[:10], 'Área (ha)': br(HA(g)),
+            'link': f'https://sigef.incra.gov.br/geo/parcela/detalhe/{pc}/' if pc else '', 'link_texto': 'Ver a parcela no SIGEF ↗'}})
+    json.dump(arred({'type': 'FeatureCollection', 'features': out}), open(f'{D}/sigef.geojson', 'w'), ensure_ascii=False, separators=(',', ':'))
+    log('parcelas SIGEF (INCRA)', len(out))
 
 # ---------- 3) embargos do IBAMA ----------
 @etapa('IBAMA')
@@ -798,7 +825,7 @@ def aptidao():
     except Exception as e: log('solos falhou', e)
     # calcário – jazidas com título de lavra/licenciamento no PR (ANM/SIGMINE)
     try:
-        fs = arcgis_geojson('https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/FeatureServer/0', {'where': "UF='PR' AND (SUBS LIKE '%CALC%' OR SUBS LIKE '%DOLOM%')"}, margem=3.5)
+        fs = arcgis_geojson('https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/FeatureServer/0', {'where': f"UF='{UF}' AND (SUBS LIKE '%CALC%' OR SUBS LIKE '%DOLOM%')"}, margem=3.5)
         out = []
         for f in fs:
             a = f['properties']; fase = (a.get('FASE') or '').upper()
@@ -898,7 +925,7 @@ def config():
     conf = sum(1 for f in ativos if f['properties']['situacao'] == 'Analisado – em conformidade')
     cnt = lambda a: len(json.load(open(f'{D}/{a}'))['features']) if os.path.exists(f'{D}/{a}') else 0
     est = json.load(open(f'{D}/mapbiomas_estatisticas.json')) if os.path.exists(f'{D}/mapbiomas_estatisticas.json') else {'grupos': []}
-    c['cliente'] = {'nome': f'Análise Rural – {NOME}/PR', 'subtitulo': 'Imóveis rurais, restrições e Raio-X do imóvel · CS Consultoria Ambiental', 'selo': 'Uso interno',
+    c['cliente'] = {'nome': f'Análise Rural – {NOME}/{UF}', 'subtitulo': 'Imóveis rurais, restrições e Raio-X do imóvel · CS Consultoria Ambiental', 'selo': 'Uso interno',
                     'centro': [MUN.centroid.x, MUN.centroid.y], 'zoom': 10.5}
     # data da base = dia em que o CAR foi baixado; rodadas só de pendências/config mantêm a data anterior
     ant = next((m.get('atualizado_em') for m in (json.load(open('data/municipios.json')) if os.path.exists('data/municipios.json') else []) if str(m.get('codigo')) == str(COD)), None)
@@ -950,9 +977,11 @@ def config():
         else: continue
         novo.append(o)
     c['camadas_opcionais'] = novo
+    if UF != 'PR':
+        c['programa']['texto'] = c['programa']['texto'].replace('outorgas e licenças ambientais do IAT, barragens do SNISB/IAT', 'barragens do SNISB')
     c['raiox'] = {'car': P('car.geojson'), 'sigef': P('sigef.geojson'), 'embargos': P('embargos.geojson'), 'alertas': P('alertas.geojson'),
                   'outorgas': [P('outorgas_rural.geojson'), P('outorgas_urbana.geojson')], 'licencas': P('licencas.geojson') if os.path.exists(P('licencas.geojson')) else None, 'barragens': P('barragens.geojson'), 'massas': P('massas_dagua.geojson'),
-                  'microbacias': P('microbacias.geojson'), 'declividade': P('declividade.json'), 'municipio': f'{NOME}/PR'}
+                  'microbacias': P('microbacias.geojson'), 'declividade': P('declividade.json'), 'municipio': f'{NOME}/{UF}', 'uf': UF}
     for k, a in (('logistica', 'logistica.geojson'), ('aptidao', 'aptidao.json'), ('solos', 'solos.geojson'), ('calcario', 'calcario.geojson'), ('ucs', 'ucs.geojson'), ('rios', 'rios_fbds.geojson'), ('nascentes', 'nascentes_fbds.geojson'), ('mineracao', 'mineracao.geojson'), ('risco', 'risco_sgb.geojson'), ('sitios', 'sitios_arqueologicos.geojson'), ('comunidades', 'comunidades_tradicionais.geojson')):
         if os.path.exists(P(a)): c['raiox'][k] = P(a)
     if os.path.exists(P('demo.geojson')):  # imóvel fictício de demonstração
@@ -975,4 +1004,9 @@ def config():
     except Exception as e: log('resumo regional falhou', e)
 
 ETAPAS = os.environ.get('ETAPAS', 'car,sigef,ibama,microbacias,mb_cobertura,mb_alertas,outorgas,licencas,barragens,massas,hidrografia,relevo,mineracao,risco_sgb,patrimonio,aptidao,logistica,pendencias,config').split(',')
+if UF != 'PR':  # bases do IAT (SIGEF-cópia, outorgas, licenças, hidrografia) não cobrem outras UFs
+    ETAPAS = [e for e in ETAPAS if e.strip() not in ('sigef', 'outorgas', 'licencas', 'hidrografia')]
+    if 'sigef' in os.environ.get('ETAPAS', 'sigef'): ETAPAS.insert(1, 'sigef_incra')
+    for a in ('sigef.geojson', 'outorgas_rural.geojson', 'outorgas_urbana.geojson'):
+        if not os.path.exists(f'{D}/{a}'): json.dump({'type': 'FeatureCollection', 'features': []}, open(f'{D}/{a}', 'w'))
 for e in ETAPAS: globals()[e.strip()]()
