@@ -1,0 +1,131 @@
+{
+ "codigo": "4111803",
+ "nome": "Jacarezinho",
+ "atualizado_em": "2026-12-13",
+ "area_municipio_ha": 60129.5,
+ "car": {
+  "imoveis_total": 1142,
+  "imoveis_ativos": 1142,
+  "area_ativos_ha": 57529.4,
+  "status": {
+   "Ativo": 1140,
+   "Pendente": 2
+  },
+  "condicao": {
+   "Aguardando analise": 595,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 46,
+   "Analisado, aguardando atendimento a notificacao": 114,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 347,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 6,
+   "Em analise": 3,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 31
+  },
+  "porte": {
+   "Pequena (até 4 MF)": 1021,
+   "Grande (acima de 15 MF)": 37,
+   "Média (4 a 15 MF)": 84
+  },
+  "porte_area_ha": {
+   "Pequena (até 4 MF)": 15711.6,
+   "Grande (acima de 15 MF)": 31208.5,
+   "Média (4 a 15 MF)": 10609.3
+  },
+  "faixa_vegetacao": {
+   "Menos de 5%": 564,
+   "20% ou mais": 310,
+   "10% a 20%": 162,
+   "5% a 10%": 93,
+   "Sem informação": 13
+  },
+  "pendencia_nivel": {
+   "Atenção": 587,
+   "Prioridade média": 207,
+   "Prioridade alta": 76,
+   "Sem pendência identificada": 272
+  },
+  "georreferenciamento": {
+   "Não localizado no SIGEF": 848,
+   "Certificado (≥ 50% da área)": 256,
+   "Parcial": 38
+  },
+  "possivel_deficit_rl": 67,
+  "atividade_sem_outorga": 39,
+  "com_alerta": 0,
+  "com_embargo_vigente": 0
+ },
+ "sigef": {
+  "parcelas": 570,
+  "area_ha": 35509.3
+ },
+ "alertas": {
+  "n": 1,
+  "area_ha": 0.0,
+  "imoveis": 0
+ },
+ "embargos": {
+  "n": 0,
+  "situacao": {}
+ },
+ "outorgas_rurais": {
+  "n": 159,
+  "tipo": {
+   "Captação superficial": 113,
+   "Poço (água subterrânea)": 29,
+   "Lançamento de efluentes": 6,
+   "Obras e intervenções em rios": 10,
+   "Barragem / soleira": 1
+  }
+ },
+ "licencas": {
+  "n": 339,
+  "tipo": {
+   "Licença Simplificada": 47,
+   "Dispensa de licenciamento": 126,
+   "Licença Prévia / de Instalação": 35,
+   "Licença de Operação": 76,
+   "Autorização Ambiental": 41,
+   "Licença por Adesão e Compromisso": 13,
+   "Licença de Instalação de Regularização": 1
+  },
+  "situacao": {
+   "Vigente": 316,
+   "Vence em até 6 meses": 23
+  },
+  "vencidas_sem_renovacao": 319
+ },
+ "mineracao": {
+  "n": 88,
+  "fase": {
+   "Lavra / extração": 65,
+   "Pesquisa mineral": 19,
+   "Disponibilidade": 4
+  },
+  "imoveis": 265
+ },
+ "risco_sgb": {
+  "n": 0,
+  "mapeado": false,
+  "imoveis": 0
+ },
+ "patrimonio": {
+  "sitios": 13,
+  "imoveis_perto_sitio": 31,
+  "comunidades": 0
+ },
+ "barragens": 22,
+ "massas_dagua": 52,
+ "nascentes": 431,
+ "rios_km": 773.3,
+ "uso_solo": {
+  "ano": 2023,
+  "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+  "grupos": {
+   "Vegetação arbórea": 12120.8,
+   "Agricultura": 30261.3,
+   "Pastagem e campos": 15473.3,
+   "Área urbanizada": 1749.3,
+   "Água": 522.1,
+   "Outras áreas": 2.7
+  }
+ }
+}

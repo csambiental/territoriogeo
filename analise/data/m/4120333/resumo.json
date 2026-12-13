@@ -1,0 +1,123 @@
+{
+ "codigo": "4120333",
+ "nome": "Prado Ferreira",
+ "atualizado_em": "2026-12-13",
+ "area_municipio_ha": 15256.9,
+ "car": {
+  "imoveis_total": 163,
+  "imoveis_ativos": 163,
+  "area_ativos_ha": 14729.1,
+  "status": {
+   "Ativo": 161,
+   "Pendente": 2
+  },
+  "condicao": {
+   "Aguardando analise": 63,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 11,
+   "Analisado, aguardando atendimento a notificacao": 24,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 52,
+   "Em analise": 4,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 5,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 4
+  },
+  "porte": {
+   "Grande (acima de 15 MF)": 14,
+   "Média (4 a 15 MF)": 29,
+   "Pequena (até 4 MF)": 120
+  },
+  "porte_area_ha": {
+   "Grande (acima de 15 MF)": 7347.4,
+   "Pequena (até 4 MF)": 2751.6,
+   "Média (4 a 15 MF)": 4630.1
+  },
+  "faixa_vegetacao": {
+   "20% ou mais": 18,
+   "10% a 20%": 30,
+   "Menos de 5%": 83,
+   "5% a 10%": 31,
+   "Sem informação": 1
+  },
+  "pendencia_nivel": {
+   "Atenção": 58,
+   "Prioridade média": 30,
+   "Prioridade alta": 20,
+   "Sem pendência identificada": 55
+  },
+  "georreferenciamento": {
+   "Não localizado no SIGEF": 79,
+   "Certificado (≥ 50% da área)": 81,
+   "Parcial": 3
+  },
+  "possivel_deficit_rl": 36,
+  "atividade_sem_outorga": 5,
+  "com_alerta": 0,
+  "com_embargo_vigente": 0
+ },
+ "sigef": {
+  "parcelas": 112,
+  "area_ha": 8199.0
+ },
+ "alertas": {
+  "n": 0,
+  "area_ha": 0,
+  "imoveis": 0
+ },
+ "embargos": {
+  "n": 0,
+  "situacao": {}
+ },
+ "outorgas_rurais": {
+  "n": 10,
+  "tipo": {
+   "Poço (água subterrânea)": 6,
+   "Captação superficial": 4
+  }
+ },
+ "licencas": {
+  "n": 50,
+  "tipo": {
+   "Dispensa de licenciamento": 21,
+   "Licença Prévia / de Instalação": 9,
+   "Licença Simplificada": 8,
+   "Licença de Operação": 11,
+   "Autorização Ambiental": 1
+  },
+  "situacao": {
+   "Vigente": 48,
+   "Vence em até 6 meses": 2
+  },
+  "vencidas_sem_renovacao": 65
+ },
+ "mineracao": {
+  "n": 1,
+  "fase": {
+   "Lavra / extração": 1
+  },
+  "imoveis": 1
+ },
+ "risco_sgb": {
+  "n": 0,
+  "mapeado": false,
+  "imoveis": 0
+ },
+ "patrimonio": {
+  "sitios": 0,
+  "imoveis_perto_sitio": 0,
+  "comunidades": 0
+ },
+ "barragens": 5,
+ "massas_dagua": 11,
+ "nascentes": 36,
+ "rios_km": 147.8,
+ "uso_solo": {
+  "ano": 2023,
+  "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+  "grupos": {
+   "Vegetação arbórea": 2096.2,
+   "Agricultura": 12900.6,
+   "Pastagem e campos": 25.6,
+   "Área urbanizada": 229.2,
+   "Água": 5.2
+  }
+ }
+}

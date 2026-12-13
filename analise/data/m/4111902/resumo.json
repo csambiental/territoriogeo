@@ -1,0 +1,133 @@
+{
+ "codigo": "4111902",
+ "nome": "Jaguapitã",
+ "atualizado_em": "2026-12-13",
+ "area_municipio_ha": 47393.1,
+ "car": {
+  "imoveis_total": 793,
+  "imoveis_ativos": 793,
+  "area_ativos_ha": 48094.9,
+  "status": {
+   "Ativo": 766,
+   "Pendente": 27
+  },
+  "condicao": {
+   "Aguardando analise": 400,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 57,
+   "Em analise": 11,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 211,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 19,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 25,
+   "Analisado, aguardando atendimento a notificacao": 70
+  },
+  "porte": {
+   "Pequena (até 4 MF)": 641,
+   "Grande (acima de 15 MF)": 42,
+   "Média (4 a 15 MF)": 110
+  },
+  "porte_area_ha": {
+   "Grande (acima de 15 MF)": 22419.6,
+   "Pequena (até 4 MF)": 12032.8,
+   "Média (4 a 15 MF)": 13642.5
+  },
+  "faixa_vegetacao": {
+   "20% ou mais": 155,
+   "5% a 10%": 155,
+   "Menos de 5%": 302,
+   "10% a 20%": 165,
+   "Sem informação": 16
+  },
+  "pendencia_nivel": {
+   "Atenção": 378,
+   "Prioridade média": 132,
+   "Sem pendência identificada": 217,
+   "Prioridade alta": 66
+  },
+  "georreferenciamento": {
+   "Certificado (≥ 50% da área)": 387,
+   "Não localizado no SIGEF": 357,
+   "Parcial": 49
+  },
+  "possivel_deficit_rl": 130,
+  "atividade_sem_outorga": 40,
+  "com_alerta": 0,
+  "com_embargo_vigente": 1
+ },
+ "sigef": {
+  "parcelas": 586,
+  "area_ha": 37731.1
+ },
+ "alertas": {
+  "n": 1,
+  "area_ha": 0.0,
+  "imoveis": 0
+ },
+ "embargos": {
+  "n": 2,
+  "situacao": {
+   "Desembargado": 1,
+   "Embargo vigente": 1
+  }
+ },
+ "outorgas_rurais": {
+  "n": 52,
+  "tipo": {
+   "Poço (água subterrânea)": 25,
+   "Captação superficial": 21,
+   "Obras e intervenções em rios": 3,
+   "Barragem / soleira": 1,
+   "Lançamento de efluentes": 2
+  }
+ },
+ "licencas": {
+  "n": 132,
+  "tipo": {
+   "Dispensa de licenciamento": 74,
+   "Licença Simplificada": 17,
+   "Licença de Operação": 11,
+   "Licença Prévia / de Instalação": 5,
+   "Licença por Adesão e Compromisso": 13,
+   "Autorização Ambiental": 11,
+   "Licença de Instalação de Regularização": 1
+  },
+  "situacao": {
+   "Vigente": 130,
+   "Vence em até 6 meses": 2
+  },
+  "vencidas_sem_renovacao": 261
+ },
+ "mineracao": {
+  "n": 6,
+  "fase": {
+   "Pesquisa mineral": 2,
+   "Lavra / extração": 4
+  },
+  "imoveis": 19
+ },
+ "risco_sgb": {
+  "n": 0,
+  "mapeado": false,
+  "imoveis": 0
+ },
+ "patrimonio": {
+  "sitios": 0,
+  "imoveis_perto_sitio": 0,
+  "comunidades": 0
+ },
+ "barragens": 7,
+ "massas_dagua": 17,
+ "nascentes": 182,
+ "rios_km": 466.4,
+ "uso_solo": {
+  "ano": 2023,
+  "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+  "grupos": {
+   "Vegetação arbórea": 5651.1,
+   "Agricultura": 39572.0,
+   "Pastagem e campos": 1456.3,
+   "Área urbanizada": 677.9,
+   "Água": 34.6,
+   "Outras áreas": 1.2
+  }
+ }
+}

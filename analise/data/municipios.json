@@ -36,6 +36,18 @@
   "atualizado_em": "2026-12-10"
  },
  {
+  "codigo": "4111803",
+  "nome": "Jacarezinho",
+  "imoveis": 1142,
+  "atualizado_em": "2026-12-13"
+ },
+ {
+  "codigo": "4111902",
+  "nome": "Jaguapitã",
+  "imoveis": 793,
+  "atualizado_em": "2026-12-13"
+ },
+ {
   "codigo": "4112009",
   "nome": "Jaguariaíva",
   "imoveis": 1860,
@@ -64,6 +76,12 @@
   "nome": "Piraí do Sul",
   "imoveis": 2116,
   "atualizado_em": "2026-12-11"
+ },
+ {
+  "codigo": "4120333",
+  "nome": "Prado Ferreira",
+  "imoveis": 163,
+  "atualizado_em": "2026-12-13"
  },
  {
   "codigo": "4121307",
