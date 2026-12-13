@@ -97,7 +97,21 @@ def car():
     base = 'https://geoserver.car.gov.br/geoserver/sicar/wfs'
     q = {'service': 'WFS', 'version': '1.0.0', 'request': 'GetFeature', 'typeName': 'sicar:sicar_imoveis_pr', 'outputFormat': 'application/json',
          'srsName': 'EPSG:4326', 'CQL_FILTER': f'cod_municipio_ibge={COD}'}
-    feats = http(base + '?' + urllib.parse.urlencode(q), timeout=600).get('features', [])
+    try:
+        feats = http(base + '?' + urllib.parse.urlencode(q), timeout=600).get('features', [])
+    except Exception as e:   # SICAR fora do ar: usa a cópia do CAR publicada pelo IAT (mesmos imóveis, sem data de cadastro)
+        log('  SICAR indisponível, usando a base do CAR do IAT:', str(e)[:120])
+        iat = 'https://geopr.iat.pr.gov.br/server/rest/services/00_PUBLICACOES/Base_Geo_Cadastro_Ambiental_rural/FeatureServer/8/query'
+        feats, off = [], 0
+        while True:
+            j = http(iat + '?' + urllib.parse.urlencode({'where': f"cod_imovel LIKE 'PR-{COD}-%'", 'outFields': 'cod_imovel,mod_fiscal,num_area,ind_status,ind_tipo,des_condic',
+                                                          'outSR': '4326', 'f': 'geojson', 'resultOffset': off, 'resultRecordCount': 1000}), timeout=600)
+            fs = j.get('features', []); off += len(fs)
+            for f in fs:
+                p = f['properties']; f['properties'] = {'cod_imovel': p.get('cod_imovel'), 'condicao': p.get('des_condic'), 'status_imovel': p.get('ind_status'),
+                                                        'tipo_imovel': p.get('ind_tipo'), 'm_fiscal': p.get('mod_fiscal'), 'area': p.get('num_area')}
+            feats += [f for f in fs if f.get('geometry')]
+            if len(fs) < 1000: break
     log('  CAR baixados', len(feats))
     out = []
     for f in feats:
