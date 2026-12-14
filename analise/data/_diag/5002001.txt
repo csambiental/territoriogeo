@@ -1,7 +1,6 @@
 /home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:44: DeprecationWarning: ssl.TLSVersion.TLSv1 is deprecated
   SSL_LEGADO.minimum_version = ssl.TLSVersion.TLSv1
 Município 5002001 Batayporã
-limite: IBGE
 
 ===== CAR =====
   tentativa 1 Remote end closed connection without response
@@ -13,7 +12,7 @@ Traceback (most recent call last):
   File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
     try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
          ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 106, in car
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 109, in car
     feats = http(base + '?' + urllib.parse.urlencode(q), timeout=600).get('features', [])
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 54, in http
@@ -29,7 +28,7 @@ Traceback (most recent call last):
   File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
     try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
          ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 171, in sigef_incra
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 174, in sigef_incra
     j = http(base + '?' + urllib.parse.urlencode(q), timeout=600, tent=3)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 54, in http
@@ -38,14 +37,14 @@ RuntimeError: falhou https://acervofundiario.incra.gov.br/i3geo/ogc.php?service=
 ----- SIGEF (INCRA, nacional) FALHOU
 
 ===== IBAMA =====
-/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:217: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:220: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = transform(geo, transform(utm, Point(lon, lat)).buffer(60)); aprox = True
 embargos 2 Counter({'Embargo vigente': 2})
------ IBAMA ok (15s)
+----- IBAMA ok (24s)
 
 ===== Microbacias =====
 microbacias 37
------ Microbacias ok (11s)
+----- Microbacias ok (24s)
 
 ===== MapBiomas cobertura =====
   indisponível: lulc_10m/collection_2/integration/mapbiomas_10m_collection2_integration_v1-classification_2023.tif HTTP response code: 403
@@ -59,7 +58,7 @@ microbacias 37
   indisponível: collection_8/lclu/coverage/brasil_coverage_2022.tif HTTP response code: 403
 uso do solo: reserva Impact Observatory 2023 (8967, 4944)
 grupos (%) {'Vegetação arbórea': 22.8, 'Agricultura': 37.5, 'Pastagem e campos': 35.5, 'Área urbanizada': 0.4, 'Água': 3.8, 'Outras áreas': 0.0}
------ MapBiomas cobertura ok (6s)
+----- MapBiomas cobertura ok (8s)
 
 ===== MapBiomas alertas =====
 camada mapbiomas-alertas:dashboard-alert-rural-properties-shapefile
@@ -68,7 +67,7 @@ Traceback (most recent call last):
   File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
     try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
          ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 405, in mb_alertas
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 408, in mb_alertas
     imv = json.load(open(f'{D}/car.geojson'))
                     ^^^^^^^^^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'data/m/5002001/car.geojson'
@@ -78,21 +77,21 @@ FileNotFoundError: [Errno 2] No such file or directory: 'data/m/5002001/car.geoj
    IG/SNISB/FeatureServer camada 0 lote 28
    Hosted/barragens_dashboard_publico/FeatureServer camada 0 lote 2
 barragens 5 SNISB 5 IAT 0
------ Barragens IAT + SNISB ok (14s)
+----- Barragens IAT + SNISB ok (26s)
 
 ===== Massas d'água (ANA) =====
    SPR/Massa_dagua/FeatureServer camada 0 lote 302
 massas d'água 210
------ Massas d'água (ANA) ok (4s)
+----- Massas d'água (ANA) ok (7s)
 
 ===== Relevo =====
 relevo: cotas 228.704345703125 453.12603759765625
------ Relevo ok (8s)
+----- Relevo ok (11s)
 
 ===== Mineração (ANM/SIGMINE) =====
   cadeia AIA não obtida para geo.anm.gov.br Unable to load PEM file. See https://cryptography.io/en/latest/faq/#why-can-t-i-import-my-pem-file for more details. MalformedFraming
 processos minerários 103 Counter({'Lavra / extração': 68, 'Pesquisa mineral': 25, 'Disponibilidade': 10})
------ Mineração (ANM/SIGMINE) ok (2s)
+----- Mineração (ANM/SIGMINE) ok (4s)
 
 ===== Setores de risco (SGB) =====
 setores de risco SGB 1
@@ -101,7 +100,7 @@ setores de risco SGB 1
 ===== Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas =====
 sítios arqueológicos 4
 terras indígenas e quilombolas (até 10 km) 0 Counter()
------ Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas ok (2s)
+----- Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas ok (3s)
 
 ===== Aptidão: clima, solos, calcário e unidades de conservação =====
   altitude: grade NASA 304.26 m, local 299.0 m, correção 0.03 °C
@@ -110,20 +109,36 @@ solos 64 ['id1', 'cd_fcim', 'nom_unidad', 'cod_simbol', 'val_ncompo', 'legenda',
 jazidas de calcário (PR, lavra/licenciamento) 40
   camadas CNUC: ['cnuc_2025_08', 'cnuc_2025_08_pontos'] -> usando cnuc_2025_08
 unidades de conservação até 10 km 3 ['PARQUE ESTADUAL DAS VÁRZEAS DO RIO IVINHEMA', 'ESTAÇÃO ECOLÓGICA VEREDAS DE TAQUARUSSU', 'ÁREA DE PROTEÇÃO AMBIENTAL ILHAS E VÁRZEAS DO RIO PARANÁ']
------ Aptidão: clima, solos, calcário e unidades de conservação ok (14s)
+----- Aptidão: clima, solos, calcário e unidades de conservação ok (553s)
 
 ===== Logística e agronegócio (OpenStreetMap) =====
   overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 0 https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+  overpass 0 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 0 https://maps.mail.ru/osm/tools/overpass/api/interpreter HTTP Error 504: Gateway Time-out
+  overpass 1 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 1 https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+  overpass 1 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 1 https://maps.mail.ru/osm/tools/overpass/api/interpreter HTTP Error 504: Gateway Time-out
+  overpass 2 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 2 https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+  overpass 2 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 2 https://maps.mail.ru/osm/tools/overpass/api/interpreter HTTP Error 504: Gateway Time-out
+  overpass 3 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 3 https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+  overpass 3 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
   overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 0 https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+  overpass 0 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
 logística: pontos Counter({'Aeroporto com voos (IATA)': 32, 'Usina de açúcar / etanol': 19, 'Cidade': 13, 'Frigorífico / abatedouro': 9, 'Armazém, silo ou cooperativa': 3}) | linhas Counter({'Rodovia': 12, 'Ferrovia': 8})
------ Logística e agronegócio (OpenStreetMap) ok (184s)
+----- Logística e agronegócio (OpenStreetMap) ok (500s)
 
 ===== Pendências =====
 Traceback (most recent call last):
   File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
     try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
          ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 608, in pendencias
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 611, in pendencias
     imv = json.load(open(f'{D}/car.geojson'))
                     ^^^^^^^^^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'data/m/5002001/car.geojson'
@@ -134,7 +149,7 @@ Traceback (most recent call last):
   File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
     try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
          ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 922, in config
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 925, in config
     imv = json.load(open(f'{D}/car.geojson'))['features']
                     ^^^^^^^^^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'data/m/5002001/car.geojson'
