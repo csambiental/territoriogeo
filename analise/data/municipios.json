@@ -1,5 +1,11 @@
 [
  {
+  "codigo": "4100806",
+  "nome": "Alvorada do Sul",
+  "imoveis": 668,
+  "atualizado_em": "2026-12-14"
+ },
+ {
   "codigo": "4102406",
   "nome": "Bandeirantes",
   "imoveis": 1607,
@@ -10,6 +16,12 @@
   "nome": "Bela Vista do Paraíso",
   "imoveis": 548,
   "atualizado_em": "2026-12-12"
+ },
+ {
+  "codigo": "4103701",
+  "nome": "Cambé",
+  "imoveis": 1172,
+  "atualizado_em": "2026-12-14"
  },
  {
   "codigo": "4106407",
@@ -34,6 +46,12 @@
   "nome": "Ibiporã",
   "imoveis": 1117,
   "atualizado_em": "2026-12-10"
+ },
+ {
+  "codigo": "4111001",
+  "nome": "Itambaracá",
+  "imoveis": 700,
+  "atualizado_em": "2026-12-14"
  },
  {
   "codigo": "4111803",
@@ -90,6 +108,12 @@
   "atualizado_em": "2026-12-08"
  },
  {
+  "codigo": "4121356",
+  "nome": "Rancho Alegre D'Oeste",
+  "imoveis": 504,
+  "atualizado_em": "2026-12-14"
+ },
+ {
   "codigo": "4126405",
   "nome": "Sertaneja",
   "imoveis": 452,
@@ -106,6 +130,12 @@
   "nome": "São Jerônimo da Serra",
   "imoveis": 1451,
   "atualizado_em": "2026-12-10"
+ },
+ {
+  "codigo": "4125753",
+  "nome": "São Pedro do Iguaçu",
+  "imoveis": 1043,
+  "atualizado_em": "2026-12-14"
  },
  {
   "codigo": "4126009",

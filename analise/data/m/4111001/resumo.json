@@ -1,0 +1,117 @@
+{
+ "codigo": "4111001",
+ "nome": "Itambaracá",
+ "atualizado_em": "2026-12-14",
+ "area_municipio_ha": 20691.8,
+ "car": {
+  "imoveis_total": 700,
+  "imoveis_ativos": 700,
+  "area_ativos_ha": 19081.8,
+  "status": {
+   "Ativo": 698,
+   "Pendente": 2
+  },
+  "condicao": {
+   "Analisado, em conformidade com a Lei n 12.651/2012": 250,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 11,
+   "Aguardando analise": 364,
+   "Analisado, aguardando atendimento a notificacao": 38,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 21,
+   "Em analise": 16
+  },
+  "porte": {
+   "Pequena (até 4 MF)": 654,
+   "Média (4 a 15 MF)": 41,
+   "Grande (acima de 15 MF)": 5
+  },
+  "porte_area_ha": {
+   "Média (4 a 15 MF)": 5704.0,
+   "Pequena (até 4 MF)": 10978.2,
+   "Grande (acima de 15 MF)": 2399.6
+  },
+  "faixa_vegetacao": {
+   "Menos de 5%": 544,
+   "10% a 20%": 50,
+   "5% a 10%": 60,
+   "20% ou mais": 35,
+   "Sem informação": 11
+  },
+  "pendencia_nivel": {
+   "Sem pendência identificada": 211,
+   "Prioridade média": 70,
+   "Atenção": 397,
+   "Prioridade alta": 22
+  },
+  "georreferenciamento": {
+   "Não localizado no SIGEF": 534,
+   "Certificado (≥ 50% da área)": 142,
+   "Parcial": 24
+  },
+  "possivel_deficit_rl": 40,
+  "atividade_sem_outorga": 0,
+  "com_alerta": 0,
+  "com_embargo_vigente": 0
+ },
+ "sigef": {
+  "parcelas": 203,
+  "area_ha": 6652.4
+ },
+ "alertas": {
+  "n": 1,
+  "area_ha": 0.0,
+  "imoveis": 0
+ },
+ "embargos": {
+  "n": 1,
+  "situacao": {
+   "Embargo vigente": 1
+  }
+ },
+ "outorgas_rurais": {
+  "n": 19,
+  "tipo": {
+   "Captação superficial": 16,
+   "Lançamento de efluentes": 1,
+   "Poço (água subterrânea)": 2
+  }
+ },
+ "licencas": {
+  "n": 0,
+  "tipo": {},
+  "situacao": {},
+  "vencidas_sem_renovacao": 0
+ },
+ "mineracao": {
+  "n": 3,
+  "fase": {
+   "Lavra / extração": 2,
+   "Pesquisa mineral": 1
+  },
+  "imoveis": 15
+ },
+ "risco_sgb": {
+  "n": 0,
+  "mapeado": false,
+  "imoveis": 0
+ },
+ "patrimonio": {
+  "sitios": 44,
+  "imoveis_perto_sitio": 96,
+  "comunidades": 0
+ },
+ "barragens": 2,
+ "massas_dagua": 23,
+ "nascentes": 49,
+ "rios_km": 171.2,
+ "uso_solo": {
+  "ano": 2023,
+  "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+  "grupos": {
+   "Vegetação arbórea": 1504.7,
+   "Agricultura": 17348.2,
+   "Pastagem e campos": 135.8,
+   "Área urbanizada": 253.5,
+   "Água": 1449.6
+  }
+ }
+}

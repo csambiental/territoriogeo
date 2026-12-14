@@ -1,0 +1,127 @@
+{
+ "codigo": "4121356",
+ "nome": "Rancho Alegre D'Oeste",
+ "atualizado_em": "2026-12-14",
+ "area_municipio_ha": 24079.1,
+ "car": {
+  "imoveis_total": 504,
+  "imoveis_ativos": 504,
+  "area_ativos_ha": 24557.3,
+  "status": {
+   "Ativo": 504
+  },
+  "condicao": {
+   "Aguardando analise": 236,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 196,
+   "Analisado, aguardando atendimento a notificacao": 42,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 12,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 12,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 5,
+   "Em analise": 1
+  },
+  "porte": {
+   "Pequena (até 4 MF)": 451,
+   "Média (4 a 15 MF)": 39,
+   "Grande (acima de 15 MF)": 14
+  },
+  "porte_area_ha": {
+   "Grande (acima de 15 MF)": 8936.8,
+   "Pequena (até 4 MF)": 9227.5,
+   "Média (4 a 15 MF)": 6393.0
+  },
+  "faixa_vegetacao": {
+   "5% a 10%": 124,
+   "Menos de 5%": 207,
+   "10% a 20%": 110,
+   "20% ou mais": 55,
+   "Sem informação": 8
+  },
+  "pendencia_nivel": {
+   "Atenção": 215,
+   "Sem pendência identificada": 197,
+   "Prioridade média": 76,
+   "Prioridade alta": 16
+  },
+  "georreferenciamento": {
+   "Não localizado no SIGEF": 205,
+   "Certificado (≥ 50% da área)": 284,
+   "Parcial": 15
+  },
+  "possivel_deficit_rl": 42,
+  "atividade_sem_outorga": 12,
+  "com_alerta": 5,
+  "com_embargo_vigente": 0
+ },
+ "sigef": {
+  "parcelas": 371,
+  "area_ha": 16906.1
+ },
+ "alertas": {
+  "n": 1,
+  "area_ha": 7.0,
+  "imoveis": 5
+ },
+ "embargos": {
+  "n": 0,
+  "situacao": {}
+ },
+ "outorgas_rurais": {
+  "n": 17,
+  "tipo": {
+   "Captação superficial": 4,
+   "Poço (água subterrânea)": 10,
+   "Lançamento de efluentes": 2,
+   "Barragem / soleira": 1
+  }
+ },
+ "licencas": {
+  "n": 38,
+  "tipo": {
+   "Licença Simplificada": 7,
+   "Dispensa de licenciamento": 18,
+   "Licença de Operação": 7,
+   "Licença por Adesão e Compromisso": 2,
+   "Autorização Ambiental": 1,
+   "Licença de Instalação de Regularização": 1,
+   "Licença Prévia / de Instalação": 2
+  },
+  "situacao": {
+   "Vigente": 34,
+   "Vence em até 6 meses": 4
+  },
+  "vencidas_sem_renovacao": 33
+ },
+ "mineracao": {
+  "n": 2,
+  "fase": {
+   "Pesquisa mineral": 1,
+   "Lavra / extração": 1
+  },
+  "imoveis": 12
+ },
+ "risco_sgb": {
+  "n": 0,
+  "mapeado": false,
+  "imoveis": 0
+ },
+ "patrimonio": {
+  "sitios": 0,
+  "imoveis_perto_sitio": 0,
+  "comunidades": 0
+ },
+ "barragens": 4,
+ "massas_dagua": 12,
+ "nascentes": 106,
+ "rios_km": 275.1,
+ "uso_solo": {
+  "ano": 2023,
+  "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+  "grupos": {
+   "Vegetação arbórea": 3233.1,
+   "Agricultura": 20343.2,
+   "Pastagem e campos": 290.8,
+   "Área urbanizada": 178.9,
+   "Água": 33.0
+  }
+ }
+}

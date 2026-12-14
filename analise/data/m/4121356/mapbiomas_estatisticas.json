@@ -1,0 +1,37 @@
+{
+ "ano": 2023,
+ "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+ "area_total_ha": 24079.1,
+ "grupos": [
+  {
+   "grupo": "Vegetação arbórea",
+   "cor": "#397d49",
+   "area_ha": 3233.1,
+   "pct": 13.43
+  },
+  {
+   "grupo": "Agricultura",
+   "cor": "#e49635",
+   "area_ha": 20343.2,
+   "pct": 84.48
+  },
+  {
+   "grupo": "Pastagem e campos",
+   "cor": "#e3e2c3",
+   "area_ha": 290.8,
+   "pct": 1.21
+  },
+  {
+   "grupo": "Área urbanizada",
+   "cor": "#c4281b",
+   "area_ha": 178.9,
+   "pct": 0.74
+  },
+  {
+   "grupo": "Água",
+   "cor": "#419bdf",
+   "area_ha": 33.0,
+   "pct": 0.14
+  }
+ ]
+}

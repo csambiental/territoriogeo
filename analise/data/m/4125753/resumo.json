@@ -1,0 +1,117 @@
+{
+ "codigo": "4125753",
+ "nome": "São Pedro do Iguaçu",
+ "atualizado_em": "2026-12-14",
+ "area_municipio_ha": null,
+ "car": {
+  "imoveis_total": 1043,
+  "imoveis_ativos": 1043,
+  "area_ativos_ha": 29713.1,
+  "status": {
+   "Ativo": 1043
+  },
+  "condicao": {
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 20,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 467,
+   "Aguardando analise": 420,
+   "Analisado, aguardando atendimento a notificacao": 56,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 39,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 39,
+   "Em analise": 2
+  },
+  "porte": {
+   "Média (4 a 15 MF)": 47,
+   "Pequena (até 4 MF)": 979,
+   "Grande (acima de 15 MF)": 17
+  },
+  "porte_area_ha": {
+   "Pequena (até 4 MF)": 16772.0,
+   "Grande (acima de 15 MF)": 6978.2,
+   "Média (4 a 15 MF)": 5963.0
+  },
+  "faixa_vegetacao": {
+   "Sem informação": 1043
+  },
+  "pendencia_nivel": {
+   "Prioridade alta": 13,
+   "Sem pendência identificada": 463,
+   "Atenção": 431,
+   "Prioridade média": 136
+  },
+  "georreferenciamento": {
+   "Não localizado no SIGEF": 871,
+   "Certificado (≥ 50% da área)": 158,
+   "Parcial": 14
+  },
+  "possivel_deficit_rl": 0,
+  "atividade_sem_outorga": 62,
+  "com_alerta": 2,
+  "com_embargo_vigente": 0
+ },
+ "sigef": {
+  "parcelas": 327,
+  "area_ha": 11738.5
+ },
+ "alertas": {
+  "n": 2,
+  "area_ha": 2.5,
+  "imoveis": 3
+ },
+ "embargos": {
+  "n": 0,
+  "situacao": {}
+ },
+ "outorgas_rurais": {
+  "n": 75,
+  "tipo": {
+   "Poço (água subterrânea)": 46,
+   "Captação superficial": 27,
+   "Barragem / soleira": 1,
+   "Lançamento de efluentes": 1
+  }
+ },
+ "licencas": {
+  "n": 174,
+  "tipo": {
+   "Licença de Operação": 25,
+   "Dispensa de licenciamento": 98,
+   "Licença Simplificada": 28,
+   "Licença por Adesão e Compromisso": 12,
+   "Licença Prévia / de Instalação": 7,
+   "Autorização Ambiental": 3,
+   "Licença de Instalação de Regularização": 1
+  },
+  "situacao": {
+   "Vigente": 165,
+   "Vence em até 6 meses": 9
+  },
+  "vencidas_sem_renovacao": 121
+ },
+ "mineracao": {
+  "n": 3,
+  "fase": {
+   "Pesquisa mineral": 1,
+   "Lavra / extração": 2
+  },
+  "imoveis": 13
+ },
+ "risco_sgb": {
+  "n": 0,
+  "mapeado": false,
+  "imoveis": 0
+ },
+ "patrimonio": {
+  "sitios": 2,
+  "imoveis_perto_sitio": 18,
+  "comunidades": 1
+ },
+ "barragens": 6,
+ "massas_dagua": 12,
+ "nascentes": 405,
+ "rios_km": 1710.0,
+ "uso_solo": {
+  "ano": null,
+  "fonte": null,
+  "grupos": {}
+ }
+}

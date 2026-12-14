@@ -1,0 +1,127 @@
+{
+ "codigo": "4103701",
+ "nome": "Cambé",
+ "atualizado_em": "2026-12-14",
+ "area_municipio_ha": 49428.8,
+ "car": {
+  "imoveis_total": 1172,
+  "imoveis_ativos": 1172,
+  "area_ativos_ha": 45380.3,
+  "status": {
+   "Ativo": 1165,
+   "Pendente": 7
+  },
+  "condicao": {
+   "Analisado, em conformidade com a Lei n 12.651/2012": 374,
+   "Aguardando analise": 510,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 64,
+   "Analisado, aguardando atendimento a notificacao": 143,
+   "Em analise": 12,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 48,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 21
+  },
+  "porte": {
+   "Pequena (até 4 MF)": 938,
+   "Média (4 a 15 MF)": 196,
+   "Grande (acima de 15 MF)": 38
+  },
+  "porte_area_ha": {
+   "Pequena (até 4 MF)": 14714.6,
+   "Média (4 a 15 MF)": 17817.7,
+   "Grande (acima de 15 MF)": 12848.0
+  },
+  "faixa_vegetacao": {
+   "Menos de 5%": 472,
+   "5% a 10%": 230,
+   "20% ou mais": 235,
+   "10% a 20%": 231,
+   "Sem informação": 4
+  },
+  "pendencia_nivel": {
+   "Sem pendência identificada": 392,
+   "Prioridade média": 128,
+   "Atenção": 523,
+   "Prioridade alta": 129
+  },
+  "georreferenciamento": {
+   "Certificado (≥ 50% da área)": 346,
+   "Não localizado no SIGEF": 794,
+   "Parcial": 32
+  },
+  "possivel_deficit_rl": 195,
+  "atividade_sem_outorga": 21,
+  "com_alerta": 0,
+  "com_embargo_vigente": 0
+ },
+ "sigef": {
+  "parcelas": 505,
+  "area_ha": 27525.3
+ },
+ "alertas": {
+  "n": 1,
+  "area_ha": 0.0,
+  "imoveis": 0
+ },
+ "embargos": {
+  "n": 0,
+  "situacao": {}
+ },
+ "outorgas_rurais": {
+  "n": 51,
+  "tipo": {
+   "Captação superficial": 11,
+   "Poço (água subterrânea)": 32,
+   "Barragem / soleira": 8
+  }
+ },
+ "licencas": {
+  "n": 1233,
+  "tipo": {
+   "Dispensa de licenciamento": 866,
+   "Licença Simplificada": 70,
+   "Licença de Operação": 152,
+   "Licença Prévia / de Instalação": 38,
+   "Licença por Adesão e Compromisso": 21,
+   "Autorização Ambiental": 84,
+   "Licença de Instalação de Regularização": 2
+  },
+  "situacao": {
+   "Vigente": 1203,
+   "Vence em até 6 meses": 30
+  },
+  "vencidas_sem_renovacao": 1004
+ },
+ "mineracao": {
+  "n": 8,
+  "fase": {
+   "Lavra / extração": 4,
+   "Pesquisa mineral": 4
+  },
+  "imoveis": 61
+ },
+ "risco_sgb": {
+  "n": 0,
+  "mapeado": false,
+  "imoveis": 0
+ },
+ "patrimonio": {
+  "sitios": 2,
+  "imoveis_perto_sitio": 12,
+  "comunidades": 0
+ },
+ "barragens": 17,
+ "massas_dagua": 45,
+ "nascentes": 132,
+ "rios_km": 2570.9,
+ "uso_solo": {
+  "ano": 2023,
+  "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+  "grupos": {
+   "Vegetação arbórea": 5483.3,
+   "Agricultura": 39689.0,
+   "Pastagem e campos": 401.6,
+   "Área urbanizada": 3788.5,
+   "Água": 66.4
+  }
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "codigo": "4100806",
+ "nome": "Alvorada do Sul",
+ "atualizado_em": "2026-12-14",
+ "area_municipio_ha": 42341.3,
+ "car": {
+  "imoveis_total": 668,
+  "imoveis_ativos": 668,
+  "area_ativos_ha": 32864.3,
+  "status": {
+   "Ativo": 661,
+   "Pendente": 7
+  },
+  "condicao": {
+   "Analisado, em conformidade com a Lei n 12.651/2012": 199,
+   "Aguardando analise": 359,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 38,
+   "Analisado, aguardando atendimento a notificacao": 43,
+   "Em analise": 6,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 17,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 6
+  },
+  "porte": {
+   "Pequena (até 4 MF)": 567,
+   "Média (4 a 15 MF)": 79,
+   "Grande (acima de 15 MF)": 22
+  },
+  "porte_area_ha": {
+   "Média (4 a 15 MF)": 9722.3,
+   "Grande (acima de 15 MF)": 11434.7,
+   "Pequena (até 4 MF)": 11707.4
+  },
+  "faixa_vegetacao": {
+   "10% a 20%": 85,
+   "5% a 10%": 76,
+   "Menos de 5%": 419,
+   "20% ou mais": 86,
+   "Sem informação": 2
+  },
+  "pendencia_nivel": {
+   "Prioridade média": 79,
+   "Atenção": 351,
+   "Prioridade alta": 41,
+   "Sem pendência identificada": 197
+  },
+  "georreferenciamento": {
+   "Não localizado no SIGEF": 400,
+   "Certificado (≥ 50% da área)": 226,
+   "Parcial": 42
+  },
+  "possivel_deficit_rl": 84,
+  "atividade_sem_outorga": 10,
+  "com_alerta": 0,
+  "com_embargo_vigente": 1
+ },
+ "sigef": {
+  "parcelas": 397,
+  "area_ha": 21446.0
+ },
+ "alertas": {
+  "n": 1,
+  "area_ha": 0.0,
+  "imoveis": 0
+ },
+ "embargos": {
+  "n": 4,
+  "situacao": {
+   "Embargo vigente": 4
+  }
+ },
+ "outorgas_rurais": {
+  "n": 20,
+  "tipo": {
+   "Poço (água subterrânea)": 18,
+   "Captação superficial": 2
+  }
+ },
+ "licencas": {
+  "n": 86,
+  "tipo": {
+   "Dispensa de licenciamento": 37,
+   "Licença Prévia / de Instalação": 20,
+   "Licença de Operação": 18,
+   "Licença Simplificada": 9,
+   "Licença por Adesão e Compromisso": 2
+  },
+  "situacao": {
+   "Vigente": 83,
+   "Vence em até 6 meses": 3
+  },
+  "vencidas_sem_renovacao": 166
+ },
+ "mineracao": {
+  "n": 6,
+  "fase": {
+   "Lavra / extração": 2,
+   "Disponibilidade": 1,
+   "Pesquisa mineral": 3
+  },
+  "imoveis": 17
+ },
+ "risco_sgb": {
+  "n": 0,
+  "mapeado": false,
+  "imoveis": 0
+ },
+ "patrimonio": {
+  "sitios": 0,
+  "imoveis_perto_sitio": 0,
+  "comunidades": 0
+ },
+ "barragens": 2,
+ "massas_dagua": 10,
+ "nascentes": 78,
+ "rios_km": 322.9,
+ "uso_solo": {
+  "ano": 2023,
+  "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+  "grupos": {
+   "Vegetação arbórea": 4498.1,
+   "Agricultura": 27207.6,
+   "Pastagem e campos": 1255.3,
+   "Área urbanizada": 1132.9,
+   "Água": 8247.4
+  }
+ }
+}
