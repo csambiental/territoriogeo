@@ -1,53 +1,53 @@
 {
  "codigo": "4113700",
  "nome": "Londrina",
- "atualizado_em": "2026-12-08",
+ "atualizado_em": "2026-12-14",
  "area_municipio_ha": 164909.7,
  "car": {
   "imoveis_total": 4231,
   "imoveis_ativos": 4163,
-  "area_ativos_ha": 146733.3,
+  "area_ativos_ha": 146780.7,
   "status": {
-   "Ativo": 4146,
-   "Pendente": 17,
+   "Ativo": 4147,
+   "Pendente": 16,
    "Cancelado": 68
   },
   "condicao": {
-   "Aguardando análise": 2215,
-   "Em análise": 41,
-   "Analisado, aguardando atendimento a notificação": 340,
+   "Aguardando análise": 2214,
+   "Em análise": 42,
+   "Analisado, aguardando atendimento a notificação": 336,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 127,
    "Analisado, em conformidade com a Lei nº 12.651/2012": 1213,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 110,
-   "Aguardando análise, após revisão ou atendimento da notificação": 117
+   "Aguardando análise, após revisão ou atendimento da notificação": 121
   },
   "porte": {
    "Pequena (até 4 MF)": 3661,
-   "Grande (acima de 15 MF)": 137,
-   "Média (4 a 15 MF)": 365
+   "Média (4 a 15 MF)": 365,
+   "Grande (acima de 15 MF)": 137
   },
   "porte_area_ha": {
-   "Grande (acima de 15 MF)": 66337.9,
    "Pequena (até 4 MF)": 48944.9,
-   "Média (4 a 15 MF)": 31450.5
+   "Média (4 a 15 MF)": 31457.1,
+   "Grande (acima de 15 MF)": 66378.8
   },
   "faixa_vegetacao": {
-   "20% ou mais": 1671,
-   "10% a 20%": 778,
+   "20% ou mais": 1672,
+   "10% a 20%": 776,
    "Menos de 5%": 1216,
    "Sem informação": 35,
-   "5% a 10%": 463
+   "5% a 10%": 464
   },
   "pendencia_nivel": {
-   "Atenção": 2371,
-   "Prioridade média": 421,
-   "Prioridade alta": 234,
+   "Atenção": 2372,
+   "Prioridade média": 422,
+   "Prioridade alta": 232,
    "Sem pendência identificada": 1137
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 779,
-   "Não localizado no SIGEF": 3248,
-   "Parcial": 136
+   "Certificado (≥ 50% da área)": 823,
+   "Não localizado no SIGEF": 3189,
+   "Parcial": 151
   },
   "possivel_deficit_rl": 248,
   "atividade_sem_outorga": 40,
@@ -55,8 +55,8 @@
   "com_embargo_vigente": 0
  },
  "sigef": {
-  "parcelas": 1851,
-  "area_ha": 80635.6
+  "parcelas": 1960,
+  "area_ha": 82116.4
  },
  "alertas": {
   "n": 12,
@@ -81,19 +81,20 @@
   }
  },
  "licencas": {
-  "n": 1932,
+  "n": 1940,
   "tipo": {
-   "Dispensa de licenciamento": 978,
-   "Licença de Operação": 438,
-   "Licença Simplificada": 184,
-   "Autorização Ambiental": 228,
+   "Dispensa de licenciamento": 979,
+   "Licença de Operação": 440,
+   "Licença Simplificada": 186,
+   "Autorização Ambiental": 229,
    "Licença por Adesão e Compromisso": 14,
-   "Licença Prévia / de Instalação": 89,
+   "Licença Prévia / de Instalação": 90,
+   "Licença de Instalação de Regularização": 1,
    "Sem informação": 1
   },
   "situacao": {
-   "Vigente": 1791,
-   "Vence em até 6 meses": 141
+   "Vigente": 1797,
+   "Vence em até 6 meses": 143
   },
   "vencidas_sem_renovacao": 3822
  },

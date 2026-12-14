@@ -1,19 +1,19 @@
 {
  "codigo": "4112801",
  "nome": "Joaquim Távora",
- "atualizado_em": "2026-12-07",
+ "atualizado_em": "2026-12-14",
  "area_municipio_ha": 28752.7,
  "car": {
-  "imoveis_total": 849,
-  "imoveis_ativos": 847,
-  "area_ativos_ha": 32138.9,
+  "imoveis_total": 850,
+  "imoveis_ativos": 848,
+  "area_ativos_ha": 32205.5,
   "status": {
+   "Pendente": 2,
    "Ativo": 846,
-   "Pendente": 1,
    "Cancelado": 2
   },
   "condicao": {
-   "Aguardando análise": 471,
+   "Aguardando análise": 472,
    "Em análise": 2,
    "Analisado, aguardando atendimento a notificação": 59,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 61,
@@ -22,32 +22,32 @@
    "Aguardando análise, após revisão ou atendimento da notificação": 12
   },
   "porte": {
-   "Pequena (até 4 MF)": 774,
+   "Pequena (até 4 MF)": 775,
    "Média (4 a 15 MF)": 57,
    "Grande (acima de 15 MF)": 16
   },
   "porte_area_ha": {
-   "Média (4 a 15 MF)": 8033.7,
-   "Pequena (até 4 MF)": 12785.3,
-   "Grande (acima de 15 MF)": 11319.9
+   "Grande (acima de 15 MF)": 11319.9,
+   "Pequena (até 4 MF)": 12851.9,
+   "Média (4 a 15 MF)": 8033.7
   },
   "faixa_vegetacao": {
+   "20% ou mais": 248,
    "Menos de 5%": 311,
-   "20% ou mais": 247,
    "10% a 20%": 175,
    "Sem informação": 14,
    "5% a 10%": 100
   },
   "pendencia_nivel": {
-   "Atenção": 523,
+   "Atenção": 524,
    "Prioridade média": 146,
    "Prioridade alta": 70,
    "Sem pendência identificada": 108
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 238,
-   "Não localizado no SIGEF": 576,
-   "Parcial": 33
+   "Certificado (≥ 50% da área)": 260,
+   "Não localizado no SIGEF": 554,
+   "Parcial": 34
   },
   "possivel_deficit_rl": 49,
   "atividade_sem_outorga": 58,
@@ -55,8 +55,8 @@
   "com_embargo_vigente": 0
  },
  "sigef": {
-  "parcelas": 315,
-  "area_ha": 12979.3
+  "parcelas": 352,
+  "area_ha": 13715.1
  },
  "alertas": {
   "n": 1,
@@ -77,20 +77,20 @@
   }
  },
  "licencas": {
-  "n": 152,
+  "n": 153,
   "tipo": {
    "Dispensa de licenciamento": 93,
-   "Licença Simplificada": 19,
+   "Licença Simplificada": 20,
    "Licença de Operação": 21,
    "Licença Prévia / de Instalação": 7,
    "Licença por Adesão e Compromisso": 10,
    "Autorização Ambiental": 2
   },
   "situacao": {
-   "Vigente": 147,
+   "Vigente": 148,
    "Vence em até 6 meses": 5
   },
-  "vencidas_sem_renovacao": 157
+  "vencidas_sem_renovacao": 156
  },
  "mineracao": {
   "n": 19,
@@ -98,7 +98,7 @@
    "Lavra / extração": 6,
    "Pesquisa mineral": 13
   },
-  "imoveis": 381
+  "imoveis": 382
  },
  "risco_sgb": {
   "n": 0,

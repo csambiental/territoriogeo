@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-08",
+ "atualizado_em": "2026-12-14",
  "resumo": [
   {
    "valor": "604",
@@ -52,27 +52,27 @@
       "pct": 35.7
      },
      {
-      "rotulo": "Em análise (3)",
-      "pct": 2.4
+      "rotulo": "Em análise (4)",
+      "pct": 2.78
      },
      {
-      "rotulo": "Aguardando análise (378)",
-      "pct": 47.51
+      "rotulo": "Aguardando análise (377)",
+      "pct": 47.13
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 13.605 ha certificados = 44,1% da área rural do CAR e 39,5% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 13.724 ha certificados = 44,4% da área rural do CAR e 39,8% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (355 parcelas)",
-      "pct": 44.06
+      "rotulo": "Registrada em cartório (358 parcelas)",
+      "pct": 44.43
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 55.94
+      "pct": 55.57
      }
     ]
    }
@@ -267,7 +267,7 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 355 parcelas, 13.605 ha",
+     "rotulo": "Registrada em cartório – 358 parcelas, 13.724 ha",
      "cor": "#2e7d32"
     }
    ]
@@ -979,6 +979,7 @@
   "microbacias": "data/m/4113403/microbacias.geojson",
   "declividade": "data/m/4113403/declividade.json",
   "municipio": "Leópolis/PR",
+  "uf": "PR",
   "logistica": "data/m/4113403/logistica.geojson",
   "aptidao": "data/m/4113403/aptidao.json",
   "solos": "data/m/4113403/solos.geojson",

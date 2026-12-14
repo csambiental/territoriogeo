@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-07",
+ "atualizado_em": "2026-12-14",
  "resumo": [
   {
-   "valor": "847",
+   "valor": "848",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "32,1 mil",
+   "valor": "32,2 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "44%",
+   "valor": "47%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -37,42 +37,42 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 847 imóveis ativos, 32.138 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 848 imóveis ativos, 32.205 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (242)",
-      "pct": 8.05
+      "pct": 8.03
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (61)",
-      "pct": 5.5
+      "pct": 5.49
      },
      {
       "rotulo": "Analisado – notificação pendente (59)",
-      "pct": 27.51
+      "pct": 27.45
      },
      {
       "rotulo": "Em análise (2)",
-      "pct": 11.26
+      "pct": 11.24
      },
      {
-      "rotulo": "Aguardando análise (483)",
-      "pct": 47.68
+      "rotulo": "Aguardando análise (484)",
+      "pct": 47.79
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 12.278 ha certificados = 44,2% da área rural do CAR e 42,6% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 13.001 ha certificados = 47,1% da área rural do CAR e 45,1% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (315 parcelas)",
-      "pct": 44.18
+      "rotulo": "Registrada em cartório (352 parcelas)",
+      "pct": 47.1
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 55.82
+      "pct": 52.9
      }
     ]
    }
@@ -240,7 +240,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (44% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (47% da área do CAR)",
    "arquivo": "data/m/4112801/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -267,7 +267,7 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 315 parcelas, 12.278 ha",
+     "rotulo": "Registrada em cartório – 352 parcelas, 13.001 ha",
      "cor": "#2e7d32"
     }
    ]
@@ -461,7 +461,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (152)",
+   "nome": "Licenças ambientais IAT – vigentes (153)",
    "arquivo": "data/m/4112801/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -524,7 +524,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (157)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (156)",
    "arquivo": "data/m/4112801/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -979,6 +979,7 @@
   "microbacias": "data/m/4112801/microbacias.geojson",
   "declividade": "data/m/4112801/declividade.json",
   "municipio": "Joaquim Távora/PR",
+  "uf": "PR",
   "logistica": "data/m/4112801/logistica.geojson",
   "aptidao": "data/m/4112801/aptidao.json",
   "solos": "data/m/4112801/solos.geojson",
