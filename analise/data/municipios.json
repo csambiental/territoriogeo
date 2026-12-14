@@ -12,6 +12,12 @@
   "atualizado_em": "2026-12-12"
  },
  {
+  "codigo": "5002001",
+  "nome": "Batayporã",
+  "imoveis": 1,
+  "atualizado_em": "2026-12-14"
+ },
+ {
   "codigo": "4102802",
   "nome": "Bela Vista do Paraíso",
   "imoveis": 548,
@@ -94,6 +100,12 @@
   "nome": "Piraí do Sul",
   "imoveis": 2116,
   "atualizado_em": "2026-12-11"
+ },
+ {
+  "codigo": "5006903",
+  "nome": "Porto Murtinho",
+  "imoveis": 1,
+  "atualizado_em": "2026-12-14"
  },
  {
   "codigo": "4120333",

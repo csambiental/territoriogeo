@@ -1,0 +1,97 @@
+{
+ "codigo": "5006903",
+ "nome": "Porto Murtinho/MS",
+ "atualizado_em": "2026-12-14",
+ "area_municipio_ha": 1747467.6,
+ "car": {
+  "imoveis_total": 1,
+  "imoveis_ativos": 1,
+  "area_ativos_ha": 20045.4,
+  "status": {
+   "Ativo": 1
+  },
+  "condicao": {
+   "Aguardando análise": 1
+  },
+  "porte": {
+   "Grande (acima de 15 MF)": 1
+  },
+  "porte_area_ha": {
+   "Grande (acima de 15 MF)": 20045.4
+  },
+  "faixa_vegetacao": {
+   "20% ou mais": 1
+  },
+  "pendencia_nivel": {
+   "Atenção": 1
+  },
+  "georreferenciamento": {
+   "Não localizado no SIGEF": 1
+  },
+  "possivel_deficit_rl": 0,
+  "atividade_sem_outorga": 0,
+  "com_alerta": 0,
+  "com_embargo_vigente": 0
+ },
+ "sigef": {
+  "parcelas": 0,
+  "area_ha": 0
+ },
+ "alertas": {
+  "n": 271,
+  "area_ha": 44982.2,
+  "imoveis": 298
+ },
+ "embargos": {
+  "n": 76,
+  "situacao": {
+   "Embargo vigente": 47,
+   "Desembargado": 29
+  }
+ },
+ "outorgas_rurais": {
+  "n": 0,
+  "tipo": {}
+ },
+ "licencas": {
+  "n": 0,
+  "tipo": {},
+  "situacao": {},
+  "vencidas_sem_renovacao": 0
+ },
+ "mineracao": {
+  "n": 201,
+  "fase": {
+   "Pesquisa mineral": 168,
+   "Lavra / extração": 14,
+   "Disponibilidade": 19
+  },
+  "imoveis": 0
+ },
+ "risco_sgb": {
+  "n": 1,
+  "mapeado": true,
+  "imoveis": 0
+ },
+ "patrimonio": {
+  "sitios": 2,
+  "imoveis_perto_sitio": 0,
+  "comunidades": 1
+ },
+ "barragens": 16,
+ "massas_dagua": 701,
+ "nascentes": 0,
+ "rios_km": 0.0,
+ "uso_solo": {
+  "ano": 2023,
+  "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+  "grupos": {
+   "Vegetação arbórea": 967283.8,
+   "Agricultura": 16668.7,
+   "Pastagem e campos": 754939.0,
+   "Área urbanizada": 1260.0,
+   "Água": 7216.8,
+   "Outras áreas": 99.2
+  }
+ }
+}

@@ -3,22 +3,10 @@
 Município 5006903 Porto Murtinho
 
 ===== CAR =====
-  tentativa 1 Remote end closed connection without response
-  tentativa 2 Remote end closed connection without response
-  tentativa 3 Remote end closed connection without response
-  tentativa 4 Remote end closed connection without response
-  tentativa 5 Remote end closed connection without response
-Traceback (most recent call last):
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
-    try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
-         ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 109, in car
-    feats = http(base + '?' + urllib.parse.urlencode(q), timeout=600).get('features', [])
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 54, in http
-    raise RuntimeError('falhou ' + url[:200])
-RuntimeError: falhou https://geoserver.car.gov.br/geoserver/sicar/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=sicar%3Asicar_imoveis_ms&outputFormat=application%2Fjson&srsName=EPSG%3A4326&CQL_FILTER=cod_munic
------ CAR FALHOU
+  usando car_entrada.geojson 1
+  CAR baixados 1
+imóveis 1 Counter({'Aguardando análise': 1}) [('Aguardando análise', 1)]
+----- CAR ok (0s)
 
 ===== SIGEF (INCRA, nacional) =====
   tentativa 1 <urlopen error [Errno -2] Name or service not known>
@@ -40,11 +28,11 @@ RuntimeError: falhou https://acervofundiario.incra.gov.br/i3geo/ogc.php?service=
 /home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:220: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = transform(geo, transform(utm, Point(lon, lat)).buffer(60)); aprox = True
 embargos 76 Counter({'Embargo vigente': 47, 'Desembargado': 29})
------ IBAMA ok (11s)
+----- IBAMA ok (16s)
 
 ===== Microbacias =====
 microbacias 1410
------ Microbacias ok (37s)
+----- Microbacias ok (31s)
 
 ===== MapBiomas cobertura =====
   indisponível: lulc_10m/collection_2/integration/mapbiomas_10m_collection2_integration_v1-classification_2023.tif HTTP response code: 403
@@ -58,49 +46,41 @@ microbacias 1410
   indisponível: collection_8/lclu/coverage/brasil_coverage_2022.tif HTTP response code: 403
 uso do solo: reserva Impact Observatory 2023 (22084, 13709)
 grupos (%) {'Vegetação arbórea': 55.4, 'Agricultura': 1.0, 'Pastagem e campos': 43.2, 'Área urbanizada': 0.1, 'Água': 0.4, 'Outras áreas': 0.0}
------ MapBiomas cobertura ok (37s)
+----- MapBiomas cobertura ok (44s)
 
 ===== MapBiomas alertas =====
 camada mapbiomas-alertas:dashboard-alert-rural-properties-shapefile
 alertas 830
-Traceback (most recent call last):
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
-    try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
-         ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 408, in mb_alertas
-    imv = json.load(open(f'{D}/car.geojson'))
-                    ^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'data/m/5006903/car.geojson'
------ MapBiomas alertas FALHOU
+----- MapBiomas alertas ok (20s)
 
 ===== Barragens IAT + SNISB =====
    IG/SNISB/FeatureServer camada 0 lote 29
    Hosted/barragens_dashboard_publico/FeatureServer camada 0 lote 0
 barragens 16 SNISB 16 IAT 0
------ Barragens IAT + SNISB ok (5s)
+----- Barragens IAT + SNISB ok (24s)
 
 ===== Massas d'água (ANA) =====
    SPR/Massa_dagua/FeatureServer camada 0 lote 871
 massas d'água 701
------ Massas d'água (ANA) ok (12s)
+----- Massas d'água (ANA) ok (10s)
 
 ===== Relevo =====
 relevo: cotas 67.78357696533203 848.00732421875
------ Relevo ok (92s)
+----- Relevo ok (93s)
 
 ===== Mineração (ANM/SIGMINE) =====
   cadeia AIA não obtida para geo.anm.gov.br Unable to load PEM file. See https://cryptography.io/en/latest/faq/#why-can-t-i-import-my-pem-file for more details. MalformedFraming
 processos minerários 201 Counter({'Pesquisa mineral': 168, 'Disponibilidade': 19, 'Lavra / extração': 14})
------ Mineração (ANM/SIGMINE) ok (3s)
+----- Mineração (ANM/SIGMINE) ok (5s)
 
 ===== Setores de risco (SGB) =====
 setores de risco SGB 1
------ Setores de risco (SGB) ok (2s)
+----- Setores de risco (SGB) ok (1s)
 
 ===== Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas =====
 sítios arqueológicos 2
 terras indígenas e quilombolas (até 10 km) 1 Counter({'Terra indígena': 1})
------ Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas ok (5s)
+----- Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas ok (3s)
 
 ===== Aptidão: clima, solos, calcário e unidades de conservação =====
   altitude: grade NASA 132.43 m, local 137.0 m, correção -0.03 °C
@@ -109,33 +89,30 @@ solos 187 ['id1', 'cd_fcim', 'legenda', 'ar_poli_km', 'leg_ordem', 'legenda_2', 
 jazidas de calcário (PR, lavra/licenciamento) 72
   camadas CNUC: ['cnuc_2025_08', 'cnuc_2025_08_pontos'] -> usando cnuc_2025_08
 unidades de conservação até 10 km 2 ['RESERVA PARTICULAR DO PATRIMÔNIO NATURAL FAZENDA SINGAPURA', 'PARQUE NACIONAL DA SERRA DA BODOQUENA']
------ Aptidão: clima, solos, calcário e unidades de conservação ok (7s)
+----- Aptidão: clima, solos, calcário e unidades de conservação ok (13s)
 
 ===== Logística e agronegócio (OpenStreetMap) =====
   overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
   overpass 0 https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
   overpass 0 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
-logística: pontos Counter({'Aeroporto com voos (IATA)': 18, 'Cidade': 11, 'Frigorífico / abatedouro': 2}) | linhas Counter({'Rodovia': 11, 'Ferrovia': 5})
------ Logística e agronegócio (OpenStreetMap) ok (141s)
+  overpass 0 https://maps.mail.ru/osm/tools/overpass/api/interpreter HTTP Error 504: Gateway Time-out
+  overpass 1 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 1 https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+  overpass 1 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 1 https://maps.mail.ru/osm/tools/overpass/api/interpreter HTTP Error 504: Gateway Time-out
+  overpass 2 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 0 https://overpass-api.de/api/interpreter HTTP Error 504: Gateway Timeout
+  overpass 0 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 0 https://maps.mail.ru/osm/tools/overpass/api/interpreter HTTP Error 504: Gateway Time-out
+  overpass 1 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
+logística: pontos Counter({'Aeroporto com voos (IATA)': 18, 'Cidade': 11, 'Frigorífico / abatedouro': 2}) | linhas Counter({'Rodovia': 12, 'Ferrovia': 5})
+----- Logística e agronegócio (OpenStreetMap) ok (493s)
 
 ===== Pendências =====
-Traceback (most recent call last):
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
-    try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
-         ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 611, in pendencias
-    imv = json.load(open(f'{D}/car.geojson'))
-                    ^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'data/m/5006903/car.geojson'
------ Pendências FALHOU
+Counter({'Atenção': 1})
+----- Pendências ok (0s)
 
 ===== Config =====
-Traceback (most recent call last):
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
-    try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
-         ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 925, in config
-    imv = json.load(open(f'{D}/car.geojson'))['features']
-                    ^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'data/m/5006903/car.geojson'
------ Config FALHOU
+config ok Porto Murtinho 1 imóveis
+----- Config ok (0s)
