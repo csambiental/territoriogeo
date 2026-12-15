@@ -315,8 +315,19 @@ def mb_cobertura():
         itens = [i for i in itens if (i.datetime.year if i.datetime else int(str(i.properties.get('start_datetime'))[:4])) == ANO]
         srcs = [rasterio.open(i.assets['data'].href) for i in itens]
         from rasterio.warp import transform_bounds
-        b = transform_bounds('EPSG:4326', srcs[0].crs, minx, miny, maxx, maxy)
-        dado, tr = merge(srcs, bounds=b); dado = dado[0]; crs = srcs[0].crs
+        if len({str(x.crs) for x in srcs}) > 1:   # município em mais de um fuso UTM: reprojeta cada folha para uma grade única em graus
+            res = 0.0001; w4 = int((maxx - minx) / res) + 1; h4 = int((maxy - miny) / res) + 1
+            tr = rasterio.transform.from_origin(minx, maxy, res, res); dado = np.zeros((h4, w4), 'uint8')
+            for x in srcs:
+                bx = transform_bounds('EPSG:4326', x.crs, minx, miny, maxx, maxy)
+                wn = from_bounds(*bx, x.transform).round_offsets().round_lengths()
+                parte = x.read(1, window=wn, boundless=True, fill_value=0); tmp = np.zeros_like(dado)
+                reproject(parte, tmp, src_transform=x.window_transform(wn), src_crs=x.crs, dst_transform=tr, dst_crs='EPSG:4326', resampling=Resampling.nearest)
+                dado = np.where(dado == 0, tmp, dado)
+            crs = 'EPSG:4326'
+        else:
+            b = transform_bounds('EPSG:4326', srcs[0].crs, minx, miny, maxx, maxy)
+            dado, tr = merge(srcs, bounds=b); dado = dado[0]; crs = srcs[0].crs
         if str(crs) != 'EPSG:4326':
             from rasterio.warp import calculate_default_transform
             t4, w4, h4 = calculate_default_transform(crs, 'EPSG:4326', dado.shape[1], dado.shape[0], *rasterio.transform.array_bounds(dado.shape[0], dado.shape[1], tr))
