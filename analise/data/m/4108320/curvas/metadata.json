@@ -1,0 +1,15 @@
+{
+"name": "data/m/4108320/curvas",
+"description": "data/m/4108320/curvas",
+"version": "2",
+"minzoom": "10",
+"maxzoom": "15",
+"center": "-53.805542,-24.041447,15",
+"bounds": "-53.990116,-24.188657,-53.766036,-24.009860",
+"antimeridian_adjusted_bounds": "-53.990116,-24.188657,-53.766036,-24.009860",
+"type": "overlay",
+"format": "pbf",
+"generator": "tippecanoe v2.82.0",
+"generator_options": "tippecanoe -q -e data/m/4108320/curvas -l curvas -Z10 -z15 --no-tile-compression --drop-densest-as-needed '--simplification=2' /tmp/curvas.ndjson",
+"json": "{\"vector_layers\":[{\"id\":\"curvas\",\"description\":\"\",\"minzoom\":10,\"maxzoom\":15,\"fields\":{\"cota\":\"Number\",\"mestra\":\"Number\"}}],\"tilestats\":{\"layerCount\":1,\"layers\":[{\"layer\":\"curvas\",\"count\":121,\"geometry\":\"LineString\",\"attributeCount\":2,\"attributes\":[{\"attribute\":\"cota\",\"count\":15,\"type\":\"number\",\"values\":[230,240,250,260,270,280,290,300,310,320,330,340,350,360,370],\"min\":230,\"max\":370},{\"attribute\":\"mestra\",\"count\":2,\"type\":\"number\",\"values\":[0,1],\"min\":0,\"max\":1}]}]}}"
+}

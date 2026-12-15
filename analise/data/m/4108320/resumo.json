@@ -1,0 +1,119 @@
+{
+ "codigo": "4108320",
+ "nome": "Francisco Alves",
+ "atualizado_em": "2026-12-15",
+ "area_municipio_ha": null,
+ "car": {
+  "imoveis_total": 1240,
+  "imoveis_ativos": 1230,
+  "area_ativos_ha": 32568.2,
+  "status": {
+   "Ativo": 1226,
+   "Pendente": 4,
+   "Cancelado": 10
+  },
+  "condicao": {
+   "Aguardando análise": 531,
+   "Em análise": 4,
+   "Analisado, aguardando atendimento a notificação": 34,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 24,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 576,
+   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 29,
+   "Aguardando análise, após revisão ou atendimento da notificação": 32
+  },
+  "porte": {
+   "Pequena (até 4 MF)": 1180,
+   "Grande (acima de 15 MF)": 10,
+   "Média (4 a 15 MF)": 40
+  },
+  "porte_area_ha": {
+   "Pequena (até 4 MF)": 21227.2,
+   "Grande (acima de 15 MF)": 5640.6,
+   "Média (4 a 15 MF)": 5700.5
+  },
+  "faixa_vegetacao": {
+   "Sem informação": 1230
+  },
+  "pendencia_nivel": {
+   "Atenção": 730,
+   "Prioridade média": 98,
+   "Prioridade alta": 6,
+   "Sem pendência identificada": 396
+  },
+  "georreferenciamento": {
+   "Não localizado no SIGEF": 943,
+   "Certificado (≥ 50% da área)": 268,
+   "Parcial": 19
+  },
+  "possivel_deficit_rl": 0,
+  "atividade_sem_outorga": 33,
+  "com_alerta": 1,
+  "com_embargo_vigente": 0
+ },
+ "sigef": {
+  "parcelas": 447,
+  "area_ha": 13474.7
+ },
+ "alertas": {
+  "n": 1,
+  "area_ha": 24.8,
+  "imoveis": 2
+ },
+ "embargos": {
+  "n": 0,
+  "situacao": {}
+ },
+ "outorgas_rurais": {
+  "n": 86,
+  "tipo": {
+   "Poço (água subterrânea)": 59,
+   "Captação superficial": 20,
+   "Lançamento de efluentes": 3,
+   "Obras e intervenções em rios": 2,
+   "Barragem / soleira": 2
+  }
+ },
+ "licencas": {
+  "n": 115,
+  "tipo": {
+   "Dispensa de licenciamento": 69,
+   "Licença Simplificada": 14,
+   "Licença de Operação": 12,
+   "Licença Prévia / de Instalação": 7,
+   "Autorização Ambiental": 12,
+   "Licença por Adesão e Compromisso": 1
+  },
+  "situacao": {
+   "Vigente": 112,
+   "Vence em até 6 meses": 3
+  },
+  "vencidas_sem_renovacao": 59
+ },
+ "mineracao": {
+  "n": 12,
+  "fase": {
+   "Lavra / extração": 6,
+   "Pesquisa mineral": 6
+  },
+  "imoveis": 20
+ },
+ "risco_sgb": {
+  "n": 0,
+  "mapeado": false,
+  "imoveis": 0
+ },
+ "patrimonio": {
+  "sitios": 4,
+  "imoveis_perto_sitio": 32,
+  "comunidades": 1
+ },
+ "barragens": 2,
+ "massas_dagua": 8,
+ "nascentes": 175,
+ "rios_km": 339.9,
+ "uso_solo": {
+  "ano": null,
+  "fonte": null,
+  "grupos": {}
+ }
+}
