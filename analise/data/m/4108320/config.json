@@ -184,15 +184,36 @@
   {
    "id": "mb-cobertura",
    "secao": "Uso do solo",
-   "nome": "Uso e cobertura do solo ",
+   "nome": "Uso e cobertura do solo 2023",
    "arquivo": "data/m/4108320/cobertura.json",
    "tipo": "imagem",
    "icone": "fill",
    "cor": "#1f8d49",
    "opacidade": 0.8,
    "antes": "cam-imoveis",
-   "fonte": "MapBiomas 10 m – Coleção 2 (beta), 2023",
-   "legenda_itens": []
+   "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+   "legenda_itens": [
+    {
+     "rotulo": "Vegetação arbórea (13,6%)",
+     "cor": "#397d49"
+    },
+    {
+     "rotulo": "Agricultura (80,7%)",
+     "cor": "#e49635"
+    },
+    {
+     "rotulo": "Pastagem e campos (1,9%)",
+     "cor": "#e3e2c3"
+    },
+    {
+     "rotulo": "Área urbanizada (1,5%)",
+     "cor": "#c4281b"
+    },
+    {
+     "rotulo": "Água (2,3%)",
+     "cor": "#419bdf"
+    }
+   ]
   },
   {
    "id": "mb-alertas",

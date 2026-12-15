@@ -12,21 +12,13 @@ Município 4108320 Francisco Alves
   indisponível: collection_9/lclu/coverage/brasil_coverage_2023.tif HTTP response code: 403
   indisponível: collection_9/lulc/coverage/brasil_coverage_2023.tif HTTP response code: 403
   indisponível: collection_8/lclu/coverage/brasil_coverage_2022.tif HTTP response code: 403
-Traceback (most recent call last):
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
-    try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
-         ^^^^
-  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 319, in mb_cobertura
-    dado, tr = merge(srcs, bounds=b); dado = dado[0]; crs = srcs[0].crs
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/rasterio/merge.py", line 464, in merge
-    raise RasterioError(f"CRS mismatch with source: {dataset}")
-rasterio.errors.RasterioError: CRS mismatch with source: <open DatasetReader name='https://ai4edataeuwest.blob.core.windows.net/io-lulc/io-annual-lulc-v02/21K_20230101-20240101.tif?st=2026-12-14T18%3A31%3A35Z&se=2026-12-16T02%3A31%3A35Z&sp=rl&sv=2025-01-05&sr=c&skoid=78b487b1-7b73-4cfe-85f8-c55ed242460d&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-12-15T18%3A31%3A34Z&ske=2026-12-22T18%3A30%3A34Z&sks=b&skv=2025-01-05&sig=zNQt1qZluIWSLpGyEezD6kBytfUz7tbKIIspBx1BaeE%3D' mode='r'>
------ MapBiomas cobertura FALHOU
+uso do solo: reserva Impact Observatory 2023 (2047, 2465)
+grupos (%) {'Vegetação arbórea': 13.6, 'Agricultura': 80.6, 'Pastagem e campos': 1.9, 'Área urbanizada': 1.5, 'Água': 2.3, 'Outras áreas': 0.0}
+----- MapBiomas cobertura ok (10s)
 
 ===== Pendências =====
-Counter({'Atenção': 730, 'Sem pendência identificada': 396, 'Prioridade média': 98, 'Cancelado': 10, 'Prioridade alta': 6})
------ Pendências ok (1s)
+Counter({'Atenção': 705, 'Sem pendência identificada': 396, 'Prioridade média': 109, 'Prioridade alta': 20, 'Cancelado': 10})
+----- Pendências ok (0s)
 
 ===== Config =====
 config ok Francisco Alves 1230 imóveis

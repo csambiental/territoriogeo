@@ -2,7 +2,7 @@
  "codigo": "4108320",
  "nome": "Francisco Alves",
  "atualizado_em": "2026-12-15",
- "area_municipio_ha": null,
+ "area_municipio_ha": 32121.2,
  "car": {
   "imoveis_total": 1240,
   "imoveis_ativos": 1230,
@@ -32,12 +32,16 @@
    "Média (4 a 15 MF)": 5700.5
   },
   "faixa_vegetacao": {
-   "Sem informação": 1230
+   "5% a 10%": 307,
+   "20% ou mais": 124,
+   "Menos de 5%": 510,
+   "10% a 20%": 276,
+   "Sem informação": 13
   },
   "pendencia_nivel": {
-   "Atenção": 730,
-   "Prioridade média": 98,
-   "Prioridade alta": 6,
+   "Atenção": 705,
+   "Prioridade média": 109,
+   "Prioridade alta": 20,
    "Sem pendência identificada": 396
   },
   "georreferenciamento": {
@@ -45,7 +49,7 @@
    "Certificado (≥ 50% da área)": 268,
    "Parcial": 19
   },
-  "possivel_deficit_rl": 0,
+  "possivel_deficit_rl": 40,
   "atividade_sem_outorga": 33,
   "com_alerta": 1,
   "com_embargo_vigente": 0
@@ -112,8 +116,14 @@
  "nascentes": 175,
  "rios_km": 339.9,
  "uso_solo": {
-  "ano": null,
-  "fonte": null,
-  "grupos": {}
+  "ano": 2023,
+  "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+  "grupos": {
+   "Vegetação arbórea": 4369.5,
+   "Agricultura": 25905.4,
+   "Pastagem e campos": 622.5,
+   "Área urbanizada": 471.9,
+   "Água": 751.9
+  }
  }
 }
