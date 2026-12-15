@@ -387,7 +387,8 @@ async function analisarImovel(nome, alvoCustom) {
         }
         const r = {
             car: rxSobreposicoes(alvo, vizinhos, 0.05),
-            sigef: rxSobreposicoes(alvo, sigef.features, 0.05),
+            // parcela vizinha que só encosta na divisa (faixa de poucos centímetros) não conta como sobreposição
+            sigef: rxSobreposicoes(alvo, sigef.features, 0.05).filter(x => x.ha >= 0.5 || x.ha >= 0.5 * rxHa(x.f)),
             emb: rxSobreposicoes(alvo, emb.features, 0.0001),
             alertas: Object.values(rxSobreposicoes(alvo, alertas.features, 0.0001).reduce((m, x) => { const k = x.f.properties.nome; if (!m[k] || m[k].ha < x.ha) m[k] = x; return m; }, {})),
             agua: rxPontos(alvo, [...outR.features, ...outU.features]),
