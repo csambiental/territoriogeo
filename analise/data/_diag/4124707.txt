@@ -1,25 +1,45 @@
-/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:39: DeprecationWarning: ssl.TLSVersion.TLSv1 is deprecated
+/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:44: DeprecationWarning: ssl.TLSVersion.TLSv1 is deprecated
   SSL_LEGADO.minimum_version = ssl.TLSVersion.TLSv1
 Município 4124707 São Jerônimo da Serra
 
 ===== CAR =====
-  CAR baixados 1467
-imóveis 1467 Counter({'Aguardando análise': 1070, 'Analisado – em conformidade': 227, 'Analisado – notificação pendente': 80, 'Analisado – regularização ambiental pendente': 61, 'Cancelado': 16, 'Em análise': 13}) [('Aguardando análise', 1054), ('Analisado, em conformidade com a Lei nº 12.651/2012', 212), ('Analisado, aguardando atendimento a notificação', 80), ('Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)', 61), ('Cancelado por decisão administrativa', 16), ('Aguardando análise, após revisão ou atendimento da notificação', 16), ('Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais', 15), ('Em análise', 13)]
------ CAR ok (3s)
+  tentativa 1 <urlopen error [Errno 110] Connection timed out>
+  tentativa 2 <urlopen error [Errno 110] Connection timed out>
+  tentativa 3 <urlopen error [Errno 110] Connection timed out>
+  tentativa 4 <urlopen error [Errno 110] Connection timed out>
+  tentativa 5 <urlopen error [Errno 110] Connection timed out>
+  SICAR indisponível, usando a base do CAR do IAT: falhou https://geoserver.car.gov.br/geoserver/sicar/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=sicar%3Asi
+  CAR baixados 1450
+imóveis 1450 Counter({'Aguardando análise': 1069, 'Analisado – em conformidade': 227, 'Analisado – notificação pendente': 80, 'Analisado – regularização ambiental pendente': 61, 'Em análise': 13}) [('Aguardando analise', 1053), ('Analisado, em conformidade com a Lei n 12.651/2012', 212), ('Analisado, aguardando atendimento a notificacao', 80), ('Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)', 61), ('Aguardando analise, apos revisao ou atendimento da notificacao', 16), ('Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais', 15), ('Em analise', 13)]
+----- CAR ok (831s)
 
 ===== SIGEF =====
 parcelas 488 Counter({'Registrada': 427, 'Não titulada': 59, 'Titulada, não registrada': 2})
------ SIGEF ok (9s)
+----- SIGEF ok (12s)
 
 ===== IBAMA =====
-/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:176: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:220: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = transform(geo, transform(utm, Point(lon, lat)).buffer(60)); aprox = True
 embargos 0 Counter()
 ----- IBAMA ok (8s)
 
 ===== Microbacias =====
-microbacias 126
------ Microbacias ok (14s)
+  tentativa 1 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 2 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 3 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 4 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 5 <urlopen error [Errno 101] Network is unreachable>
+Traceback (most recent call last):
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
+    try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
+         ^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 246, in microbacias
+    d = http(url + '?' + urllib.parse.urlencode(q)); feats += d.get('features', [])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 54, in http
+    raise RuntimeError('falhou ' + url[:200])
+RuntimeError: falhou https://www.snirh.gov.br/arcgis/rest/services/SPR/Balanco_Hidrico_Quantitativo_Microbacia_2020/FeatureServer/0/query?where=1%3D1&geometry=-50.9534%2C-23.8947%2C-50.5465%2C-23.5197&geometryType=esriGeo
+----- Microbacias FALHOU
 
 ===== MapBiomas cobertura =====
   indisponível: lulc_10m/collection_2/integration/mapbiomas_10m_collection2_integration_v1-classification_2023.tif HTTP response code: 403
@@ -33,12 +53,12 @@ microbacias 126
   indisponível: collection_8/lclu/coverage/brasil_coverage_2022.tif HTTP response code: 403
 uso do solo: reserva Impact Observatory 2023 (4204, 4543)
 grupos (%) {'Vegetação arbórea': 45.6, 'Agricultura': 36.1, 'Pastagem e campos': 16.7, 'Área urbanizada': 0.7, 'Água': 0.8, 'Outras áreas': 0.0}
------ MapBiomas cobertura ok (7s)
+----- MapBiomas cobertura ok (6s)
 
 ===== MapBiomas alertas =====
 camada mapbiomas-alertas:dashboard-alert-rural-properties-shapefile
 alertas 13
------ MapBiomas alertas ok (3s)
+----- MapBiomas alertas ok (1s)
 
 ===== Outorgas SIGARH =====
    00_PUBLICACOES/outorgas_sigarh/FeatureServer camada 0 lote 307
@@ -50,18 +70,39 @@ outorgas rural 63 fora do CAR 13
   0 licenças só no SGA (sem coordenada no GeoPR)
   274 licenças, 92 vigentes e 72 vencidas no mapa; pontos genéricos: 2; {'Vence em até 6 meses': 5, 'Vigente': 90, 'Vencida': 96, 'Vencida (substituída por licença mais recente)': 83}
   grupos: {'Dispensa de licenciamento': 91, 'Licença Prévia / de Instalação': 78, 'Licença de Operação': 51, 'Autorização Ambiental': 36, 'Licença Simplificada': 10, 'Licença por Adesão e Compromisso': 8}
------ Licenças ambientais IAT (SGA/SIA) ok (10s)
+----- Licenças ambientais IAT (SGA/SIA) ok (7s)
 
 ===== Barragens IAT + SNISB =====
-   IG/SNISB/FeatureServer camada 0 lote 24
+  tentativa 1 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 2 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 3 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 4 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 5 <urlopen error [Errno 101] Network is unreachable>
+SNISB indisponível falhou https://www.snirh.gov.br/arcgis/rest/services/IG/SNISB/FeatureServer?f=json
    Hosted/barragens_dashboard_publico/FeatureServer camada 0 lote 53
-barragens 21 SNISB 6 IAT 17
------ Barragens IAT + SNISB ok (13s)
+barragens 17 SNISB 0 IAT 17
+----- Barragens IAT + SNISB ok (180s)
 
 ===== Massas d'água (ANA) =====
-   SPR/Massa_dagua/FeatureServer camada 0 lote 195
-massas d'água 91
------ Massas d'água (ANA) ok (4s)
+  tentativa 1 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 2 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 3 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 4 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 5 <urlopen error [Errno 101] Network is unreachable>
+Traceback (most recent call last):
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 68, in run
+    try: fn(); log(f'----- {nome} ok ({time.time() - t0:.0f}s)')
+         ^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 523, in massas
+    fs = iat_camada('https://www.snirh.gov.br/arcgis/rest/services/SPR/Massa_dagua/FeatureServer')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 427, in iat_camada
+    sv = http(url + '?f=json'); fs = []
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py", line 54, in http
+    raise RuntimeError('falhou ' + url[:200])
+RuntimeError: falhou https://www.snirh.gov.br/arcgis/rest/services/SPR/Massa_dagua/FeatureServer?f=json
+----- Massas d'água (ANA) FALHOU
 
 ===== Hidrografia FBDS (IAT) =====
    00_PUBLICACOES/fbds_rio_ate10m_larg/FeatureServer camada 0 lote 1000
@@ -73,11 +114,11 @@ fbds_rio_ate10m_larg 65
    00_PUBLICACOES/fbds_nascentes/FeatureServer camada 0 lote 1000
    00_PUBLICACOES/fbds_nascentes/FeatureServer camada 0 lote 654
 fbds_nascentes 1484
------ Hidrografia FBDS (IAT) ok (27s)
+----- Hidrografia FBDS (IAT) ok (29s)
 
 ===== Relevo =====
 relevo: cotas 411.0 1208.3646240234375
------ Relevo ok (22s)
+----- Relevo ok (15s)
 
 ===== Mineração (ANM/SIGMINE) =====
   cadeia AIA não obtida para geo.anm.gov.br Unable to load PEM file. See https://cryptography.io/en/latest/faq/#why-can-t-i-import-my-pem-file for more details. MalformedFraming
@@ -96,22 +137,33 @@ terras indígenas e quilombolas (até 10 km) 3 Counter({'Terra indígena': 3})
 ===== Aptidão: clima, solos, calcário e unidades de conservação =====
   altitude: grade NASA 609.72 m, local 930.0 m, correção -2.08 °C
 clima Cfa 1410 mm []
-solos 18 ['id1', 'cd_fcim', 'legenda', 'ar_poli_km', 'leg_ordem', 'legenda_2', 'cd_ord_id', 'cd_leg2_id']
-jazidas de calcário (PR, lavra/licenciamento) 468
-  camadas CNUC: ['cnuc_2025_08', 'cnuc_2025_08_pontos'] -> usando cnuc_2025_08
-unidades de conservação até 10 km 1 ['PARQUE ESTADUAL DO PENHASCO VERDE']
------ Aptidão: clima, solos, calcário e unidades de conservação ok (10s)
+  tentativa 1 HTTP Error 403: Forbidden
+  tentativa 2 HTTP Error 403: Forbidden
+  tentativa 3 HTTP Error 403: Forbidden
+  tentativa 4 HTTP Error 403: Forbidden
+  tentativa 5 HTTP Error 403: Forbidden
+solos falhou falhou https://geoservicos.ibge.gov.br/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=BDIA:pedo_area&outputFormat=application/json&bbox=-50.9634,-23.904700000000002,-50.536500000000004,-
+jazidas de calcário (PR, lavra/licenciamento) 469
+  tentativa 1 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 2 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 3 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 4 <urlopen error [Errno 101] Network is unreachable>
+  tentativa 5 <urlopen error [Errno 101] Network is unreachable>
+UCs falharam falhou https://dados.mma.gov.br/dataset/unidadesdeconservacao
+----- Aptidão: clima, solos, calcário e unidades de conservação ok (978s)
 
 ===== Logística e agronegócio (OpenStreetMap) =====
   overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
-  overpass 0 https://overpass.kumi.systems/api/interpreter HTTP Error 504: Gateway Timeout
+  overpass 0 https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
+  overpass 0 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
+  overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
 logística: pontos Counter({'Armazém, silo ou cooperativa': 64, 'Aeroporto com voos (IATA)': 41, 'Cidade': 28, 'Frigorífico / abatedouro': 13, 'Usina de açúcar / etanol': 7}) | linhas Counter({'Rodovia': 19, 'Ferrovia': 10})
------ Logística e agronegócio (OpenStreetMap) ok (196s)
+----- Logística e agronegócio (OpenStreetMap) ok (146s)
 
 ===== Pendências =====
-Counter({'Atenção': 1108, 'Prioridade média': 275, 'Prioridade alta': 55, 'Cancelado': 16, 'Sem pendência identificada': 13})
+Counter({'Atenção': 1107, 'Prioridade média': 276, 'Prioridade alta': 54, 'Sem pendência identificada': 13})
 ----- Pendências ok (1s)
 
 ===== Config =====
-config ok São Jerônimo da Serra 1451 imóveis
+config ok São Jerônimo da Serra 1450 imóveis
 ----- Config ok (1s)

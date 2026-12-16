@@ -1,53 +1,52 @@
 {
  "codigo": "4124707",
  "nome": "São Jerônimo da Serra",
- "atualizado_em": "2026-12-10",
+ "atualizado_em": "2026-12-16",
  "area_municipio_ha": 82201.3,
  "car": {
-  "imoveis_total": 1467,
-  "imoveis_ativos": 1451,
-  "area_ativos_ha": 78256.7,
+  "imoveis_total": 1450,
+  "imoveis_ativos": 1450,
+  "area_ativos_ha": 77836.5,
   "status": {
-   "Ativo": 1430,
-   "Pendente": 21,
-   "Cancelado": 16
+   "Ativo": 1429,
+   "Pendente": 21
   },
   "condicao": {
-   "Aguardando análise": 1054,
-   "Em análise": 13,
-   "Analisado, aguardando atendimento a notificação": 80,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 61,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 212,
-   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 15,
-   "Aguardando análise, após revisão ou atendimento da notificação": 16
+   "Aguardando analise": 1053,
+   "Em analise": 13,
+   "Analisado, aguardando atendimento a notificacao": 80,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 16,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 15,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 212,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 61
   },
   "porte": {
    "Pequena (até 4 MF)": 1242,
    "Média (4 a 15 MF)": 173,
-   "Grande (acima de 15 MF)": 36
+   "Grande (acima de 15 MF)": 35
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 32359.0,
    "Média (4 a 15 MF)": 28105.6,
-   "Grande (acima de 15 MF)": 17792.2
+   "Pequena (até 4 MF)": 32354.2,
+   "Grande (acima de 15 MF)": 17376.7
   },
   "faixa_vegetacao": {
-   "20% ou mais": 903,
-   "Menos de 5%": 200,
-   "Sem informação": 25,
-   "5% a 10%": 101,
-   "10% a 20%": 222
+   "20% ou mais": 912,
+   "Menos de 5%": 199,
+   "10% a 20%": 209,
+   "5% a 10%": 104,
+   "Sem informação": 26
   },
   "pendencia_nivel": {
-   "Prioridade alta": 55,
-   "Atenção": 1108,
-   "Prioridade média": 275,
+   "Atenção": 1107,
+   "Prioridade média": 276,
+   "Prioridade alta": 54,
    "Sem pendência identificada": 13
   },
   "georreferenciamento": {
    "Não localizado no SIGEF": 992,
-   "Certificado (≥ 50% da área)": 354,
-   "Parcial": 105
+   "Parcial": 105,
+   "Certificado (≥ 50% da área)": 353
   },
   "possivel_deficit_rl": 34,
   "atividade_sem_outorga": 10,
@@ -109,7 +108,7 @@
   "imoveis_perto_sitio": 90,
   "comunidades": 3
  },
- "barragens": 21,
+ "barragens": 17,
  "massas_dagua": 91,
  "nascentes": 1484,
  "rios_km": 2158.6,

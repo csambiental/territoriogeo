@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-10",
+ "atualizado_em": "2026-12-16",
  "resumo": [
   {
    "valor": "1.117",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "26,2 mil",
+   "valor": "26,1 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -37,42 +37,42 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.117 imóveis ativos, 26.215 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.117 imóveis ativos, 26.061 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (382)",
-      "pct": 18.9
+      "pct": 19.02
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (27)",
-      "pct": 3.86
+      "pct": 3.88
      },
      {
-      "rotulo": "Analisado – notificação pendente (72)",
-      "pct": 19.28
+      "rotulo": "Analisado – notificação pendente (73)",
+      "pct": 20.8
      },
      {
-      "rotulo": "Em análise (17)",
-      "pct": 8.88
+      "rotulo": "Em análise (15)",
+      "pct": 8.31
      },
      {
-      "rotulo": "Aguardando análise (619)",
-      "pct": 49.08
+      "rotulo": "Aguardando análise (620)",
+      "pct": 47.98
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 9.071 ha certificados = 37,0% da área rural do CAR e 30,5% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 9.071 ha certificados = 36,7% da área rural do CAR e 30,5% do território do município",
     "itens": [
      {
       "rotulo": "Registrada em cartório (332 parcelas)",
-      "pct": 37.0
+      "pct": 36.72
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 63.0
+      "pct": 63.28
      }
     ]
    }
@@ -465,7 +465,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (663)",
+   "nome": "Licenças ambientais IAT – vigentes (667)",
    "arquivo": "data/m/4109807/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -528,7 +528,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (748)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (749)",
    "arquivo": "data/m/4109807/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -770,7 +770,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (13)",
+   "nome": "Barragens cadastradas – SNISB/IAT (8)",
    "arquivo": "data/m/4109807/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -983,6 +983,7 @@
   "microbacias": "data/m/4109807/microbacias.geojson",
   "declividade": "data/m/4109807/declividade.json",
   "municipio": "Ibiporã/PR",
+  "uf": "PR",
   "logistica": "data/m/4109807/logistica.geojson",
   "aptidao": "data/m/4109807/aptidao.json",
   "solos": "data/m/4109807/solos.geojson",

@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-09",
+ "atualizado_em": "2026-12-16",
  "resumo": [
   {
-   "valor": "637",
+   "valor": "635",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "41,6 mil",
+   "valor": "41,5 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "45%",
+   "valor": "47%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -37,7 +37,7 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 637 imóveis ativos, 41.548 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 635 imóveis ativos, 41.537 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (126)",
@@ -56,19 +56,19 @@
       "pct": 16.26
      },
      {
-      "rotulo": "Aguardando análise (393)",
-      "pct": 50.76
+      "rotulo": "Aguardando análise (391)",
+      "pct": 50.75
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 17.368 ha certificados = 44,5% da área rural do CAR e 36,8% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 18.230 ha certificados = 46,7% da área rural do CAR e 38,6% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (317 parcelas)",
-      "pct": 44.53
+      "rotulo": "Registrada em cartório (332 parcelas)",
+      "pct": 46.71
      },
      {
       "rotulo": "Titulada, aguardando registro (1 parcelas)",
@@ -76,7 +76,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 55.46
+      "pct": 53.28
      }
     ]
    }
@@ -248,7 +248,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (45% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (47% da área do CAR)",
    "arquivo": "data/m/4126678/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -275,7 +275,7 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 317 parcelas, 17.365 ha",
+     "rotulo": "Registrada em cartório – 332 parcelas, 18.228 ha",
      "cor": "#2e7d32"
     },
     {
@@ -679,7 +679,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (17)",
+   "nome": "Outorgas fora do CAR (16)",
    "arquivo": "data/m/4126678/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },
@@ -778,7 +778,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (20)",
+   "nome": "Barragens cadastradas – SNISB/IAT (13)",
    "arquivo": "data/m/4126678/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -991,6 +991,8 @@
   "microbacias": "data/m/4126678/microbacias.geojson",
   "declividade": "data/m/4126678/declividade.json",
   "municipio": "Tamarana/PR",
+  "uf": "PR",
+  "logistica": "data/m/4126678/logistica.geojson",
   "aptidao": "data/m/4126678/aptidao.json",
   "solos": "data/m/4126678/solos.geojson",
   "calcario": "data/m/4126678/calcario.geojson",

@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-10",
+ "atualizado_em": "2026-12-16",
  "resumo": [
   {
-   "valor": "1.451",
+   "valor": "1.450",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "78,3 mil",
+   "valor": "77,8 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -37,38 +37,38 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.451 imóveis ativos, 78.251 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.450 imóveis ativos, 77.831 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (227)",
-      "pct": 4.88
+      "pct": 4.91
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (61)",
-      "pct": 3.5
+      "pct": 3.52
      },
      {
       "rotulo": "Analisado – notificação pendente (80)",
-      "pct": 10.3
+      "pct": 10.36
      },
      {
       "rotulo": "Em análise (13)",
-      "pct": 3.82
+      "pct": 3.84
      },
      {
-      "rotulo": "Aguardando análise (1070)",
-      "pct": 77.5
+      "rotulo": "Aguardando análise (1069)",
+      "pct": 77.38
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 31.587 ha certificados = 43,4% da área rural do CAR e 38,4% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 31.587 ha certificados = 43,1% da área rural do CAR e 38,4% do território do município",
     "itens": [
      {
       "rotulo": "Registrada em cartório (427 parcelas)",
-      "pct": 40.58
+      "pct": 40.22
      },
      {
       "rotulo": "Titulada, aguardando registro (2 parcelas)",
@@ -76,11 +76,11 @@
      },
      {
       "rotulo": "Certificada no INCRA, sem registro (em processo) (59 parcelas)",
-      "pct": 2.79
+      "pct": 2.81
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 56.6
+      "pct": 56.95
      }
     ]
    }
@@ -782,7 +782,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (21)",
+   "nome": "Barragens cadastradas – SNISB/IAT (17)",
    "arquivo": "data/m/4124707/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -995,6 +995,7 @@
   "microbacias": "data/m/4124707/microbacias.geojson",
   "declividade": "data/m/4124707/declividade.json",
   "municipio": "São Jerônimo da Serra/PR",
+  "uf": "PR",
   "logistica": "data/m/4124707/logistica.geojson",
   "aptidao": "data/m/4124707/aptidao.json",
   "solos": "data/m/4124707/solos.geojson",

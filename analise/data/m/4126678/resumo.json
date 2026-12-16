@@ -1,52 +1,51 @@
 {
  "codigo": "4126678",
  "nome": "Tamarana",
- "atualizado_em": "2026-12-09",
+ "atualizado_em": "2026-12-16",
  "area_municipio_ha": 47110.0,
  "car": {
-  "imoveis_total": 644,
-  "imoveis_ativos": 637,
-  "area_ativos_ha": 41552.7,
+  "imoveis_total": 635,
+  "imoveis_ativos": 635,
+  "area_ativos_ha": 41540.8,
   "status": {
-   "Ativo": 631,
-   "Pendente": 6,
-   "Cancelado": 7
+   "Ativo": 629,
+   "Pendente": 6
   },
   "condicao": {
-   "Aguardando análise": 355,
-   "Em análise": 31,
-   "Analisado, aguardando atendimento a notificação": 63,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 24,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 115,
-   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 11,
-   "Aguardando análise, após revisão ou atendimento da notificação": 38
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 24,
+   "Aguardando analise": 353,
+   "Em analise": 31,
+   "Analisado, aguardando atendimento a notificacao": 63,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 115,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 11,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 38
   },
   "porte": {
-   "Pequena (até 4 MF)": 489,
-   "Grande (acima de 15 MF)": 47,
-   "Média (4 a 15 MF)": 101
+   "Pequena (até 4 MF)": 487,
+   "Média (4 a 15 MF)": 101,
+   "Grande (acima de 15 MF)": 47
   },
   "porte_area_ha": {
-   "Grande (acima de 15 MF)": 20501.6,
-   "Pequena (até 4 MF)": 11772.0,
-   "Média (4 a 15 MF)": 9279.1
+   "Pequena (até 4 MF)": 11760.1,
+   "Média (4 a 15 MF)": 9279.1,
+   "Grande (acima de 15 MF)": 20501.6
   },
   "faixa_vegetacao": {
-   "20% ou mais": 409,
-   "Menos de 5%": 67,
-   "Sem informação": 14,
    "10% a 20%": 101,
-   "5% a 10%": 46
+   "Sem informação": 5,
+   "20% ou mais": 411,
+   "5% a 10%": 53,
+   "Menos de 5%": 65
   },
   "pendencia_nivel": {
-   "Atenção": 399,
-   "Prioridade média": 136,
-   "Prioridade alta": 56,
-   "Sem pendência identificada": 46
+   "Prioridade média": 135,
+   "Atenção": 398,
+   "Prioridade alta": 55,
+   "Sem pendência identificada": 47
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 465,
-   "Certificado (≥ 50% da área)": 157,
+   "Não localizado no SIGEF": 458,
+   "Certificado (≥ 50% da área)": 162,
    "Parcial": 15
   },
   "possivel_deficit_rl": 40,
@@ -55,8 +54,8 @@
   "com_embargo_vigente": 0
  },
  "sigef": {
-  "parcelas": 318,
-  "area_ha": 17485.9
+  "parcelas": 333,
+  "area_ha": 18355.9
  },
  "alertas": {
   "n": 7,
@@ -113,7 +112,7 @@
   "imoveis_perto_sitio": 17,
   "comunidades": 2
  },
- "barragens": 20,
+ "barragens": 13,
  "massas_dagua": 52,
  "nascentes": 911,
  "rios_km": 2194.4,
