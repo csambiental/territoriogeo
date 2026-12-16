@@ -1,7 +1,7 @@
 {
  "codigo": "4126405",
  "nome": "Sertaneja",
- "atualizado_em": "2026-12-09",
+ "atualizado_em": "2026-12-16",
  "area_municipio_ha": 44361.6,
  "car": {
   "imoveis_total": 456,
@@ -40,23 +40,23 @@
   },
   "pendencia_nivel": {
    "Atenção": 199,
-   "Prioridade média": 85,
-   "Prioridade alta": 52,
+   "Prioridade média": 86,
+   "Prioridade alta": 51,
    "Sem pendência identificada": 116
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 203,
-   "Certificado (≥ 50% da área)": 231,
-   "Parcial": 18
+   "Não localizado no SIGEF": 197,
+   "Certificado (≥ 50% da área)": 236,
+   "Parcial": 19
   },
   "possivel_deficit_rl": 101,
-  "atividade_sem_outorga": 10,
+  "atividade_sem_outorga": 9,
   "com_alerta": 1,
   "com_embargo_vigente": 0
  },
  "sigef": {
-  "parcelas": 366,
-  "area_ha": 18549.1
+  "parcelas": 375,
+  "area_ha": 18670.3
  },
  "alertas": {
   "n": 1,
@@ -78,27 +78,27 @@
   }
  },
  "licencas": {
-  "n": 88,
+  "n": 87,
   "tipo": {
-   "Licença Simplificada": 11,
-   "Licença de Operação": 23,
+   "Licença de Operação": 24,
    "Dispensa de licenciamento": 33,
-   "Licença Prévia / de Instalação": 14,
+   "Licença Prévia / de Instalação": 13,
+   "Licença Simplificada": 10,
    "Licença por Adesão e Compromisso": 2,
    "Sem informação": 2,
    "Autorização Ambiental": 3
   },
   "situacao": {
-   "Vence em até 6 meses": 10,
-   "Vigente": 78
+   "Vigente": 79,
+   "Vence em até 6 meses": 8
   },
-  "vencidas_sem_renovacao": 102
+  "vencidas_sem_renovacao": 104
  },
  "mineracao": {
   "n": 16,
   "fase": {
-   "Disponibilidade": 6,
    "Lavra / extração": 7,
+   "Disponibilidade": 6,
    "Pesquisa mineral": 3
   },
   "imoveis": 4
@@ -115,8 +115,8 @@
  },
  "barragens": 15,
  "massas_dagua": 22,
- "nascentes": 0,
- "rios_km": 0.0,
+ "nascentes": 72,
+ "rios_km": 342.1,
  "uso_solo": {
   "ano": 2023,
   "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",

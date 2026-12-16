@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-08",
+ "atualizado_em": "2026-12-16",
  "resumo": [
   {
    "valor": "403",
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "30%",
+   "valor": "32%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -60,15 +60,15 @@
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 4.804 ha certificados = 29,8% da área rural do CAR e 28,7% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 5.094 ha certificados = 31,9% da área rural do CAR e 30,4% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (169 parcelas)",
-      "pct": 29.75
+      "rotulo": "Registrada em cartório (175 parcelas)",
+      "pct": 31.91
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 70.25
+      "pct": 68.09
      }
     ]
    }
@@ -236,7 +236,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (30% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (32% da área do CAR)",
    "arquivo": "data/m/4121307/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -263,7 +263,7 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 169 parcelas, 4.804 ha",
+     "rotulo": "Registrada em cartório – 175 parcelas, 5.094 ha",
      "cor": "#2e7d32"
     }
    ]
@@ -663,7 +663,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (2)",
+   "nome": "Outorgas fora do CAR (3)",
    "arquivo": "data/m/4121307/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },
@@ -975,6 +975,7 @@
   "microbacias": "data/m/4121307/microbacias.geojson",
   "declividade": "data/m/4121307/declividade.json",
   "municipio": "Rancho Alegre/PR",
+  "uf": "PR",
   "logistica": "data/m/4121307/logistica.geojson",
   "aptidao": "data/m/4121307/aptidao.json",
   "solos": "data/m/4121307/solos.geojson",

@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-09",
+ "atualizado_em": "2026-12-16",
  "resumo": [
   {
    "valor": "452",
@@ -64,15 +64,15 @@
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 18.530 ha certificados = 55,0% da área rural do CAR e 41,7% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 18.651 ha certificados = 55,4% da área rural do CAR e 42,0% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (366 parcelas)",
-      "pct": 55.03
+      "rotulo": "Registrada em cartório (375 parcelas)",
+      "pct": 55.39
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 44.97
+      "pct": 44.61
      }
     ]
    }
@@ -271,7 +271,7 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 366 parcelas, 18.530 ha",
+     "rotulo": "Registrada em cartório – 375 parcelas, 18.651 ha",
      "cor": "#2e7d32"
     }
    ]
@@ -465,7 +465,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (88)",
+   "nome": "Licenças ambientais IAT – vigentes (87)",
    "arquivo": "data/m/4126405/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -528,7 +528,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (102)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (104)",
    "arquivo": "data/m/4126405/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -983,6 +983,7 @@
   "microbacias": "data/m/4126405/microbacias.geojson",
   "declividade": "data/m/4126405/declividade.json",
   "municipio": "Sertaneja/PR",
+  "uf": "PR",
   "logistica": "data/m/4126405/logistica.geojson",
   "aptidao": "data/m/4126405/aptidao.json",
   "solos": "data/m/4126405/solos.geojson",

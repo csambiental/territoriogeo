@@ -1,7 +1,7 @@
 {
  "codigo": "4121307",
  "nome": "Rancho Alegre",
- "atualizado_em": "2026-12-08",
+ "atualizado_em": "2026-12-16",
  "area_municipio_ha": 16725.3,
  "car": {
   "imoveis_total": 406,
@@ -44,9 +44,9 @@
    "Sem pendência identificada": 138
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 103,
-   "Não localizado no SIGEF": 277,
-   "Parcial": 23
+   "Certificado (≥ 50% da área)": 107,
+   "Não localizado no SIGEF": 271,
+   "Parcial": 25
   },
   "possivel_deficit_rl": 28,
   "atividade_sem_outorga": 3,
@@ -54,8 +54,8 @@
   "com_embargo_vigente": 0
  },
  "sigef": {
-  "parcelas": 169,
-  "area_ha": 5499.8
+  "parcelas": 175,
+  "area_ha": 5790.3
  },
  "alertas": {
   "n": 1,

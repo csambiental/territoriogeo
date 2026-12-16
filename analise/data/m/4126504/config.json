@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-09",
+ "atualizado_em": "2026-12-16",
  "resumo": [
   {
    "valor": "1.181",
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "59%",
+   "valor": "60%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -37,7 +37,7 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.181 imóveis ativos, 45.523 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.181 imóveis ativos, 45.522 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (470)",
@@ -48,12 +48,12 @@
       "pct": 2.56
      },
      {
-      "rotulo": "Analisado – notificação pendente (81)",
-      "pct": 25.42
+      "rotulo": "Analisado – notificação pendente (100)",
+      "pct": 34.85
      },
      {
-      "rotulo": "Em análise (27)",
-      "pct": 11.88
+      "rotulo": "Em análise (8)",
+      "pct": 2.44
      },
      {
       "rotulo": "Aguardando análise (576)",
@@ -64,15 +64,15 @@
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 26.365 ha certificados = 59,2% da área rural do CAR e 52,2% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 26.889 ha certificados = 60,2% da área rural do CAR e 53,2% do território do município",
     "itens": [
      {
-      "rotulo": "Registrada em cartório (889 parcelas)",
-      "pct": 59.16
+      "rotulo": "Registrada em cartório (916 parcelas)",
+      "pct": 60.21
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 40.84
+      "pct": 39.79
      }
     ]
    }
@@ -240,7 +240,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (59% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (60% da área do CAR)",
    "arquivo": "data/m/4126504/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -267,7 +267,7 @@
    },
    "legenda_itens": [
     {
-     "rotulo": "Registrada em cartório – 889 parcelas, 26.365 ha",
+     "rotulo": "Registrada em cartório – 916 parcelas, 26.889 ha",
      "cor": "#2e7d32"
     }
    ]
@@ -461,7 +461,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (135)",
+   "nome": "Licenças ambientais IAT – vigentes (136)",
    "arquivo": "data/m/4126504/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -524,7 +524,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (226)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (225)",
    "arquivo": "data/m/4126504/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -979,6 +979,7 @@
   "microbacias": "data/m/4126504/microbacias.geojson",
   "declividade": "data/m/4126504/declividade.json",
   "municipio": "Sertanópolis/PR",
+  "uf": "PR",
   "logistica": "data/m/4126504/logistica.geojson",
   "aptidao": "data/m/4126504/aptidao.json",
   "solos": "data/m/4126504/solos.geojson",
