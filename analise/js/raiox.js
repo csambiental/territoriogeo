@@ -884,6 +884,10 @@ function rxChecklist(u) {
     add = grupo('CAR e situação fundiária');
     const sit = p.situacao || '';
     add('Situação do CAR', /Cancelado/i.test(sit) || /pendente/i.test(sit) || /^(Pendente|Suspenso)/i.test(p['Status do CAR'] || '') ? 'no' : /Aguardando|Em análise/i.test(sit) ? 'at' : 'ok', [p['Status do CAR'], sit].filter(Boolean).join(' · '));
+    // a análise do órgão pode errar: imóvel "rural" que hoje é quase todo área urbanizada (loteamento, chácaras) merece conferência
+    const urb = (uso || []).find(([k]) => /urbaniz/i.test(k)), pu = urb ? urb[1] : 0;
+    if (pu >= 20) add('Consistência do uso declarado (área urbanizada)', pu >= 50 ? 'no' : 'at',
+        `${rxF(pu, 1)}% do imóvel é área urbanizada (MapBiomas)${/conformidade/i.test(sit) ? ', apesar da análise "em conformidade" do órgão' : ''} – verificar parcelamento do solo (loteamento ou chácaras de recreio), se o imóvel ainda é rural e se o CAR deve ser mantido, retificado ou cancelado`);
     const maior = r.car[0];
     add('Sobreposição com outros imóveis do CAR', maior && maior.ha >= Math.max(1, area * 0.02) ? 'no' : 'ok',
         r.car.length ? `${r.car.length} imóvel(is); maior sobreposição ${rxF(maior.ha)} ha (${rxF(maior.ha / area * 100, 1)}%)` : 'Nenhuma');

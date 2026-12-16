@@ -1193,14 +1193,19 @@ async function iniciar() {
     }));
     // a cor verde (em conformidade) não pode esconder CAR pendente/suspenso no SICAR nem embargo vigente
     camadas.filter(c => c.id === 'imoveis' && camadasData[c.id]).forEach(c => {
-        const extra = { 'CAR pendente ou suspenso no SICAR': '#8e24aa', 'Embargo vigente (IBAMA)': '#6a1b9a' };
+        const extra = { 'CAR pendente ou suspenso no SICAR': '#8e24aa', 'Embargo vigente (IBAMA)': '#6a1b9a', 'Conformidade a conferir (uso urbano)': '#f06292' };
         [c, ...((c.cor_por_opcoes || []).filter(o => o.campo === 'situacao'))].forEach(o => { if (o.cores) Object.assign(o.cores, extra); });
         (camadasData[c.id].features || []).forEach(f => {
             const p = f.properties; if (p.situacao === 'Cancelado') return;
             if (/^(Pendente|Suspenso)/i.test(p['Status do CAR'] || '')) { p['Situação pela condição'] = p.situacao; p.situacao = 'CAR pendente ou suspenso no SICAR'; }
             else if (/^Vigente/i.test(p['Embargo IBAMA'] || '')) { p['Situação pela condição'] = p.situacao; p.situacao = 'Embargo vigente (IBAMA)'; }
+            const urb = Number(String(p['Uso do solo 2023 – Área urbanizada (%)'] || p['MapBiomas 2023 – Área urbanizada (%)'] || '0').replace(',', '.'));
+            if (urb >= 50) {
+                p['Alerta de consistência'] = `${String(urb).replace('.', ',')}% de área urbanizada: verificar loteamento/chácaras e se o imóvel ainda é rural`;
+                if (p.situacao === 'Analisado – em conformidade') { p['Situação pela condição'] = p.situacao; p.situacao = 'Conformidade a conferir (uso urbano)'; }
+            }
         });
-        if (c.campos && !c.campos.includes('Situação pela condição')) c.campos.splice(c.campos.indexOf('Condição') + 1, 0, 'Situação pela condição');
+        if (c.campos && !c.campos.includes('Situação pela condição')) c.campos.splice(c.campos.indexOf('Condição') + 1, 0, 'Situação pela condição', 'Alerta de consistência');
     });
     // imóvel FICTÍCIO de demonstração (não corresponde a nenhum imóvel real)
     if (dados.raiox && dados.raiox.demo) try {
