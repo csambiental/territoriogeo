@@ -883,7 +883,7 @@ function rxChecklist(u) {
     // FUNDIÁRIO / CAR
     add = grupo('CAR e situação fundiária');
     const sit = p.situacao || '';
-    add('Situação do CAR', /Cancelado/i.test(sit) || /pendente/i.test(sit) ? 'no' : /Aguardando|Em análise/i.test(sit) ? 'at' : 'ok', [p['Status do CAR'], sit].filter(Boolean).join(' · '));
+    add('Situação do CAR', /Cancelado/i.test(sit) || /pendente/i.test(sit) || /^(Pendente|Suspenso)/i.test(p['Status do CAR'] || '') ? 'no' : /Aguardando|Em análise/i.test(sit) ? 'at' : 'ok', [p['Status do CAR'], sit].filter(Boolean).join(' · '));
     const maior = r.car[0];
     add('Sobreposição com outros imóveis do CAR', maior && maior.ha >= Math.max(1, area * 0.02) ? 'no' : 'ok',
         r.car.length ? `${r.car.length} imóvel(is); maior sobreposição ${rxF(maior.ha)} ha (${rxF(maior.ha / area * 100, 1)}%)` : 'Nenhuma');

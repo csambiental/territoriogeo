@@ -1191,6 +1191,17 @@ async function iniciar() {
         try { camadasData[c.id] = await (await fetch(c.arquivo, { cache: 'no-cache' })).json(); }
         catch (err) { console.error(`Não foi possível carregar ${c.arquivo}`, err); }
     }));
+    // a cor verde (em conformidade) não pode esconder CAR pendente/suspenso no SICAR nem embargo vigente
+    camadas.filter(c => c.id === 'imoveis' && camadasData[c.id]).forEach(c => {
+        const extra = { 'CAR pendente ou suspenso no SICAR': '#8e24aa', 'Embargo vigente (IBAMA)': '#6a1b9a' };
+        [c, ...((c.cor_por_opcoes || []).filter(o => o.campo === 'situacao'))].forEach(o => { if (o.cores) Object.assign(o.cores, extra); });
+        (camadasData[c.id].features || []).forEach(f => {
+            const p = f.properties; if (p.situacao === 'Cancelado') return;
+            if (/^(Pendente|Suspenso)/i.test(p['Status do CAR'] || '')) { p['Situação pela condição'] = p.situacao; p.situacao = 'CAR pendente ou suspenso no SICAR'; }
+            else if (/^Vigente/i.test(p['Embargo IBAMA'] || '')) { p['Situação pela condição'] = p.situacao; p.situacao = 'Embargo vigente (IBAMA)'; }
+        });
+        if (c.campos && !c.campos.includes('Situação pela condição')) c.campos.splice(c.campos.indexOf('Condição') + 1, 0, 'Situação pela condição');
+    });
     // imóvel FICTÍCIO de demonstração (não corresponde a nenhum imóvel real)
     if (dados.raiox && dados.raiox.demo) try {
         const dm = await (await fetch(dados.raiox.demo, { cache: 'no-cache' })).json();
