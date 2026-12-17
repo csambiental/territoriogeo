@@ -7,7 +7,7 @@ arquivos ['CER.2024.PORTO_MURTINHO.MS.5006903.V.cpg', 'CER.2024.PORTO_MURTINHO.M
 campos ['VALUE', 'CLASSE', 'Area_Km'] prj GEOGCS["GCS_SIRGAS_2000",DATUM["D_SIRGAS_2000",SPHEROID["GRS_1980",6378137.0,298
 amostra {'VALUE': 1, 'CLASSE': 'VEGETACAO_NATURAL_PRIMARIA', 'Area_Km': 4558.686709184035}
 classes TerraClass 9 ['Vegetação natural primária', 'Pastagem', 'Vegetação natural secundária (regeneração)', 'Agricultura temporária (mais de 1 ciclo)', 'Agricultura temporária (1 ciclo)', 'Desflorestamento no ano', 'Corpo d’água', 'Mineração', 'Silvicultura']
------ TerraClass (INPE/Embrapa – Cerrado e Amazônia) ok (91s)
+----- TerraClass (INPE/Embrapa – Cerrado e Amazônia) ok (129s)
 
 ===== Config =====
 config ok Porto Murtinho 1 imóveis
