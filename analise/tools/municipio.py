@@ -187,6 +187,60 @@ def sigef_incra():
     json.dump(arred({'type': 'FeatureCollection', 'features': out}), open(f'{D}/sigef.geojson', 'w'), ensure_ascii=False, separators=(',', ':'))
     log('parcelas SIGEF (INCRA)', len(out))
 
+@etapa('TerraClass (INPE/Embrapa – Cerrado e Amazônia)')
+def terraclass():
+    """Uso da terra do TerraClass por município (só Cerrado e Amazônia): separa vegetação primária e secundária, pastagem e agricultura."""
+    import zipfile, shapefile
+    nome = re.sub(r"[^A-Z0-9]+", "_", unicodedata.normalize('NFKD', NOME).encode('ascii', 'ignore').decode().upper()).strip('_')
+    base = 'https://www.terraclass.gov.br/download-de-dados/arquivos/V/municipal/' + UF.lower() + '/'
+    achou = None
+    for ano in (2024, 2022):
+        for bio in ('CER', 'AMZ'):
+            u = f'{base}{bio}.{ano}.{nome}.{UF}.{COD}.V.zip'
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=300)
+                achou = (ano, bio, r.read()); break
+            except Exception as e: log('  sem', u.rsplit('/', 1)[1], str(e)[:60])
+        if achou: break
+    if not achou: log('município fora do Cerrado e da Amazônia (ou sem arquivo no TerraClass)'); return
+    ano, bio, dado = achou
+    z = zipfile.ZipFile(io.BytesIO(dado)); nomes = z.namelist(); log('arquivos', nomes)
+    shp = next(n for n in nomes if n.lower().endswith('.shp')); raiz = shp[:-4]
+    pega = lambda ext: next((io.BytesIO(z.read(n)) for n in nomes if n.lower() == (raiz + ext).lower()), None)
+    rd = shapefile.Reader(shp=pega('.shp'), dbf=pega('.dbf'), shx=pega('.shx'), encoding='utf-8', encodingErrors='replace')
+    prj = (z.read(raiz + '.prj').decode('latin-1') if (raiz + '.prj') in nomes else '')
+    campos = [f[0] for f in rd.fields[1:]]; log('campos', campos, 'prj', prj[:80])
+    amostra = rd.record(0).as_dict() if len(rd) else {}; log('amostra', amostra)
+    cand = [k for k in campos if re.search(r'class|uso|legend|nome|desc', k, re.I) and isinstance(amostra.get(k), str)]
+    campo = cand[0] if cand else next(k for k in campos if isinstance(amostra.get(k), str))
+    tr = None
+    if 'PROJCS' in prj.upper():
+        from pyproj import CRS, Transformer
+        t = Transformer.from_crs(CRS.from_wkt(prj), 'EPSG:4326', always_xy=True); tr = lambda g: transform(t.transform, g)
+    grupos = defaultdict(list)
+    for sr in rd.iterShapeRecords():
+        if not sr.shape.points: continue
+        g = shape(sr.shape.__geo_interface__)
+        if tr: g = tr(g)
+        g = g.buffer(0)
+        if not g.intersects(MUN): continue
+        grupos[str(sr.record[campo]).strip()].append(g.intersection(MUN))
+    PAL = {'primária': '#1b5e20', 'secundária': '#7cb342', 'pastagem': '#ffb74d', 'temporária': '#f06292', 'perene': '#ba68c8', 'semiperene': '#ce93d8',
+           'silvicultura': '#6d4c41', 'urban': '#e53935', 'mineração': '#8d6e63', 'água': '#1e88e5', 'natural não florestal': '#aed581', 'outros': '#9e9e9e', 'desflorestamento': '#d50000', 'não observado': '#bdbdbd'}
+    cor = lambda k: next((c for p, c in PAL.items() if p in k.lower()), '#9e9e9e')
+    out, est = [], []
+    for k, gs in grupos.items():
+        u = unary_union(gs).simplify(0.00004, preserve_topology=True)
+        if u.is_empty: continue
+        ha = HA(u); est.append((k, ha))
+        out.append({'type': 'Feature', 'geometry': mapping(u), 'properties': {'classe': k, 'Área no município (ha)': br(ha), 'Ano': ano, 'Fonte': f'TerraClass {"Cerrado" if bio == "CER" else "Amazônia"} {ano} (INPE/Embrapa)'}})
+    json.dump(arred({'type': 'FeatureCollection', 'features': out}), open(f'{D}/terraclass.geojson', 'w'), ensure_ascii=False, separators=(',', ':'))
+    tot = sum(h for _, h in est) or 1
+    json.dump({'ano': ano, 'bioma': 'Cerrado' if bio == 'CER' else 'Amazônia', 'campo': campo, 'cores': {k: cor(k) for k, _ in est},
+               'grupos': [{'classe': k, 'ha': round(h, 1), 'pct': round(100 * h / tot, 1)} for k, h in sorted(est, key=lambda x: -x[1])]},
+              open(f'{D}/terraclass.json', 'w'), ensure_ascii=False)
+    log('classes TerraClass', len(out), [k for k, _ in sorted(est, key=lambda x: -x[1])][:12])
+
 # ---------- 3) embargos do IBAMA ----------
 @etapa('IBAMA')
 def ibama():
@@ -990,6 +1044,11 @@ def config():
         elif i == 'curvas': o['tiles'] = P('curvas/{z}/{x}/{y}.pbf')
         else: continue
         novo.append(o)
+    if os.path.exists(P('terraclass.geojson')):
+        tc = json.load(open(P('terraclass.json')))
+        novo.append({'id': 'terraclass', 'secao': 'Uso do solo', 'nome': f"TerraClass {tc['bioma']} {tc['ano']} – vegetação primária × secundária", 'arquivo': P('terraclass.geojson'),
+                     'icone': 'fill', 'cor': '#7cb342', 'largura': 0.4, 'preenchimento': 0.55, 'clicavel': True, 'campos': ['classe', 'Ano', 'Fonte'], 'fonte': f"TerraClass {tc['bioma']} (INPE/Embrapa)",
+                     'cor_por': 'classe', 'cores': tc['cores'], 'legenda_itens': [{'rotulo': f"{g['classe']} ({str(g['pct']).replace('.', ',')}%)", 'cor': tc['cores'].get(g['classe'], '#9e9e9e')} for g in tc['grupos'][:12]]})
     c['camadas_opcionais'] = novo
     if UF != 'PR':
         c['programa']['texto'] = c['programa']['texto'].replace('outorgas e licenças ambientais do IAT, barragens do SNISB/IAT', 'barragens do SNISB')
@@ -998,6 +1057,7 @@ def config():
                   'microbacias': P('microbacias.geojson'), 'declividade': P('declividade.json'), 'municipio': f'{NOME}/{UF}', 'uf': UF}
     for k, a in (('logistica', 'logistica.geojson'), ('aptidao', 'aptidao.json'), ('solos', 'solos.geojson'), ('calcario', 'calcario.geojson'), ('ucs', 'ucs.geojson'), ('rios', 'rios_fbds.geojson'), ('nascentes', 'nascentes_fbds.geojson'), ('mineracao', 'mineracao.geojson'), ('risco', 'risco_sgb.geojson'), ('sitios', 'sitios_arqueologicos.geojson'), ('comunidades', 'comunidades_tradicionais.geojson')):
         if os.path.exists(P(a)): c['raiox'][k] = P(a)
+    if os.path.exists(P('terraclass.geojson')): c['raiox']['terraclass'] = P('terraclass.geojson')
     if os.path.exists(P('demo.geojson')):  # imóvel fictício de demonstração
         c['raiox']['demo'] = P('demo.geojson')
         for cam in c['camadas']:
@@ -1017,7 +1077,7 @@ def config():
         import resumo_regional; resumo_regional.gerar(D)
     except Exception as e: log('resumo regional falhou', e)
 
-ETAPAS = os.environ.get('ETAPAS', 'car,sigef,ibama,microbacias,mb_cobertura,mb_alertas,outorgas,licencas,barragens,massas,hidrografia,relevo,mineracao,risco_sgb,patrimonio,aptidao,logistica,pendencias,config').split(',')
+ETAPAS = os.environ.get('ETAPAS', 'car,sigef,ibama,microbacias,mb_cobertura,mb_alertas,terraclass,outorgas,licencas,barragens,massas,hidrografia,relevo,mineracao,risco_sgb,patrimonio,aptidao,logistica,pendencias,config').split(',')
 if UF != 'PR':  # bases do IAT (SIGEF-cópia, outorgas, licenças, hidrografia) não cobrem outras UFs
     ETAPAS = [e for e in ETAPAS if e.strip() not in ('sigef', 'outorgas', 'licencas', 'hidrografia')]
     if 'sigef' in os.environ.get('ETAPAS', 'sigef'): ETAPAS.insert(1, 'sigef_incra')
