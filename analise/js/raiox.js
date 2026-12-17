@@ -859,13 +859,31 @@ function rxOrcamento(N, u) {
     }
     return { linhas, total: linhas.reduce((t, l) => t + (l.valor || 0), 0), pendente: linhas.some(l => l.valor == null), obs: P.observacoes || [], validade: P.validade_dias || 30 };
 }
+// bloco "Proposta e aceite" (vai junto com o orçamento; P.aceite === false desliga)
+const rxAceiteHtml = (O, P, contratante) => {
+    if (!P || P.aceite === false) return '';
+    const hj = new Date(), ate = new Date(hj.getTime() + (O.validade || 30) * 864e5), d = x => x.toLocaleDateString('pt-BR');
+    const L = (r, w) => `<div style="flex:1 1 ${w || 220}px;min-width:0"><div style="border-bottom:1px solid #555;height:26px;padding:0 2px 2px;display:flex;align-items:flex-end">${r && r.v ? esc(r.v) : ''}</div><div style="font-size:8.5pt;color:#555;margin-top:2px">${esc(r.t)}</div></div>`;
+    const C = P.condicoes || [];
+    return `<div style="break-inside:avoid;page-break-inside:avoid;margin-top:14px;border:1.5px solid #2e6b4f;border-radius:6px;padding:12px 16px">
+  <div style="font-weight:700;font-size:11.5pt;color:#2e6b4f;margin-bottom:4px">Proposta de serviços e aceite</div>
+  <div style="font-size:9pt;color:#444;margin-bottom:6px">Proposta emitida em ${d(hj)}, válida até ${d(ate)}. Os valores acima são estimados a partir desta análise e confirmados na vistoria e na conferência documental.</div>
+  ${C.length ? `<div style="font-size:9pt;margin-bottom:6px"><b>Condições</b><ul style="margin:3px 0 0 18px;padding:0">${C.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
+  <div style="font-size:9.5pt;margin:8px 0 4px">Serviços aceitos (marque na coluna <b>Contratar</b> da tabela ou indique os números): <span style="display:inline-block;min-width:200px;border-bottom:1px solid #555">&nbsp;</span></div>
+  <div style="font-size:9.5pt;margin:6px 0 10px">Declaro que li este relatório e aceito a contratação dos serviços indicados, pelos valores e nas condições desta proposta.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:14px 24px">${L({ t: 'Contratante (nome ou razão social)', v: contratante || '' }, 320)}${L({ t: 'CPF / CNPJ' }, 160)}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:12px">${L({ t: 'Local e data' }, 200)}${L({ t: 'Assinatura do contratante' }, 280)}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:12px">${L({ t: 'CS Consultoria Ambiental – responsável comercial' }, 280)}${L({ t: 'Data' }, 160)}</div>
+</div>`;
+};
 function rxOrcamentoHtml(N, u) {
     const O = rxOrcamento(N, u); if (!O || !O.linhas.length) return '';
+    const ac = window.RX_PRECOS && window.RX_PRECOS.aceite !== false;   // coluna para o cliente marcar o que contrata
     return `<h3 style="margin-top:18px">Serviços recomendados e investimento</h3>
-  <table class="rx-tab"><tr><th>Nº</th><th>Serviço</th><th>Atende os itens</th><th>Base de cálculo</th><th style="text-align:right">Valor</th></tr>
-  ${O.linhas.map((l, i) => `<tr><td><b>${i + 1}</b></td><td><b>${esc(l.nome)}</b>${l.desc ? `<br><span class="hint">${esc(l.desc)}</span>` : ''}</td><td>${l.pend.length ? l.pend.join(', ') : '–'}</td><td>${esc(l.base)}</td><td style="text-align:right;white-space:nowrap">${l.valor == null ? 'sob consulta' : l.valor === 0 ? 'incluído' : `${l.ap ? 'a partir de ' : ''}${rxReais(l.valor)}`}</td></tr>`).join('')}
-  <tr><td colspan="4" style="text-align:right"><b>Total estimado${O.pendente ? ' (sem os itens sob consulta)' : ''}</b></td><td style="text-align:right;white-space:nowrap"><b>${rxReais(O.total)}</b></td></tr></table>
-  <p class="hint">Valores estimados a partir da análise remota (Fase 1), válidos por ${O.validade} dias. Quantidades e escopo são confirmados na vistoria e na conferência documental.${O.obs.length ? ' ' + O.obs.map(esc).join(' ') : ''}</p>`;
+  <table class="rx-tab"><tr><th>Nº</th><th>Serviço</th><th>Atende os itens</th><th>Base de cálculo</th><th style="text-align:right">Valor</th>${ac ? '<th style="text-align:center">Contratar</th>' : ''}</tr>
+  ${O.linhas.map((l, i) => `<tr><td><b>${i + 1}</b></td><td><b>${esc(l.nome)}</b>${l.desc ? `<br><span class="hint">${esc(l.desc)}</span>` : ''}</td><td>${l.pend.length ? l.pend.join(', ') : '–'}</td><td>${esc(l.base)}</td><td style="text-align:right;white-space:nowrap">${l.valor == null ? 'sob consulta' : l.valor === 0 ? 'incluído' : `${l.ap ? 'a partir de ' : ''}${rxReais(l.valor)}`}</td>${ac ? '<td style="text-align:center;font-size:13pt">☐</td>' : ''}</tr>`).join('')}
+  <tr><td colspan="4" style="text-align:right"><b>Total estimado${O.pendente ? ' (sem os itens sob consulta)' : ''}</b></td><td style="text-align:right;white-space:nowrap"><b>${rxReais(O.total)}</b></td>${ac ? '<td></td>' : ''}</tr></table>
+  <p class="hint">Valores estimados a partir da análise remota (Fase 1), válidos por ${O.validade} dias. Quantidades e escopo são confirmados na vistoria e na conferência documental.${O.obs.length ? ' ' + O.obs.map(esc).join(' ') : ''}</p>${rxAceiteHtml(O, window.RX_PRECOS, '')}`;
 }
 // ---------- relatório no formato "laudo" (capa, cabeçalho e rodapé fixos, checklist com selos, metodologia) ----------
 const RX_ST = { ok: ['✓', 'Em acordo', 'ok'], at: ['!', 'Atenção', 'at'], no: ['✕', 'Em desacordo', 'no'], na: ['–', 'Não se aplica', 'na'] };
