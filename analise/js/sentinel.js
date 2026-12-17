@@ -72,7 +72,15 @@ async function s2Foto(alvo, regra, px = 900, base = null, alfa = 1, realce = fal
     if (base === 'hr') await hrMosaico(g, x0, y0, x1, y1, W, H);
     if (regra) {
         const url = `${S2_URL}/exportImage?bbox=${x0},${y0},${x1},${y1}&bboxSR=3857&imageSR=3857&size=${W},${H}&format=jpgpng&f=image&renderingRule=${s2q({ rasterFunction: S2_REGRAS[regra] })}&mosaicRule=${s2q(S2_MOSAICO)}`;
-        const img = await createImageBitmap(await (await fetch(url)).blob());
+        // onde não há cena com até 10% de nuvens nos últimos 14 meses o serviço devolve imagem vazia: tenta com limites maiores
+        let img = null;
+        for (const nv of [0.1, 0.3, 0.6, 1]) {
+            const u2 = nv === 0.1 ? url : url.replace(s2q(S2_MOSAICO), s2q({ ...S2_MOSAICO, where: `category = 1 AND cloudcover <= ${nv}` }));
+            const im = await createImageBitmap(await (await fetch(u2)).blob());
+            const tc = document.createElement('canvas'); tc.width = 64; tc.height = 64; const tg = tc.getContext('2d'); tg.drawImage(im, 0, 0, 64, 64);
+            const px = tg.getImageData(0, 0, 64, 64).data; let op = 0; for (let i = 3; i < px.length; i += 4) if (px[i]) op++;
+            img = im; if (op / 4096 > 0.6) break;
+        }
         g.globalAlpha = alfa; g.drawImage(img, 0, 0, W, H); g.globalAlpha = 1;
         if (realce) s2Realce(g, W, H);
     }
@@ -90,7 +98,12 @@ async function s2EstatNdvi(alvo) {   // NDVI médio e distribuição por classes
     const geom = { rings: f.geometry.coordinates.map(an => an.map(merc)), spatialReference: { wkid: 3857 } };
     const p = new URLSearchParams({ geometry: JSON.stringify(geom), geometryType: 'esriGeometryPolygon', renderingRule: JSON.stringify({ rasterFunction: S2_REGRAS.ndviRaw }),
         mosaicRule: JSON.stringify(S2_MOSAICO), pixelSize: '10', f: 'json' });
-    const r = await (await fetch(`${S2_URL}/computeStatisticsHistograms`, { method: 'POST', body: p })).json();
+    let r = await (await fetch(`${S2_URL}/computeStatisticsHistograms`, { method: 'POST', body: p })).json();
+    for (const nv of [0.3, 0.6, 1]) {   // sem cena com até 10% de nuvens: amplia o limite
+        if (r.statistics?.[0] && r.histograms?.[0]) break;
+        p.set('mosaicRule', JSON.stringify({ ...S2_MOSAICO, where: `category = 1 AND cloudcover <= ${nv}` }));
+        r = await (await fetch(`${S2_URL}/computeStatisticsHistograms`, { method: 'POST', body: p })).json();
+    }
     const st = r.statistics?.[0], h = r.histograms?.[0]; if (!st || !h) return null;
     const passo = (h.max - h.min) / h.size, cls = [[-1, 0.15, 'Solo exposto, palha ou água'], [0.15, 0.3, 'Vegetação rala ou seca'], [0.3, 0.45, 'Vegetação moderada'], [0.45, 1.01, 'Vegetação densa e vigorosa']];   // limites ajustados ao NDVI deste serviço (reflectância de topo da atmosfera)
     const tot = h.counts.reduce((a, b) => a + b, 0) || 1;
