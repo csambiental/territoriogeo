@@ -242,7 +242,7 @@ async function itrAppEstimada(u) {   // APP pelas faixas do Código Florestal (L
     const encosta = ((u.r.decl[4] || {}).pct || 0) / 100 * u.area;   // relevo > 45% de declividade: conferir encostas > 45° (APP) em campo
     return { app: Math.min(u.area, Math.max(0, app)), det, encosta, temHidro: !!(rios || nasc) };
 }
-let ITR_VTN = null, ITR_DERAL = null;
+let ITR_VTN = null, ITR_DERAL = null, ITR_VTN_BR = null;
 async function itrPrevia(u) {
     const area = u.area, U = itrUsoHa(u.uso || [], area), notas = [];
     const A = await itrAppEstimada(u).catch(e => (console.error(e), { app: 0, det: {}, encosta: 0, temHidro: false }));
@@ -256,7 +256,11 @@ async function itrPrevia(u) {
     const util = soma, gu = aprov > 0 ? Math.min(100, util / aprov * 100) : 0;
     // VTN pela tabela da Receita (SIPT) do município e pela aptidão (relevo do imóvel)
     ITR_VTN = ITR_VTN || await rxJSON('data/itr/vtn_pr_2026.json').catch(() => null);
-    const tab = ITR_VTN && ITR_VTN.municipios[itrNormMun(u.C.municipio || '')];
+    // fora do PR: tabela nacional da Receita (chave UF|MUNICÍPIO)
+    const ufMun = ((u.C.municipio || '').match(/\/([A-Z]{2})$/) || [])[1] || 'PR';
+    if (ufMun !== 'PR') ITR_VTN_BR = ITR_VTN_BR || await rxJSON('data/itr/vtn_br_2026.json').catch(() => null);
+    const tab = ufMun === 'PR' ? ITR_VTN && ITR_VTN.municipios[itrNormMun(u.C.municipio || '')]
+        : ITR_VTN_BR && ITR_VTN_BR.municipios[`${ufMun}|${(u.C.municipio || '').replace(/\/[A-Z]{2}$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/'/g, '').trim()}`];
     let vtn = null, vtnDet = [];
     if (tab) {
         const v = i => tab[i] ?? tab[1] ?? tab[3];
