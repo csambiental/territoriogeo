@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-10",
+ "atualizado_em": "2026-12-17",
  "resumo": [
   {
    "valor": "1.707",
@@ -52,12 +52,12 @@
       "pct": 10.73
      },
      {
-      "rotulo": "Em análise (42)",
-      "pct": 11.1
+      "rotulo": "Em análise (41)",
+      "pct": 10.35
      },
      {
-      "rotulo": "Aguardando análise (1406)",
-      "pct": 71.79
+      "rotulo": "Aguardando análise (1407)",
+      "pct": 72.53
      }
     ]
    },
@@ -481,7 +481,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (186)",
+   "nome": "Licenças ambientais IAT – vigentes (189)",
    "arquivo": "data/m/4128500/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -629,7 +629,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (89)",
+   "nome": "Outorgas em imóveis do CAR (92)",
    "arquivo": "data/m/4128500/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -999,6 +999,7 @@
   "microbacias": "data/m/4128500/microbacias.geojson",
   "declividade": "data/m/4128500/declividade.json",
   "municipio": "Wenceslau Braz/PR",
+  "uf": "PR",
   "logistica": "data/m/4128500/logistica.geojson",
   "aptidao": "data/m/4128500/aptidao.json",
   "solos": "data/m/4128500/solos.geojson",

@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-11",
+ "atualizado_em": "2026-12-17",
  "resumo": [
   {
-   "valor": "2.116",
+   "valor": "2.118",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -20,7 +20,7 @@
    "rotulo": "hectares cadastrados"
   },
   {
-   "valor": "32%",
+   "valor": "31%",
    "rotulo": "analisados e em conformidade"
   },
   {
@@ -37,11 +37,11 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 2.116 imóveis ativos, 131.140 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 2.118 imóveis ativos, 131.104 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (669)",
-      "pct": 4.46
+      "rotulo": "Analisado – em conformidade (667)",
+      "pct": 4.45
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (102)",
@@ -56,7 +56,7 @@
       "pct": 5.11
      },
      {
-      "rotulo": "Aguardando análise (1269)",
+      "rotulo": "Aguardando análise (1273)",
       "pct": 77.33
      }
     ]
@@ -68,7 +68,7 @@
     "itens": [
      {
       "rotulo": "Registrada em cartório (759 parcelas)",
-      "pct": 56.4
+      "pct": 56.39
      },
      {
       "rotulo": "Titulada, aguardando registro (46 parcelas)",
@@ -80,7 +80,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 40.71
+      "pct": 40.72
      }
     ]
    }
@@ -481,7 +481,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (522)",
+   "nome": "Licenças ambientais IAT – vigentes (521)",
    "arquivo": "data/m/4119400/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -544,7 +544,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (443)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (444)",
    "arquivo": "data/m/4119400/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -629,7 +629,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (193)",
+   "nome": "Outorgas em imóveis do CAR (195)",
    "arquivo": "data/m/4119400/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -999,6 +999,7 @@
   "microbacias": "data/m/4119400/microbacias.geojson",
   "declividade": "data/m/4119400/declividade.json",
   "municipio": "Piraí do Sul/PR",
+  "uf": "PR",
   "logistica": "data/m/4119400/logistica.geojson",
   "aptidao": "data/m/4119400/aptidao.json",
   "solos": "data/m/4119400/solos.geojson",

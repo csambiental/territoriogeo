@@ -80,8 +80,8 @@
  {
   "codigo": "4112009",
   "nome": "Jaguariaíva",
-  "imoveis": 1860,
-  "atualizado_em": "2026-12-11"
+  "imoveis": 1863,
+  "atualizado_em": "2026-12-17"
  },
  {
   "codigo": "4112801",
@@ -104,8 +104,8 @@
  {
   "codigo": "4119400",
   "nome": "Piraí do Sul",
-  "imoveis": 2116,
-  "atualizado_em": "2026-12-11"
+  "imoveis": 2118,
+  "atualizado_em": "2026-12-17"
  },
  {
   "codigo": "5006903",
@@ -177,6 +177,6 @@
   "codigo": "4128500",
   "nome": "Wenceslau Braz",
   "imoveis": 1707,
-  "atualizado_em": "2026-12-10"
+  "atualizado_em": "2026-12-17"
  }
 ]

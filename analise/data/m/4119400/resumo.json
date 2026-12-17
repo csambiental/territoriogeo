@@ -1,56 +1,56 @@
 {
  "codigo": "4119400",
  "nome": "Piraí do Sul",
- "atualizado_em": "2026-12-11",
+ "atualizado_em": "2026-12-17",
  "area_municipio_ha": 134236.0,
  "car": {
-  "imoveis_total": 2143,
-  "imoveis_ativos": 2116,
-  "area_ativos_ha": 131141.7,
+  "imoveis_total": 2145,
+  "imoveis_ativos": 2118,
+  "area_ativos_ha": 131105.3,
   "status": {
-   "Ativo": 2092,
+   "Ativo": 2094,
    "Pendente": 24,
    "Cancelado": 27
   },
   "condicao": {
-   "Aguardando análise": 1256,
+   "Aguardando análise": 1260,
    "Em análise": 20,
    "Analisado, aguardando atendimento a notificação": 56,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 102,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 592,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 590,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 77,
    "Aguardando análise, após revisão ou atendimento da notificação": 13
   },
   "porte": {
-   "Pequena (até 4 MF)": 1795,
-   "Média (4 a 15 MF)": 214,
-   "Grande (acima de 15 MF)": 107
+   "Pequena (até 4 MF)": 1798,
+   "Grande (acima de 15 MF)": 107,
+   "Média (4 a 15 MF)": 213
   },
   "porte_area_ha": {
-   "Média (4 a 15 MF)": 26756.2,
-   "Pequena (até 4 MF)": 25791.7,
-   "Grande (acima de 15 MF)": 78593.8
+   "Média (4 a 15 MF)": 26661.6,
+   "Grande (acima de 15 MF)": 78593.8,
+   "Pequena (até 4 MF)": 25849.8
   },
   "faixa_vegetacao": {
-   "20% ou mais": 1689,
-   "10% a 20%": 198,
+   "20% ou mais": 1691,
    "Menos de 5%": 147,
    "5% a 10%": 64,
-   "Sem informação": 18
+   "10% a 20%": 199,
+   "Sem informação": 17
   },
   "pendencia_nivel": {
-   "Atenção": 1257,
-   "Prioridade média": 411,
+   "Atenção": 1260,
+   "Prioridade média": 410,
    "Prioridade alta": 150,
    "Sem pendência identificada": 298
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 1585,
-   "Certificado (≥ 50% da área)": 475,
+   "Não localizado no SIGEF": 1586,
+   "Certificado (≥ 50% da área)": 476,
    "Parcial": 56
   },
   "possivel_deficit_rl": 40,
-  "atividade_sem_outorga": 167,
+  "atividade_sem_outorga": 166,
   "com_alerta": 58,
   "com_embargo_vigente": 11
  },
@@ -71,30 +71,31 @@
   }
  },
  "outorgas_rurais": {
-  "n": 193,
+  "n": 195,
   "tipo": {
-   "Poço (água subterrânea)": 59,
-   "Captação superficial": 124,
+   "Poço (água subterrânea)": 60,
+   "Captação superficial": 125,
    "Obras e intervenções em rios": 1,
    "Barragem / soleira": 7,
    "Lançamento de efluentes": 2
   }
  },
  "licencas": {
-  "n": 522,
+  "n": 521,
   "tipo": {
    "Dispensa de licenciamento": 202,
    "Licença Simplificada": 118,
-   "Licença de Operação": 82,
-   "Licença Prévia / de Instalação": 15,
-   "Licença por Adesão e Compromisso": 65,
-   "Autorização Ambiental": 40
+   "Licença de Operação": 79,
+   "Licença Prévia / de Instalação": 14,
+   "Licença por Adesão e Compromisso": 66,
+   "Autorização Ambiental": 41,
+   "Licença de Instalação de Regularização": 1
   },
   "situacao": {
-   "Vigente": 484,
-   "Vence em até 6 meses": 38
+   "Vigente": 485,
+   "Vence em até 6 meses": 36
   },
-  "vencidas_sem_renovacao": 443
+  "vencidas_sem_renovacao": 444
  },
  "mineracao": {
   "n": 68,
@@ -103,7 +104,7 @@
    "Disponibilidade": 10,
    "Pesquisa mineral": 25
   },
-  "imoveis": 1020
+  "imoveis": 1022
  },
  "risco_sgb": {
   "n": 0,

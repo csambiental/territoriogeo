@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-11",
+ "atualizado_em": "2026-12-17",
  "resumo": [
   {
-   "valor": "1.860",
+   "valor": "1.863",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -37,27 +37,27 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.860 imóveis ativos, 156.119 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.863 imóveis ativos, 156.090 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (470)",
-      "pct": 2.57
+      "rotulo": "Analisado – em conformidade (469)",
+      "pct": 2.56
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (108)",
       "pct": 2.55
      },
      {
-      "rotulo": "Analisado – notificação pendente (62)",
-      "pct": 17.43
+      "rotulo": "Analisado – notificação pendente (61)",
+      "pct": 17.34
      },
      {
       "rotulo": "Em análise (12)",
       "pct": 2.12
      },
      {
-      "rotulo": "Aguardando análise (1208)",
-      "pct": 75.33
+      "rotulo": "Aguardando análise (1213)",
+      "pct": 75.43
      }
     ]
    },
@@ -481,7 +481,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (316)",
+   "nome": "Licenças ambientais IAT – vigentes (313)",
    "arquivo": "data/m/4112009/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -544,7 +544,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (286)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (288)",
    "arquivo": "data/m/4112009/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -999,6 +999,7 @@
   "microbacias": "data/m/4112009/microbacias.geojson",
   "declividade": "data/m/4112009/declividade.json",
   "municipio": "Jaguariaíva/PR",
+  "uf": "PR",
   "logistica": "data/m/4112009/logistica.geojson",
   "aptidao": "data/m/4112009/aptidao.json",
   "solos": "data/m/4112009/solos.geojson",

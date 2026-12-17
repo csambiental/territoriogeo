@@ -1,55 +1,55 @@
 {
  "codigo": "4112009",
  "nome": "Jaguariaíva",
- "atualizado_em": "2026-12-11",
+ "atualizado_em": "2026-12-17",
  "area_municipio_ha": 144977.2,
  "car": {
-  "imoveis_total": 1873,
-  "imoveis_ativos": 1860,
-  "area_ativos_ha": 156119.4,
+  "imoveis_total": 1876,
+  "imoveis_ativos": 1863,
+  "area_ativos_ha": 156090.2,
   "status": {
-   "Ativo": 1859,
+   "Ativo": 1862,
    "Pendente": 1,
    "Cancelado": 13
   },
   "condicao": {
-   "Aguardando análise": 1197,
+   "Aguardando análise": 1202,
    "Em análise": 12,
-   "Analisado, aguardando atendimento a notificação": 62,
+   "Analisado, aguardando atendimento a notificação": 61,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 108,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 417,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 416,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 53,
    "Aguardando análise, após revisão ou atendimento da notificação": 11
   },
   "porte": {
-   "Pequena (até 4 MF)": 1559,
+   "Pequena (até 4 MF)": 1562,
    "Grande (acima de 15 MF)": 101,
    "Média (4 a 15 MF)": 200
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 24957.1,
    "Grande (acima de 15 MF)": 99998.5,
-   "Média (4 a 15 MF)": 31163.8
+   "Pequena (até 4 MF)": 24999.1,
+   "Média (4 a 15 MF)": 31092.6
   },
   "faixa_vegetacao": {
-   "Sem informação": 42,
-   "20% ou mais": 1581,
-   "10% a 20%": 123,
+   "20% ou mais": 1580,
+   "Sem informação": 46,
    "Menos de 5%": 77,
+   "10% a 20%": 123,
    "5% a 10%": 37
   },
   "pendencia_nivel": {
-   "Atenção": 1157,
-   "Prioridade média": 278,
-   "Prioridade alta": 71,
-   "Sem pendência identificada": 354
+   "Atenção": 1161,
+   "Prioridade média": 277,
+   "Prioridade alta": 72,
+   "Sem pendência identificada": 353
   },
   "georreferenciamento": {
    "Certificado (≥ 50% da área)": 551,
-   "Não localizado no SIGEF": 1251,
+   "Não localizado no SIGEF": 1254,
    "Parcial": 58
   },
-  "possivel_deficit_rl": 39,
+  "possivel_deficit_rl": 40,
   "atividade_sem_outorga": 22,
   "com_alerta": 41,
   "com_embargo_vigente": 3
@@ -80,20 +80,20 @@
   }
  },
  "licencas": {
-  "n": 316,
+  "n": 313,
   "tipo": {
    "Licença Simplificada": 34,
    "Dispensa de licenciamento": 92,
-   "Licença de Operação": 66,
-   "Licença Prévia / de Instalação": 11,
-   "Licença por Adesão e Compromisso": 72,
-   "Autorização Ambiental": 41
+   "Licença de Operação": 64,
+   "Licença Prévia / de Instalação": 10,
+   "Licença por Adesão e Compromisso": 73,
+   "Autorização Ambiental": 40
   },
   "situacao": {
-   "Vigente": 285,
-   "Vence em até 6 meses": 31
+   "Vigente": 286,
+   "Vence em até 6 meses": 27
   },
-  "vencidas_sem_renovacao": 286
+  "vencidas_sem_renovacao": 288
  },
  "mineracao": {
   "n": 67,

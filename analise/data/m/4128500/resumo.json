@@ -1,7 +1,7 @@
 {
  "codigo": "4128500",
  "nome": "Wenceslau Braz",
- "atualizado_em": "2026-12-10",
+ "atualizado_em": "2026-12-17",
  "area_municipio_ha": 39704.4,
  "car": {
   "imoveis_total": 1723,
@@ -14,12 +14,12 @@
   },
   "condicao": {
    "Aguardando análise": 1378,
-   "Em análise": 42,
+   "Em análise": 41,
    "Analisado, aguardando atendimento a notificação": 45,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 24,
    "Analisado, em conformidade com a Lei nº 12.651/2012": 169,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 21,
-   "Aguardando análise, após revisão ou atendimento da notificação": 28
+   "Aguardando análise, após revisão ou atendimento da notificação": 29
   },
   "porte": {
    "Pequena (até 4 MF)": 1581,
@@ -27,16 +27,16 @@
    "Grande (acima de 15 MF)": 9
   },
   "porte_area_ha": {
-   "Grande (acima de 15 MF)": 3455.6,
    "Pequena (até 4 MF)": 27664.0,
+   "Grande (acima de 15 MF)": 3455.6,
    "Média (4 a 15 MF)": 14509.4
   },
   "faixa_vegetacao": {
+   "10% a 20%": 248,
    "Sem informação": 190,
    "Menos de 5%": 233,
    "20% ou mais": 935,
-   "5% a 10%": 101,
-   "10% a 20%": 248
+   "5% a 10%": 101
   },
   "pendencia_nivel": {
    "Atenção": 1354,
@@ -68,27 +68,27 @@
   "situacao": {}
  },
  "outorgas_rurais": {
-  "n": 89,
+  "n": 92,
   "tipo": {
-   "Poço (água subterrânea)": 28,
-   "Captação superficial": 58,
+   "Poço (água subterrânea)": 30,
+   "Captação superficial": 59,
    "Obras e intervenções em rios": 1,
    "Lançamento de efluentes": 2
   }
  },
  "licencas": {
-  "n": 186,
+  "n": 189,
   "tipo": {
    "Dispensa de licenciamento": 100,
-   "Licença Simplificada": 16,
-   "Licença de Operação": 45,
-   "Licença Prévia / de Instalação": 7,
+   "Licença Simplificada": 17,
+   "Licença de Operação": 46,
+   "Licença Prévia / de Instalação": 8,
    "Licença por Adesão e Compromisso": 8,
    "Autorização Ambiental": 10
   },
   "situacao": {
-   "Vigente": 177,
-   "Vence em até 6 meses": 9
+   "Vigente": 179,
+   "Vence em até 6 meses": 10
   },
   "vencidas_sem_renovacao": 189
  },
