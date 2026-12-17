@@ -4,6 +4,7 @@
 const S2_URL = 'https://sentinel.arcgis.com/arcgis/rest/services/Sentinel2/ImageServer';
 const S2_MOSAICO = { mosaicMethod: 'esriMosaicAttribute', sortField: 'acquisitiondate', sortValue: '2099/12/31', ascending: true,
     where: 'category = 1 AND cloudcover <= 0.1', mosaicOperation: 'MT_FIRST' };
+const S2_MENOS_NUVENS = { mosaicMethod: 'esriMosaicAttribute', sortField: 'cloudcover', sortValue: '0', ascending: true, where: 'category = 1', mosaicOperation: 'MT_FIRST' };
 const S2_REGRAS = { cor: 'Natural Color with DRA', ndvi: 'NDVI Colormap', ndviRaw: 'NDVI Raw' };
 const S2_CAMADAS = [
     { id: 's2-cor', tipo: 's2', regra: 'cor', secao: 'Satélite recente (Sentinel-2)', nome: 'Imagem Sentinel-2 mais recente (cor natural, 10 m)', opacidade: 1,
@@ -74,8 +75,9 @@ async function s2Foto(alvo, regra, px = 900, base = null, alfa = 1, realce = fal
         const url = `${S2_URL}/exportImage?bbox=${x0},${y0},${x1},${y1}&bboxSR=3857&imageSR=3857&size=${W},${H}&format=jpgpng&f=image&renderingRule=${s2q({ rasterFunction: S2_REGRAS[regra] })}&mosaicRule=${s2q(S2_MOSAICO)}`;
         // onde não há cena com até 10% de nuvens nos últimos 14 meses o serviço devolve imagem vazia: tenta com limites maiores
         let img = null;
-        for (const nv of [0.1, 0.3, 0.6, 1]) {
-            const u2 = nv === 0.1 ? url : url.replace(s2q(S2_MOSAICO), s2q({ ...S2_MOSAICO, where: `category = 1 AND cloudcover <= ${nv}` }));
+        for (const nv of [0.1, 'menos-nuvens']) {
+            const u2 = nv === 0.1 ? url : url.replace(s2q(S2_MOSAICO), s2q(S2_MENOS_NUVENS));
+            if (nv !== 0.1) window.S2_ALT = true;
             const im = await createImageBitmap(await (await fetch(u2)).blob());
             const tc = document.createElement('canvas'); tc.width = 64; tc.height = 64; const tg = tc.getContext('2d'); tg.drawImage(im, 0, 0, 64, 64);
             const px = tg.getImageData(0, 0, 64, 64).data; let op = 0; for (let i = 3; i < px.length; i += 4) if (px[i]) op++;
@@ -99,9 +101,9 @@ async function s2EstatNdvi(alvo) {   // NDVI médio e distribuição por classes
     const p = new URLSearchParams({ geometry: JSON.stringify(geom), geometryType: 'esriGeometryPolygon', renderingRule: JSON.stringify({ rasterFunction: S2_REGRAS.ndviRaw }),
         mosaicRule: JSON.stringify(S2_MOSAICO), pixelSize: '10', f: 'json' });
     let r = await (await fetch(`${S2_URL}/computeStatisticsHistograms`, { method: 'POST', body: p })).json();
-    for (const nv of [0.3, 0.6, 1]) {   // sem cena com até 10% de nuvens: amplia o limite
+    for (const nv of ['menos-nuvens']) {   // sem cena com até 10% de nuvens: usa a cena com menos nuvens dos últimos 14 meses
         if (r.statistics?.[0] && r.histograms?.[0]) break;
-        p.set('mosaicRule', JSON.stringify({ ...S2_MOSAICO, where: `category = 1 AND cloudcover <= ${nv}` }));
+        p.set('mosaicRule', JSON.stringify(S2_MENOS_NUVENS));
         r = await (await fetch(`${S2_URL}/computeStatisticsHistograms`, { method: 'POST', body: p })).json();
     }
     const st = r.statistics?.[0], h = r.histograms?.[0]; if (!st || !h) return null;
@@ -125,7 +127,7 @@ function s2Html(s) {
     return `<div class="s2-cds"><div><span>Cena mais recente sem nuvens</span><b>${d}</b></div><div><span>NDVI médio do imóvel</span><b>${s.est ? s.est.media.toFixed(2).replace('.', ',') : '–'}</b></div>
         <div><span>Leitura</span><b class="s2-leit">${leitura || '–'}</b></div></div>
       <div class="s2-duas">${s.hr ? `<figure><img class="mapa" src="${s.hr}" alt="Imagem de alta resolução"><figcaption>Alta resolução (Esri World Imagery, menos de 1 m) – a data da foto varia e pode ter meses ou anos</figcaption></figure>` : s.cor ? `<figure><img class="mapa" src="${s.cor}" alt="Sentinel-2 cor natural"><figcaption>Cor natural (Sentinel-2, 10 m)</figcaption></figure>` : ''}${s.ndvi ? `<figure><img class="mapa" src="${s.ndvi}" alt="NDVI"><figcaption>NDVI em ${d} – vigor da vegetação${s.ndviSobre ? ', sobre a imagem de alta resolução' : ''}</figcaption></figure>` : ''}</div>
-      ${s.hr && s.cor ? `<div class="s2-hoje"><img src="${s.cor}" alt="Sentinel-2 cor natural"><div><b>Como estava em ${d}</b><span>Sentinel-2 em cor natural (10 m por pixel, contraste realçado). Menos nítida, mas é a foto mais recente: serve para conferir se houve mudança em relação à imagem de alta resolução – colheita, plantio, abertura de área, obras.</span></div></div>` : ''}
+      ${s.hr && s.cor ? `<div class="s2-hoje"><img src="${s.cor}" alt="Sentinel-2 cor natural"><div><b>Como estava em ${d}</b><span>${window.S2_ALT ? 'Sem cena limpa recente nesta região: imagem e NDVI da cena com menos nuvens dos últimos 14 meses. ' : ''}Sentinel-2 em cor natural (10 m por pixel, contraste realçado). Menos nítida, mas é a foto mais recente: serve para conferir se houve mudança em relação à imagem de alta resolução – colheita, plantio, abertura de área, obras.</span></div></div>` : ''}
       ${s.est ? `<h4>Vegetação dentro do perímetro (NDVI)</h4>${s.est.dist.map((c, i) => `<div class="br"><span>${c.nome}</span><i><em style="width:${Math.min(100, c.pct)}%;background:${cores[i]}"></em></i><b>${c.pct.toFixed(1).replace('.', ',')}%</b></div>`).join('')}` : ''}
       ${s.cenas.length > 1 ? `<p class="hint">Outras cenas sem nuvens recentes: ${s.cenas.slice(1).map(c => c.data.toLocaleDateString('pt-BR')).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}.</p>` : ''}
       <p class="hint">Mosaico da cena mais recente com até 10% de nuvens em cada ponto (Copernicus Sentinel-2, via Esri). Para comparar outras datas: <a href="${s.link}">abrir no Copernicus Browser (cor natural)</a> · <a href="${s.linkNdvi}">NDVI</a>.</p>`;
