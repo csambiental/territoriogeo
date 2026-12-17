@@ -388,7 +388,11 @@ async function analisarImovel(nome, alvoCustom) {
         // TerraClass (INPE/Embrapa): só existe em municípios do Cerrado e da Amazônia
         const tcF = C.terraclass ? await rxJSON(C.terraclass).catch(() => null) : null;
         const r = {
-            tc: tcF ? rxSobreposicoes(alvo, tcF.features, 0.01).map(x => ({ classe: x.f.properties.classe, ha: x.ha, fonte: x.f.properties.Fonte })) : null,
+            tc: (() => {   // áreas já calculadas por imóvel no processamento; área desenhada: cruza com a camada
+                const ks = Object.keys(p).filter(k => /^TerraClass \d{4} – .* \(ha\)$/.test(k));
+                if (ks.length) return ks.map(k => ({ classe: k.replace(/^TerraClass \d{4} – /, '').replace(/ \(ha\)$/, ''), ha: Number(p[k]) || 0, fonte: (tcF && tcF.features[0] && tcF.features[0].properties.Fonte) || 'TerraClass ' + k.match(/\d{4}/)[0] })).sort((a, b) => b.ha - a.ha);
+                return tcF ? rxSobreposicoes(alvo, tcF.features, 0.01).map(x => ({ classe: x.f.properties.classe, ha: x.ha, fonte: x.f.properties.Fonte })) : null;
+            })(),
             car: rxSobreposicoes(alvo, vizinhos, 0.05),
             // parcela vizinha que só encosta na divisa (faixa de poucos centímetros) não conta como sobreposição
             sigef: rxSobreposicoes(alvo, sigef.features, 0.05).filter(x => x.ha >= 0.5 || x.ha >= 0.5 * rxHa(x.f)),

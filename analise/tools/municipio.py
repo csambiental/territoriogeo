@@ -232,6 +232,26 @@ def terraclass():
         g = g.buffer(0)
         if not g.intersects(MUN): continue
         grupos[TC_ROT.get(str(sr.record[campo]).strip(), str(sr.record[campo]).strip().replace('_', ' ').capitalize())].append(g.intersection(MUN))
+    # área de cada classe dentro de cada imóvel do CAR (o Raio-X lê daqui; geometrias grandes demais para cruzar no navegador)
+    if os.path.exists(f'{D}/car.geojson'):
+        pecas, rot = [], []
+        for k, gs in grupos.items():
+            for g in gs:
+                for q in (g.geoms if hasattr(g, 'geoms') else [g]):
+                    if q.geom_type == 'Polygon' and not q.is_empty: pecas.append(q); rot.append(k)
+        arv = STRtree(pecas); cj = json.load(open(f'{D}/car.geojson'))
+        for f in cj['features']:
+            pr = f['properties']
+            for k in [k for k in pr if k.startswith('TerraClass ')]: pr.pop(k)
+            try: g = shape(f['geometry']).buffer(0)
+            except Exception: continue
+            soma = defaultdict(float)
+            for i in arv.query(g):
+                inter = pecas[i].intersection(g)
+                if not inter.is_empty: soma[rot[i]] += HA(inter)
+            for k, h in sorted(soma.items(), key=lambda x: -x[1]):
+                if h >= 0.01: pr[f'TerraClass {ano} – {k} (ha)'] = round(h, 2)
+        json.dump(cj, open(f'{D}/car.geojson', 'w'), ensure_ascii=False, separators=(',', ':'))
     PAL = {'primária': '#1b5e20', 'secundária': '#7cb342', 'pastagem': '#ffb74d', 'temporária': '#f06292', 'perene': '#ba68c8', 'semiperene': '#ce93d8',
            'silvicultura': '#6d4c41', 'urban': '#e53935', 'mineração': '#8d6e63', 'água': '#1e88e5', 'arbustiva': '#ffcc80', 'não vegetado': '#d7ccc8', 'natural não florestal': '#aed581', 'outros': '#9e9e9e', 'desflorestamento': '#d50000', 'não observado': '#bdbdbd'}
     cor = lambda k: next((c for p, c in PAL.items() if p in k.lower()), '#9e9e9e')
