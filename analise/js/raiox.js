@@ -385,7 +385,10 @@ async function analisarImovel(nome, alvoCustom) {
             vizinhos = so('car').features; sigef = so('sigef'); emb = vazio; alertas = vazio; outR = so('outorga'); outU = vazio;
             lic = so('licenca'); licV = vazio; barr = so('barragem'); mass = so('massa'); minA.features = []; rskA.features = []; sitA.features = []; comA.features = []; sitPolA.features = [];
         }
+        // TerraClass (INPE/Embrapa): só existe em municípios do Cerrado e da Amazônia
+        const tcF = C.terraclass ? await rxJSON(C.terraclass).catch(() => null) : null;
         const r = {
+            tc: tcF ? rxSobreposicoes(alvo, tcF.features, 0.01).map(x => ({ classe: x.f.properties.classe, ha: x.ha, fonte: x.f.properties.Fonte })) : null,
             car: rxSobreposicoes(alvo, vizinhos, 0.05),
             // parcela vizinha que só encosta na divisa (faixa de poucos centímetros) não conta como sobreposição
             sigef: rxSobreposicoes(alvo, sigef.features, 0.05).filter(x => x.ha >= 0.5 || x.ha >= 0.5 * rxHa(x.f)),
@@ -466,6 +469,7 @@ async function analisarImovel(nome, alvoCustom) {
         const pts = (o, campo, tipo) => [...o.dentro, ...o.perto].slice(0, 12).map(x => { nPt++; pontosFoto.push({ n: nPt, tipo, c: x.f.geometry.coordinates });
             return [`<b>${nPt}</b>`, esc(x.f.properties.nome || ''), esc(x.f.properties[campo] || x.f.properties.grupo || ''), x.km ? `a ${rxF(x.km * 1000, 0)} m` : 'dentro', coord(x.f)]; });
         const B = {};
+        B.tc = r.tc && r.tc.length ? `<h3>Uso da terra – ${esc(r.tc[0].fonte || 'TerraClass')}</h3><p class="hint">O TerraClass separa a vegetação primária (nunca desmatada) da secundária (regeneração em área já aberta), dado útil para área consolidada, PRA e defesa de alertas.</p>${tab(['Classe', 'ha no imóvel', '% do imóvel'], r.tc.map(x => [esc(x.classe), rxF(x.ha, 1), rxF(x.ha / area * 100, 1) + '%']))}` : '';
         B.uso = tab(['Classe', '% do imóvel', 'ha (aprox.)'], uso.map(([k, v]) => [esc(k), rxF(v, 1) + '%', rxF(v / 100 * area, 1)]));
         B.usoFonte = usoArea ? `cobertura ${esc(usoArea.ano)}, calculada sobre a área` : esc(((Object.keys(p).find(k => /^(MapBiomas|Uso do solo) \d{4}/.test(k)) || '').match(/^(MapBiomas \d{4}|Uso do solo \d{4})/) || [''])[0].replace('Uso do solo', 'Esri/Impact Observatory'));
         B.decl = tab(['Classe de relevo', '% do imóvel', 'ha (aprox.)'], r.decl.filter(d => d.pct >= 0.05).map(d => [d.nome, rxF(d.pct, 1) + '%', rxF(d.pct / 100 * area, 1)]));
@@ -529,7 +533,7 @@ async function analisarImovel(nome, alvoCustom) {
               <div class="rx-area"><b>${rxF(area)}</b> ha<br>${alvoCustom ? '' : `<span class="hint">${esc(p['Módulos fiscais'] || '–')} módulos fiscais</span>`}</div></div>
             ${p.ficticio ? `<p class="rx-ficticio">⚠️ IMÓVEL FICTÍCIO – exemplo criado só para demonstração. Os dados deste relatório não correspondem a nenhum imóvel ou pessoa real.</p>` : ''}<ul class="rx-flags">${flags.map(([c, t]) => `<li class="rx-${c}">${esc(t)}</li>`).join('')}</ul>
             ${pend.length ? `<h3>Pendências apontadas no mapa</h3><ul>${pend.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-            <h3>Uso e cobertura do solo (${B.usoFonte})</h3>${B.uso}
+            <h3>Uso e cobertura do solo (${B.usoFonte})</h3>${B.uso}${B.tc}
             <h3>Declividade (Copernicus DEM, classes Embrapa)</h3>${B.decl}
             <h3>${alvoCustom ? 'Imóveis do CAR que cobrem esta área' : 'Sobreposição com outros imóveis do CAR'}</h3>${B.car}
             <h3>Imóveis certificados no SIGEF/INCRA</h3>${B.sigefCob}${B.sigef}
@@ -868,6 +872,12 @@ function rxChecklist(u) {
     // AMBIENTAL
     let add = grupo('Ambiental');
     const embAt = r.emb.filter(x => x.f.properties['Situação'] !== 'Desembargado');
+    if (r.tc && r.tc.length) {
+        const des = r.tc.filter(x => /Desflorestamento/i.test(x.classe)).reduce((a, x) => a + x.ha, 0);
+        const sec = r.tc.filter(x => /secundária/i.test(x.classe)).reduce((a, x) => a + x.ha, 0), pri = r.tc.filter(x => /primária/i.test(x.classe)).reduce((a, x) => a + x.ha, 0);
+        add('Desflorestamento no ano (TerraClass)', des >= 0.1 ? 'no' : 'ok', des >= 0.1 ? `${rxF(des, 2)} ha classificados como desflorestamento no ano do mapeamento – conferir autorização de supressão` : 'Nenhum desflorestamento no ano do mapeamento');
+        add('Vegetação primária × secundária (TerraClass)', sec >= 1 ? 'at' : 'ok', `Primária ${rxF(pri, 1)} ha · secundária (regeneração) ${rxF(sec, 1)} ha${sec >= 1 ? ' – a regeneração em área já aberta pode ser computada na RL ou exigir cuidado na conversão (supressão de vegetação secundária também depende de autorização)' : ''}`);
+    }
     add('Embargos do IBAMA (área)', embAt.length ? 'no' : r.emb.length ? 'at' : 'ok',
         r.emb.map(x => `${x.f.properties.nome} – ${x.f.properties['Situação'] || ''}, ${rxF(x.ha, 2)} ha no imóvel`).join('; '));
     add('Alertas de desmatamento (MapBiomas Alerta)', r.alertas.length ? 'no' : 'ok',
@@ -1062,6 +1072,7 @@ ${sec('Cobertura do solo e relevo', 'Declarado no CAR × medido por satélite', 
    <tr><td>Reserva Legal (mín. 20%)</td><td>${rxF(area * .2, 1)} ha</td><td>${pv === null ? '–' : rxF(pv / 100 * area, 1) + ' ha de vegetação'}</td><td class="${pv !== null && pv < 20 ? 'def' : 'bom'}">${pv === null ? '–' : pv < 20 ? `Déficit: ${rxF((20 - pv) / 100 * area, 1)} ha` : 'Atende'}</td></tr>
    <tr><td>Sobreposição com outros CAR</td><td>0 ha</td><td>${rxF(r.car.reduce((a, x) => a + x.ha, 0))} ha</td><td class="${r.car[0] && r.car[0].ha >= Math.max(1, area * .02) ? 'def' : 'bom'}">${r.car[0] && r.car[0].ha >= Math.max(1, area * .02) ? 'Sobreposição relevante' : 'Só ajustes de divisa'}</td></tr></table>
   <div class="duas"><div><h4>Uso e cobertura do solo (${u.B.usoFonte})</h4>${barras(uso, corUso)}</div><div><h4>Declividade (classes Embrapa)</h4>${barras(r.decl.filter(d => d.pct >= .05).map(d => [d.nome, d.pct]), corDecl)}</div></div>
+  ${u.B.tc ? u.B.tc.replace('<h3>', '<h4>').replace('</h3>', '</h4>') : ''}
   ${(() => { const cv = u.r.carVivo, ob = [...(cv && cv.ok && cv.mudou.length ? [`CAR atualizado no SICAR desde a base do mapa (${(cv.base || '').split('-').reverse().join('/')}): ${cv.mudou.join('; ')}. O relatório usa os dados atuais.`] : []), ...(u.pend || []).filter(t => !(cv && cv.ok && /^CAR analisado/.test(t))), ...(window.RX_NOTAS || []).map(n => n.a)]; return ob.length ? `<h4>Observações do cadastro</h4>${ob.map(t => `<div class="obs">${esc(t)}</div>`).join('')}` : ''; })()}`)}
 
 ${typeof cdSecoesHtml === 'function' ? cdSecoesHtml(u, F.cd, sec, F.foto) : ''}

@@ -187,6 +187,13 @@ def sigef_incra():
     json.dump(arred({'type': 'FeatureCollection', 'features': out}), open(f'{D}/sigef.geojson', 'w'), ensure_ascii=False, separators=(',', ':'))
     log('parcelas SIGEF (INCRA)', len(out))
 
+TC_ROT = {'VEGETACAO_NATURAL_PRIMARIA': 'Vegetação natural primária', 'VEGETACAO_NATURAL_SECUNDARIA': 'Vegetação natural secundária (regeneração)',
+          'VEGETACAO_NATURAL_FLORESTAL_PRIMARIA': 'Vegetação natural florestal primária', 'VEGETACAO_NATURAL_FLORESTAL_SECUNDARIA': 'Vegetação natural florestal secundária (regeneração)',
+          'VEGETACAO_NATURAL_NAO_FLORESTAL_PRIMARIA': 'Vegetação natural não florestal primária', 'VEGETACAO_NATURAL_NAO_FLORESTAL_SECUNDARIA': 'Vegetação natural não florestal secundária (regeneração)',
+          'PASTAGEM': 'Pastagem', 'PASTAGEM_HERBACEA': 'Pastagem herbácea', 'PASTAGEM_ARBUSTIVA_ARBOREA': 'Pastagem arbustiva/arbórea', 'SILVICULTURA': 'Silvicultura',
+          'CULTURA_AGRICOLA_TEMPORARIA_DE_1_CICLO': 'Agricultura temporária (1 ciclo)', 'CULTURA_AGRICOLA_TEMPORARIA_DE_MAIS_DE_1_CICLO': 'Agricultura temporária (mais de 1 ciclo)',
+          'CULTURA_AGRICOLA_PERENE': 'Agricultura perene', 'CULTURA_AGRICOLA_SEMIPERENE': 'Agricultura semiperene', 'MINERACAO': 'Mineração', 'URBANIZADA': 'Área urbanizada',
+          'CORPO_DAGUA': 'Corpo d’água', 'DESFLORESTAMENTO_NO_ANO': 'Desflorestamento no ano', 'OUTROS_USOS': 'Outros usos', 'NAO_OBSERVADO': 'Não observado', 'NATURAL_NAO_VEGETADO': 'Natural não vegetado'}
 @etapa('TerraClass (INPE/Embrapa – Cerrado e Amazônia)')
 def terraclass():
     """Uso da terra do TerraClass por município (só Cerrado e Amazônia): separa vegetação primária e secundária, pastagem e agricultura."""
@@ -224,9 +231,9 @@ def terraclass():
         if tr: g = tr(g)
         g = g.buffer(0)
         if not g.intersects(MUN): continue
-        grupos[str(sr.record[campo]).strip()].append(g.intersection(MUN))
+        grupos[TC_ROT.get(str(sr.record[campo]).strip(), str(sr.record[campo]).strip().replace('_', ' ').capitalize())].append(g.intersection(MUN))
     PAL = {'primária': '#1b5e20', 'secundária': '#7cb342', 'pastagem': '#ffb74d', 'temporária': '#f06292', 'perene': '#ba68c8', 'semiperene': '#ce93d8',
-           'silvicultura': '#6d4c41', 'urban': '#e53935', 'mineração': '#8d6e63', 'água': '#1e88e5', 'natural não florestal': '#aed581', 'outros': '#9e9e9e', 'desflorestamento': '#d50000', 'não observado': '#bdbdbd'}
+           'silvicultura': '#6d4c41', 'urban': '#e53935', 'mineração': '#8d6e63', 'água': '#1e88e5', 'arbustiva': '#ffcc80', 'não vegetado': '#d7ccc8', 'natural não florestal': '#aed581', 'outros': '#9e9e9e', 'desflorestamento': '#d50000', 'não observado': '#bdbdbd'}
     cor = lambda k: next((c for p, c in PAL.items() if p in k.lower()), '#9e9e9e')
     out, est = [], []
     for k, gs in grupos.items():
