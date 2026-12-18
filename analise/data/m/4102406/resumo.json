@@ -1,56 +1,56 @@
 {
  "codigo": "4102406",
  "nome": "Bandeirantes",
- "atualizado_em": "2026-12-12",
+ "atualizado_em": "2026-12-18",
  "area_municipio_ha": 44429.3,
  "car": {
-  "imoveis_total": 1635,
-  "imoveis_ativos": 1607,
-  "area_ativos_ha": 44192.3,
+  "imoveis_total": 1636,
+  "imoveis_ativos": 1608,
+  "area_ativos_ha": 44193.5,
   "status": {
-   "Ativo": 1601,
+   "Ativo": 1602,
    "Pendente": 6,
    "Cancelado": 28
   },
   "condicao": {
-   "Aguardando análise": 872,
-   "Em análise": 22,
+   "Aguardando análise": 870,
+   "Em análise": 26,
    "Analisado, aguardando atendimento a notificação": 125,
    "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 36,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 523,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 522,
    "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 7,
    "Aguardando análise, após revisão ou atendimento da notificação": 22
   },
   "porte": {
-   "Pequena (até 4 MF)": 1516,
+   "Pequena (até 4 MF)": 1517,
    "Média (4 a 15 MF)": 75,
    "Grande (acima de 15 MF)": 16
   },
   "porte_area_ha": {
    "Média (4 a 15 MF)": 10551.4,
-   "Pequena (até 4 MF)": 21882.2,
+   "Pequena (até 4 MF)": 21883.4,
    "Grande (acima de 15 MF)": 11758.7
   },
   "faixa_vegetacao": {
-   "5% a 10%": 258,
+   "Menos de 5%": 858,
+   "5% a 10%": 259,
    "Sem informação": 17,
-   "Menos de 5%": 857,
-   "10% a 20%": 276,
+   "10% a 20%": 275,
    "20% ou mais": 199
   },
   "pendencia_nivel": {
-   "Atenção": 988,
+   "Atenção": 989,
    "Prioridade alta": 43,
    "Prioridade média": 199,
    "Sem pendência identificada": 377
   },
   "georreferenciamento": {
+   "Parcial": 55,
    "Não localizado no SIGEF": 1319,
-   "Certificado (≥ 50% da área)": 234,
-   "Parcial": 54
+   "Certificado (≥ 50% da área)": 234
   },
   "possivel_deficit_rl": 76,
-  "atividade_sem_outorga": 18,
+  "atividade_sem_outorga": 19,
   "com_alerta": 3,
   "com_embargo_vigente": 2
  },
@@ -78,19 +78,19 @@
   }
  },
  "licencas": {
-  "n": 134,
+  "n": 138,
   "tipo": {
    "Dispensa de licenciamento": 69,
-   "Licença Simplificada": 20,
+   "Licença Simplificada": 22,
    "Licença Prévia / de Instalação": 15,
-   "Licença de Operação": 23,
+   "Licença de Operação": 25,
    "Licença por Adesão e Compromisso": 7
   },
   "situacao": {
-   "Vigente": 124,
+   "Vigente": 128,
    "Vence em até 6 meses": 10
   },
-  "vencidas_sem_renovacao": 193
+  "vencidas_sem_renovacao": 190
  },
  "mineracao": {
   "n": 16,

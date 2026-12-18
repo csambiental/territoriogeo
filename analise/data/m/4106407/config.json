@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-12",
+ "atualizado_em": "2026-12-18",
  "resumo": [
   {
-   "valor": "971",
+   "valor": "972",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -37,7 +37,7 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 971 imóveis ativos, 58.072 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 972 imóveis ativos, 58.075 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (303)",
@@ -56,8 +56,8 @@
       "pct": 17.36
      },
      {
-      "rotulo": "Aguardando análise (511)",
-      "pct": 45.64
+      "rotulo": "Aguardando análise (512)",
+      "pct": 45.65
      }
     ]
    },
@@ -473,7 +473,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (256)",
+   "nome": "Licenças ambientais IAT – vigentes (259)",
    "arquivo": "data/m/4106407/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -991,6 +991,7 @@
   "microbacias": "data/m/4106407/microbacias.geojson",
   "declividade": "data/m/4106407/declividade.json",
   "municipio": "Cornélio Procópio/PR",
+  "uf": "PR",
   "logistica": "data/m/4106407/logistica.geojson",
   "aptidao": "data/m/4106407/aptidao.json",
   "solos": "data/m/4106407/solos.geojson",
