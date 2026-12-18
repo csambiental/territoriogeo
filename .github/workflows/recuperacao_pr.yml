@@ -1,4 +1,4 @@
-name: Recuperação ambiental PR (PRAD, TC, TAC, Ibama)
+name: Recuperação ambiental e autos de infração PR (PRAD, TC, TAC, Ibama, IAT)
 on:
   workflow_dispatch: {}
   schedule: [{ cron: '17 7 3 * *' }]
@@ -10,7 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 analise/tools/recuperacao_pr.py
+      - run: python3 analise/tools/infracoes_pr.py
       - run: |
           git config user.name ci && git config user.email ci@local
-          git add analise/data/recuperacao && git commit -qm "Áreas em recuperação ambiental (PR) atualizadas" || exit 0
+          git add analise/data/recuperacao analise/data/infracoes && git commit -qm "Recuperação ambiental e autos de infração do IAT (PR) atualizados" || exit 0
           git pull -q --rebase origin main && git push -q
