@@ -1,0 +1,130 @@
+{
+ "esquema": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><xsd:schema xmlns:gml=\"http://www.opengis.net/gml/3.2\" xmlns:sema_iap=\"www.iap.pr.gov.br\" xmlns:wfs=\"http://www.opengis.net/wfs/2.0\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace=\"www.iap.pr.gov.br\">\n  <xsd:import namespace=\"http://www.opengis.net/gml/3.2\" schemaLocation=\"https://geoserver.pr.gov.br/geoserver/schemas/gml/3.2.1/gml.xsd\"/>\n  <xsd:complexType name=\"sia_infracao_ambiental_publico_pto_p4674Type\">\n    <xsd:complexContent>\n      <xsd:extension base=\"gml:AbstractFeatureType\">\n        <xsd:sequence>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"gid\" nillable=\"true\" type=\"xsd:decimal\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"num_aia\" nillable=\"true\" type=\"xsd:decimal\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"geom\" nillable=\"true\" type=\"gml:PointPropertyType\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"protocolo\" nillable=\"true\" type=\"xsd:decimal\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"data\" nillable=\"true\" type=\"xsd:string\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"ano\" nillable=\"true\" type=\"xsd:string\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"utmn\" nillable=\"true\" type=\"xsd:decimal\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"utme\" nillable=\"true\" type=\"xsd:decimal\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"municipio\" nillable=\"true\" type=\"xsd:string\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"motivo\" nillable=\"true\" type=\"xsd:string\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"descricao\" nillable=\"true\" type=\"xsd:string\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"valor_multa\" nillable=\"true\" type=\"xsd:decimal\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"areaaia\" nillable=\"true\" type=\"xsd:string\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"volumeaia\" nillable=\"true\" type=\"xsd:string\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"grupo_enquadramento\" nillable=\"true\" type=\"xsd:string\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"termo\" nillable=\"true\" type=\"xsd:string\"/>\n          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name=\"situacao\" nillable=\"true\" type=\"xsd:string\"/>\n        </xsd:sequence>\n      </xsd:extension>\n    </xsd:complexContent>\n  </xsd:complexType>\n  <xsd:element name=\"sia_infracao_ambiental_publico_pto_p4674\" substitutionGroup=\"gml:AbstractFeature\" type=\"sema_iap:sia_infracao_ambiental_publico_pto_p4674Type\"/>\n</xsd:schema>\n",
+ "contagem": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><wfs:FeatureCollection xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:fes=\"http://www.opengis.net/fes/2.0\" xmlns:wfs=\"http://www.opengis.net/wfs/2.0\" xmlns:gml=\"http://www.opengis.net/gml/3.2\" xmlns:ows=\"http://www.opengis.net/ows/1.1\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" next=\"https://geoserver.pr.gov.br/geoserver/sema_iap/wfs?RESULTTYPE=results&amp;REQUEST=GetFeature&amp;VERSION=2.0.0&amp;TYPENAMES=sema_iap%3Asia_infracao_ambiental_publico_pto_p4674&amp;SERVICE=WFS&amp;STARTINDEX=0\" numberMat",
+ "campos": {
+  "gid": {
+   "preenchidos": 300,
+   "valores_distintos": 300
+  },
+  "num_aia": {
+   "preenchidos": 300,
+   "valores_distintos": 300
+  },
+  "protocolo": {
+   "preenchidos": 300,
+   "valores_distintos": 300
+  },
+  "data": {
+   "preenchidos": 300,
+   "valores_distintos": 184
+  },
+  "ano": {
+   "preenchidos": 300,
+   "valores_distintos": 9
+  },
+  "utmn": {
+   "preenchidos": 300,
+   "valores_distintos": 91
+  },
+  "utme": {
+   "preenchidos": 300,
+   "valores_distintos": 91
+  },
+  "municipio": {
+   "preenchidos": 300,
+   "valores_distintos": 82
+  },
+  "motivo": {
+   "preenchidos": 300,
+   "valores_distintos": 12
+  },
+  "descricao": {
+   "preenchidos": 300,
+   "valores_distintos": 300
+  },
+  "valor_multa": {
+   "preenchidos": 300,
+   "valores_distintos": 97
+  },
+  "areaaia": {
+   "preenchidos": 8,
+   "valores_distintos": 4
+  },
+  "volumeaia": {
+   "preenchidos": 2,
+   "valores_distintos": 3
+  },
+  "grupo_enquadramento": {
+   "preenchidos": 300,
+   "valores_distintos": 11
+  },
+  "termo": {
+   "preenchidos": 13,
+   "valores_distintos": 5
+  },
+  "situacao": {
+   "preenchidos": 300,
+   "valores_distintos": 5
+  }
+ },
+ "amostra_campos_seguros": {
+  "data": [
+   "01/02/1994",
+   "01/04/1993",
+   "01/07/1993",
+   "01/08/1994",
+   "01/09/1993",
+   "02/02/1994",
+   "02/03/1994",
+   "02/05/1994"
+  ],
+  "ano": [
+   "1993",
+   "1994",
+   "1995",
+   "1996",
+   "1997",
+   "1998",
+   "1999",
+   "2000"
+  ],
+  "municipio": [
+   "ASSIS CHATEAUBRIAND",
+   "Adrianópolis",
+   "Almirante Tamandaré",
+   "Ampére",
+   "Antonina",
+   "Araucária",
+   "Boa Vista da Aparecida",
+   "Bocaiúva do Sul"
+  ],
+  "valor_multa": [
+   "0",
+   "10",
+   "100",
+   "1000",
+   "1008.48",
+   "1080.15",
+   "1087.53",
+   "110.04"
+  ],
+  "grupo_enquadramento": [
+   "Agrotóxico",
+   "Curso Hídrico",
+   "Empreendimentos Indústriais e de Serviço",
+   "FLORA",
+   "Fauna Terrestre",
+   "Flora",
+   "Lixo",
+   "Mineração"
+  ],
+  "situacao": [
+   "C",
+   "Insubsistente",
+   "Lavrado",
+   "Liquidado",
+   "Subsistente"
+  ]
+ },
+ "geometria": "Point"
+}
