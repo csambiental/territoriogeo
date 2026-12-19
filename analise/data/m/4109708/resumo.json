@@ -1,54 +1,55 @@
 {
  "codigo": "4109708",
  "nome": "Ibaiti",
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-19",
  "area_municipio_ha": 89636.1,
  "car": {
-  "imoveis_total": 1799,
-  "imoveis_ativos": 1799,
-  "area_ativos_ha": 90858.1,
+  "imoveis_total": 1810,
+  "imoveis_ativos": 1801,
+  "area_ativos_ha": 91210.0,
   "status": {
-   "Ativo": 1796,
-   "Pendente": 3
+   "Ativo": 1798,
+   "Pendente": 3,
+   "Cancelado": 9
   },
   "condicao": {
-   "Aguardando analise": 962,
-   "Analisado, em conformidade com a Lei n 12.651/2012": 469,
-   "Em analise": 43,
-   "Aguardando analise, apos revisao ou atendimento da notificacao": 40,
-   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 145,
-   "Analisado, aguardando atendimento a notificacao": 129,
-   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 11
+   "Aguardando análise": 963,
+   "Em análise": 42,
+   "Analisado, aguardando atendimento a notificação": 130,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 145,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 469,
+   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 11,
+   "Aguardando análise, após revisão ou atendimento da notificação": 41
   },
   "porte": {
    "Pequena (até 4 MF)": 1613,
-   "Grande (acima de 15 MF)": 70,
-   "Média (4 a 15 MF)": 116
+   "Grande (acima de 15 MF)": 71,
+   "Média (4 a 15 MF)": 117
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 27646.6,
-   "Média (4 a 15 MF)": 16050.9,
-   "Grande (acima de 15 MF)": 47160.6
+   "Pequena (até 4 MF)": 27553.8,
+   "Média (4 a 15 MF)": 16192.5,
+   "Grande (acima de 15 MF)": 47463.7
   },
   "faixa_vegetacao": {
-   "Sem informação": 31,
    "20% ou mais": 1001,
-   "Menos de 5%": 302,
-   "10% a 20%": 311,
-   "5% a 10%": 154
+   "10% a 20%": 308,
+   "Menos de 5%": 300,
+   "5% a 10%": 169,
+   "Sem informação": 23
   },
   "pendencia_nivel": {
    "Atenção": 1134,
    "Prioridade média": 294,
-   "Sem pendência identificada": 243,
-   "Prioridade alta": 128
+   "Prioridade alta": 130,
+   "Sem pendência identificada": 243
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 1492,
-   "Certificado (≥ 50% da área)": 270,
+   "Certificado (≥ 50% da área)": 274,
+   "Não localizado no SIGEF": 1490,
    "Parcial": 37
   },
-  "possivel_deficit_rl": 52,
+  "possivel_deficit_rl": 55,
   "atividade_sem_outorga": 50,
   "com_alerta": 7,
   "com_embargo_vigente": 1
@@ -69,30 +70,30 @@
   }
  },
  "outorgas_rurais": {
-  "n": 265,
+  "n": 267,
   "tipo": {
    "Captação superficial": 229,
-   "Poço (água subterrânea)": 27,
+   "Poço (água subterrânea)": 28,
    "Barragem / soleira": 3,
-   "Obras e intervenções em rios": 4,
+   "Obras e intervenções em rios": 5,
    "Lançamento de efluentes": 2
   }
  },
  "licencas": {
-  "n": 251,
+  "n": 252,
   "tipo": {
    "Dispensa de licenciamento": 143,
-   "Licença de Operação": 40,
-   "Licença Simplificada": 27,
+   "Licença de Operação": 39,
+   "Licença Simplificada": 28,
    "Licença Prévia / de Instalação": 22,
    "Licença por Adesão e Compromisso": 13,
-   "Autorização Ambiental": 6
+   "Autorização Ambiental": 7
   },
   "situacao": {
-   "Vigente": 240,
+   "Vigente": 241,
    "Vence em até 6 meses": 11
   },
-  "vencidas_sem_renovacao": 225
+  "vencidas_sem_renovacao": 226
  },
  "mineracao": {
   "n": 67,
@@ -101,7 +102,7 @@
    "Pesquisa mineral": 37,
    "Disponibilidade": 1
   },
-  "imoveis": 849
+  "imoveis": 850
  },
  "risco_sgb": {
   "n": 0,

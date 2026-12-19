@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-19",
  "resumo": [
   {
-   "valor": "911",
+   "valor": "912",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -37,38 +37,38 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 911 imóveis ativos, 30.349 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 912 imóveis ativos, 30.311 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (208)",
-      "pct": 8.03
+      "pct": 8.04
      },
      {
-      "rotulo": "Analisado – regularização ambiental pendente (44)",
-      "pct": 4.64
+      "rotulo": "Analisado – regularização ambiental pendente (43)",
+      "pct": 4.43
      },
      {
-      "rotulo": "Analisado – notificação pendente (46)",
-      "pct": 24.41
+      "rotulo": "Analisado – notificação pendente (44)",
+      "pct": 22.96
      },
      {
-      "rotulo": "Em análise (37)",
-      "pct": 11.34
+      "rotulo": "Em análise (34)",
+      "pct": 9.62
      },
      {
-      "rotulo": "Aguardando análise (576)",
-      "pct": 51.59
+      "rotulo": "Aguardando análise (583)",
+      "pct": 54.95
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 14.657 ha certificados = 51,1% da área rural do CAR e 47,2% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 14.657 ha certificados = 51,2% da área rural do CAR e 47,2% do território do município",
     "itens": [
      {
       "rotulo": "Registrada em cartório (287 parcelas)",
-      "pct": 50.94
+      "pct": 51.04
      },
      {
       "rotulo": "Titulada, aguardando registro (10 parcelas)",
@@ -76,7 +76,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 48.9
+      "pct": 48.8
      }
     ]
    }
@@ -988,6 +988,7 @@
   "microbacias": "data/m/4108700/microbacias.geojson",
   "declividade": "data/m/4108700/declividade.json",
   "municipio": "Grandes Rios/PR",
+  "uf": "PR",
   "logistica": "data/m/4108700/logistica.geojson",
   "aptidao": "data/m/4108700/aptidao.json",
   "solos": "data/m/4108700/solos.geojson",

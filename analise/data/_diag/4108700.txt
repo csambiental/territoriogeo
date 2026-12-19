@@ -1,31 +1,25 @@
-/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:39: DeprecationWarning: ssl.TLSVersion.TLSv1 is deprecated
+/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:44: DeprecationWarning: ssl.TLSVersion.TLSv1 is deprecated
   SSL_LEGADO.minimum_version = ssl.TLSVersion.TLSv1
 Município 4108700 Grandes Rios
 
 ===== CAR =====
-  tentativa 1 Remote end closed connection without response
-  tentativa 2 Remote end closed connection without response
-  tentativa 3 Remote end closed connection without response
-  tentativa 4 Remote end closed connection without response
-  tentativa 5 Remote end closed connection without response
-  SICAR indisponível, usando a base do CAR do IAT: falhou https://geoserver.car.gov.br/geoserver/sicar/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=sicar%3Asi
-  CAR baixados 911
-imóveis 911 Counter({'Aguardando análise': 576, 'Analisado – em conformidade': 208, 'Analisado – notificação pendente': 46, 'Analisado – regularização ambiental pendente': 44, 'Em análise': 37}) [('Aguardando analise', 555), ('Analisado, em conformidade com a Lei n 12.651/2012', 199), ('Analisado, aguardando atendimento a notificacao', 46), ('Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)', 44), ('Em analise', 37), ('Aguardando analise, apos revisao ou atendimento da notificacao', 21), ('Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais', 9)]
------ CAR ok (158s)
+  CAR baixados 916
+imóveis 916 Counter({'Aguardando análise': 583, 'Analisado – em conformidade': 208, 'Analisado – notificação pendente': 44, 'Analisado – regularização ambiental pendente': 43, 'Em análise': 34, 'Cancelado': 4}) [('Aguardando análise', 555), ('Analisado, em conformidade com a Lei nº 12.651/2012', 199), ('Analisado, aguardando atendimento a notificação', 44), ('Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)', 43), ('Em análise', 34), ('Aguardando análise, após revisão ou atendimento da notificação', 28), ('Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais', 9), ('Cancelado por decisão administrativa', 4)]
+----- CAR ok (2s)
 
 ===== SIGEF =====
 parcelas 297 Counter({'Registrada': 287, 'Titulada, não registrada': 10})
------ SIGEF ok (11s)
+----- SIGEF ok (7s)
 
 ===== IBAMA =====
-/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:190: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:301: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = transform(geo, transform(utm, Point(lon, lat)).buffer(60)); aprox = True
 embargos 0 Counter()
------ IBAMA ok (16s)
+----- IBAMA ok (20s)
 
 ===== Microbacias =====
 microbacias 14
------ Microbacias ok (11s)
+----- Microbacias ok (12s)
 
 ===== MapBiomas cobertura =====
   indisponível: lulc_10m/collection_2/integration/mapbiomas_10m_collection2_integration_v1-classification_2023.tif HTTP response code: 403
@@ -39,7 +33,7 @@ microbacias 14
   indisponível: collection_8/lclu/coverage/brasil_coverage_2022.tif HTTP response code: 403
 uso do solo: reserva Impact Observatory 2023 (2540, 2845)
 grupos (%) {'Vegetação arbórea': 25.4, 'Agricultura': 32.6, 'Pastagem e campos': 39.2, 'Área urbanizada': 1.1, 'Água': 1.7, 'Outras áreas': 0.0}
------ MapBiomas cobertura ok (6s)
+----- MapBiomas cobertura ok (4s)
 
 ===== MapBiomas alertas =====
   tentativa 1 HTTP Error 400: Bad Request
@@ -48,30 +42,38 @@ grupos (%) {'Vegetação arbórea': 25.4, 'Agricultura': 32.6, 'Pastagem e campo
   tentativa 2 HTTP Error 400: Bad Request
 camada mapbiomas-alertas:mv_rural_properties_with_alerts_published
 alertas 1
------ MapBiomas alertas ok (66s)
+----- MapBiomas alertas ok (64s)
+
+===== TerraClass (INPE/Embrapa – Cerrado e Amazônia) =====
+  sem CER.2024.GRANDES_RIOS.PR.4108700.V.zip <urlopen error [Errno 104] Connection reset by peer>
+  sem AMZ.2024.GRANDES_RIOS.PR.4108700.V.zip <urlopen error [Errno 104] Connection reset by peer>
+  sem CER.2022.GRANDES_RIOS.PR.4108700.V.zip <urlopen error [Errno 104] Connection reset by peer>
+  sem AMZ.2022.GRANDES_RIOS.PR.4108700.V.zip <urlopen error [Errno 104] Connection reset by peer>
+município fora do Cerrado e da Amazônia (ou sem arquivo no TerraClass)
+----- TerraClass (INPE/Embrapa – Cerrado e Amazônia) ok (2s)
 
 ===== Outorgas SIGARH =====
-   00_PUBLICACOES/outorgas_sigarh/FeatureServer camada 0 lote 320
+   00_PUBLICACOES/outorgas_sigarh/FeatureServer camada 0 lote 321
 outorgas rural 93 fora do CAR 17
------ Outorgas SIGARH ok (10s)
+----- Outorgas SIGARH ok (7s)
 
 ===== Licenças ambientais IAT (SGA/SIA) =====
   GeoPR: 227 licenças (com histórico); SGA consulta pública: 95
   1 licenças só no SGA (sem coordenada no GeoPR)
   225 licenças, 85 vigentes e 33 vencidas no mapa; pontos genéricos: 2; {'Vence em até 6 meses': 3, 'Vigente': 89, 'Vencida': 76, 'Vencida (substituída por licença mais recente)': 57}
   grupos: {'Licença Prévia / de Instalação': 70, 'Dispensa de licenciamento': 69, 'Autorização Ambiental': 33, 'Licença de Operação': 31, 'Licença Simplificada': 17, 'Licença por Adesão e Compromisso': 5}
------ Licenças ambientais IAT (SGA/SIA) ok (10s)
+----- Licenças ambientais IAT (SGA/SIA) ok (8s)
 
 ===== Barragens IAT + SNISB =====
    IG/SNISB/FeatureServer camada 0 lote 3
    Hosted/barragens_dashboard_publico/FeatureServer camada 0 lote 2
 barragens 1 SNISB 1 IAT 0
------ Barragens IAT + SNISB ok (14s)
+----- Barragens IAT + SNISB ok (3s)
 
 ===== Massas d'água (ANA) =====
    SPR/Massa_dagua/FeatureServer camada 0 lote 20
 massas d'água 9
------ Massas d'água (ANA) ok (6s)
+----- Massas d'água (ANA) ok (2s)
 
 ===== Hidrografia FBDS (IAT) =====
    00_PUBLICACOES/fbds_rio_ate10m_larg/FeatureServer camada 0 lote 1000
@@ -81,11 +83,11 @@ massas d'água 9
 fbds_rio_ate10m_larg 1347
    00_PUBLICACOES/fbds_nascentes/FeatureServer camada 0 lote 971
 fbds_nascentes 506
------ Hidrografia FBDS (IAT) ok (28s)
+----- Hidrografia FBDS (IAT) ok (19s)
 
 ===== Relevo =====
 relevo: cotas 369.38275146484375 829.516357421875
------ Relevo ok (9s)
+----- Relevo ok (7s)
 
 ===== Mineração (ANM/SIGMINE) =====
   cadeia AIA não obtida para geo.anm.gov.br Unable to load PEM file. See https://cryptography.io/en/latest/faq/#why-can-t-i-import-my-pem-file for more details. MalformedFraming
@@ -99,7 +101,7 @@ setores de risco SGB 0
 ===== Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas =====
 sítios arqueológicos 28
 terras indígenas e quilombolas (até 10 km) 0 Counter()
------ Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas ok (3s)
+----- Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas ok (2s)
 
 ===== Aptidão: clima, solos, calcário e unidades de conservação =====
   altitude: grade NASA 674.86 m, local 703.0 m, correção -0.18 °C
@@ -108,18 +110,18 @@ solos 13 ['id1', 'cd_fcim', 'nom_unidad', 'cod_simbol', 'val_ncompo', 'legenda',
 jazidas de calcário (PR, lavra/licenciamento) 469
   camadas CNUC: ['cnuc_2025_08', 'cnuc_2025_08_pontos'] -> usando cnuc_2025_08
 unidades de conservação até 10 km 0 []
------ Aptidão: clima, solos, calcário e unidades de conservação ok (7s)
+----- Aptidão: clima, solos, calcário e unidades de conservação ok (13s)
 
 ===== Logística e agronegócio (OpenStreetMap) =====
   overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
   overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
 logística: pontos Counter({'Armazém, silo ou cooperativa': 53, 'Aeroporto com voos (IATA)': 43, 'Cidade': 18, 'Frigorífico / abatedouro': 11, 'Usina de açúcar / etanol': 5}) | linhas Counter({'Ferrovia': 15, 'Rodovia': 12})
------ Logística e agronegócio (OpenStreetMap) ok (181s)
+----- Logística e agronegócio (OpenStreetMap) ok (202s)
 
 ===== Pendências =====
-Counter({'Atenção': 622, 'Sem pendência identificada': 128, 'Prioridade média': 121, 'Prioridade alta': 40})
------ Pendências ok (1s)
+Counter({'Atenção': 626, 'Sem pendência identificada': 128, 'Prioridade média': 120, 'Prioridade alta': 38, 'Cancelado': 4})
+----- Pendências ok (0s)
 
 ===== Config =====
-config ok Grandes Rios 911 imóveis
------ Config ok (1s)
+config ok Grandes Rios 912 imóveis
+----- Config ok (0s)

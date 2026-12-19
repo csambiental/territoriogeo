@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-19",
  "resumo": [
   {
-   "valor": "1.142",
+   "valor": "1.148",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "57,5 mil",
+   "valor": "57,9 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -37,42 +37,42 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.142 imóveis ativos, 57.528 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.148 imóveis ativos, 57.862 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (353)",
+      "rotulo": "Analisado – em conformidade (354)",
       "pct": 6.69
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (31)",
-      "pct": 2.73
+      "pct": 2.71
      },
      {
       "rotulo": "Analisado – notificação pendente (114)",
-      "pct": 29.81
+      "pct": 29.64
      },
      {
       "rotulo": "Em análise (3)",
-      "pct": 1.51
+      "pct": 1.5
      },
      {
-      "rotulo": "Aguardando análise (641)",
-      "pct": 59.26
+      "rotulo": "Aguardando análise (646)",
+      "pct": 59.45
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 34.123 ha certificados = 61,2% da área rural do CAR e 56,7% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 34.123 ha certificados = 61,3% da área rural do CAR e 56,7% do território do município",
     "itens": [
      {
       "rotulo": "Registrada em cartório (545 parcelas)",
-      "pct": 61.09
+      "pct": 61.24
      },
      {
       "rotulo": "Titulada, aguardando registro (2 parcelas)",
-      "pct": 0.11
+      "pct": 0.1
      },
      {
       "rotulo": "Certificada no INCRA, sem registro (em processo) (23 parcelas; área já contada como registrada)",
@@ -80,7 +80,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 38.81
+      "pct": 38.65
      }
     ]
    }
@@ -338,7 +338,7 @@
   {
    "id": "mineracao",
    "secao": "Mineração (ANM)",
-   "nome": "Processos minerários – ANM (88)",
+   "nome": "Processos minerários – ANM (89)",
    "arquivo": "data/m/4111803/mineracao.geojson",
    "icone": "fill",
    "cor": "#8d6e63",
@@ -481,7 +481,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (339)",
+   "nome": "Licenças ambientais IAT – vigentes (351)",
    "arquivo": "data/m/4111803/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -629,7 +629,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (159)",
+   "nome": "Outorgas em imóveis do CAR (158)",
    "arquivo": "data/m/4111803/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -687,7 +687,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (33)",
+   "nome": "Outorgas fora do CAR (37)",
    "arquivo": "data/m/4111803/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },
@@ -999,6 +999,7 @@
   "microbacias": "data/m/4111803/microbacias.geojson",
   "declividade": "data/m/4111803/declividade.json",
   "municipio": "Jacarezinho/PR",
+  "uf": "PR",
   "logistica": "data/m/4111803/logistica.geojson",
   "aptidao": "data/m/4111803/aptidao.json",
   "solos": "data/m/4111803/solos.geojson",

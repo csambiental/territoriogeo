@@ -1,54 +1,55 @@
 {
  "codigo": "4111803",
  "nome": "Jacarezinho",
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-19",
  "area_municipio_ha": 60129.5,
  "car": {
-  "imoveis_total": 1142,
-  "imoveis_ativos": 1142,
-  "area_ativos_ha": 57529.4,
+  "imoveis_total": 1158,
+  "imoveis_ativos": 1148,
+  "area_ativos_ha": 57864.0,
   "status": {
-   "Ativo": 1140,
-   "Pendente": 2
+   "Ativo": 1145,
+   "Pendente": 3,
+   "Cancelado": 10
   },
   "condicao": {
-   "Aguardando analise": 595,
-   "Aguardando analise, apos revisao ou atendimento da notificacao": 46,
-   "Analisado, aguardando atendimento a notificacao": 114,
-   "Analisado, em conformidade com a Lei n 12.651/2012": 347,
-   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 6,
-   "Em analise": 3,
-   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 31
+   "Aguardando análise": 599,
+   "Em análise": 3,
+   "Analisado, aguardando atendimento a notificação": 114,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 31,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 348,
+   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 6,
+   "Aguardando análise, após revisão ou atendimento da notificação": 47
   },
   "porte": {
-   "Pequena (até 4 MF)": 1021,
-   "Grande (acima de 15 MF)": 37,
-   "Média (4 a 15 MF)": 84
+   "Pequena (até 4 MF)": 1024,
+   "Média (4 a 15 MF)": 87,
+   "Grande (acima de 15 MF)": 37
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 15711.6,
-   "Grande (acima de 15 MF)": 31208.5,
-   "Média (4 a 15 MF)": 10609.3
+   "Média (4 a 15 MF)": 10881.0,
+   "Pequena (até 4 MF)": 15774.5,
+   "Grande (acima de 15 MF)": 31208.5
   },
   "faixa_vegetacao": {
-   "Menos de 5%": 564,
-   "20% ou mais": 310,
-   "10% a 20%": 162,
-   "5% a 10%": 93,
-   "Sem informação": 13
+   "20% ou mais": 313,
+   "Menos de 5%": 569,
+   "5% a 10%": 101,
+   "10% a 20%": 155,
+   "Sem informação": 10
   },
   "pendencia_nivel": {
    "Atenção": 587,
-   "Prioridade média": 207,
-   "Prioridade alta": 76,
-   "Sem pendência identificada": 272
+   "Prioridade média": 211,
+   "Prioridade alta": 77,
+   "Sem pendência identificada": 273
   },
   "georreferenciamento": {
+   "Certificado (≥ 50% da área)": 262,
    "Não localizado no SIGEF": 848,
-   "Certificado (≥ 50% da área)": 256,
    "Parcial": 38
   },
-  "possivel_deficit_rl": 67,
+  "possivel_deficit_rl": 74,
   "atividade_sem_outorga": 39,
   "com_alerta": 0,
   "com_embargo_vigente": 0
@@ -67,40 +68,40 @@
   "situacao": {}
  },
  "outorgas_rurais": {
-  "n": 159,
+  "n": 158,
   "tipo": {
    "Captação superficial": 113,
-   "Poço (água subterrânea)": 29,
+   "Poço (água subterrânea)": 28,
    "Lançamento de efluentes": 6,
    "Obras e intervenções em rios": 10,
    "Barragem / soleira": 1
   }
  },
  "licencas": {
-  "n": 339,
+  "n": 351,
   "tipo": {
-   "Licença Simplificada": 47,
-   "Dispensa de licenciamento": 126,
-   "Licença Prévia / de Instalação": 35,
+   "Licença Simplificada": 48,
+   "Dispensa de licenciamento": 127,
+   "Licença Prévia / de Instalação": 37,
    "Licença de Operação": 76,
-   "Autorização Ambiental": 41,
-   "Licença por Adesão e Compromisso": 13,
+   "Autorização Ambiental": 48,
+   "Licença por Adesão e Compromisso": 14,
    "Licença de Instalação de Regularização": 1
   },
   "situacao": {
-   "Vigente": 316,
-   "Vence em até 6 meses": 23
+   "Vigente": 327,
+   "Vence em até 6 meses": 24
   },
   "vencidas_sem_renovacao": 319
  },
  "mineracao": {
-  "n": 88,
+  "n": 89,
   "fase": {
-   "Lavra / extração": 65,
+   "Lavra / extração": 66,
    "Pesquisa mineral": 19,
    "Disponibilidade": 4
   },
-  "imoveis": 265
+  "imoveis": 267
  },
  "risco_sgb": {
   "n": 0,

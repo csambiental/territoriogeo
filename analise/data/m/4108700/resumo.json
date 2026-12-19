@@ -1,54 +1,55 @@
 {
  "codigo": "4108700",
  "nome": "Grandes Rios",
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-19",
  "area_municipio_ha": 31020.7,
  "car": {
-  "imoveis_total": 911,
-  "imoveis_ativos": 911,
-  "area_ativos_ha": 30349.1,
+  "imoveis_total": 916,
+  "imoveis_ativos": 912,
+  "area_ativos_ha": 30310.9,
   "status": {
-   "Ativo": 890,
-   "Pendente": 21
+   "Ativo": 893,
+   "Pendente": 19,
+   "Cancelado": 4
   },
   "condicao": {
-   "Em analise": 37,
-   "Aguardando analise, apos revisao ou atendimento da notificacao": 21,
-   "Aguardando analise": 555,
-   "Analisado, aguardando atendimento a notificacao": 46,
-   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 44,
-   "Analisado, em conformidade com a Lei n 12.651/2012": 199,
-   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 9
+   "Aguardando análise": 555,
+   "Em análise": 34,
+   "Analisado, aguardando atendimento a notificação": 44,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 43,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 199,
+   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 9,
+   "Aguardando análise, após revisão ou atendimento da notificação": 28
   },
   "porte": {
-   "Pequena (até 4 MF)": 837,
-   "Grande (acima de 15 MF)": 21,
-   "Média (4 a 15 MF)": 53
+   "Pequena (até 4 MF)": 838,
+   "Média (4 a 15 MF)": 53,
+   "Grande (acima de 15 MF)": 21
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 12396.4,
    "Média (4 a 15 MF)": 8103.7,
-   "Grande (acima de 15 MF)": 9849.1
+   "Grande (acima de 15 MF)": 9849.1,
+   "Pequena (até 4 MF)": 12358.2
   },
   "faixa_vegetacao": {
-   "10% a 20%": 205,
-   "20% ou mais": 383,
-   "Menos de 5%": 196,
-   "5% a 10%": 121,
-   "Sem informação": 6
+   "5% a 10%": 122,
+   "10% a 20%": 209,
+   "Menos de 5%": 195,
+   "20% ou mais": 379,
+   "Sem informação": 7
   },
   "pendencia_nivel": {
-   "Atenção": 622,
-   "Prioridade média": 121,
-   "Prioridade alta": 40,
+   "Atenção": 626,
+   "Prioridade média": 120,
+   "Prioridade alta": 38,
    "Sem pendência identificada": 128
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 727,
+   "Não localizado no SIGEF": 728,
    "Certificado (≥ 50% da área)": 151,
    "Parcial": 33
   },
-  "possivel_deficit_rl": 36,
+  "possivel_deficit_rl": 35,
   "atividade_sem_outorga": 22,
   "com_alerta": 0,
   "com_embargo_vigente": 0
@@ -69,8 +70,8 @@
  "outorgas_rurais": {
   "n": 93,
   "tipo": {
-   "Captação superficial": 90,
-   "Obras e intervenções em rios": 1,
+   "Captação superficial": 89,
+   "Obras e intervenções em rios": 2,
    "Poço (água subterrânea)": 1,
    "Lançamento de efluentes": 1
   }
