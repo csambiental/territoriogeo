@@ -1,54 +1,55 @@
 {
  "codigo": "4111902",
  "nome": "Jaguapitã",
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-20",
  "area_municipio_ha": 47393.1,
  "car": {
-  "imoveis_total": 793,
-  "imoveis_ativos": 793,
-  "area_ativos_ha": 48094.9,
+  "imoveis_total": 814,
+  "imoveis_ativos": 795,
+  "area_ativos_ha": 48169.6,
   "status": {
-   "Ativo": 766,
-   "Pendente": 27
+   "Pendente": 27,
+   "Ativo": 768,
+   "Cancelado": 19
   },
   "condicao": {
-   "Aguardando analise": 400,
-   "Aguardando analise, apos revisao ou atendimento da notificacao": 57,
-   "Em analise": 11,
-   "Analisado, em conformidade com a Lei n 12.651/2012": 211,
-   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 19,
-   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 25,
-   "Analisado, aguardando atendimento a notificacao": 70
+   "Aguardando análise": 396,
+   "Em análise": 16,
+   "Analisado, aguardando atendimento a notificação": 69,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 20,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 211,
+   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 25,
+   "Aguardando análise, após revisão ou atendimento da notificação": 58
   },
   "porte": {
-   "Pequena (até 4 MF)": 641,
-   "Grande (acima de 15 MF)": 42,
-   "Média (4 a 15 MF)": 110
+   "Pequena (até 4 MF)": 642,
+   "Média (4 a 15 MF)": 111,
+   "Grande (acima de 15 MF)": 42
   },
   "porte_area_ha": {
-   "Grande (acima de 15 MF)": 22419.6,
-   "Pequena (até 4 MF)": 12032.8,
-   "Média (4 a 15 MF)": 13642.5
+   "Pequena (até 4 MF)": 12071.5,
+   "Média (4 a 15 MF)": 13678.5,
+   "Grande (acima de 15 MF)": 22419.6
   },
   "faixa_vegetacao": {
-   "20% ou mais": 155,
-   "5% a 10%": 155,
-   "Menos de 5%": 302,
-   "10% a 20%": 165,
-   "Sem informação": 16
+   "10% a 20%": 173,
+   "Menos de 5%": 306,
+   "20% ou mais": 154,
+   "Sem informação": 9,
+   "5% a 10%": 153
   },
   "pendencia_nivel": {
-   "Atenção": 378,
-   "Prioridade média": 132,
-   "Sem pendência identificada": 217,
-   "Prioridade alta": 66
+   "Prioridade alta": 65,
+   "Atenção": 376,
+   "Prioridade média": 137,
+   "Sem pendência identificada": 217
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 387,
+   "Certificado (≥ 50% da área)": 389,
    "Não localizado no SIGEF": 357,
    "Parcial": 49
   },
-  "possivel_deficit_rl": 130,
+  "possivel_deficit_rl": 133,
   "atividade_sem_outorga": 40,
   "com_alerta": 0,
   "com_embargo_vigente": 1

@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-20",
  "resumo": [
   {
-   "valor": "500",
+   "valor": "502",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -37,7 +37,7 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 500 imóveis ativos, 22.205 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 502 imóveis ativos, 22.206 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (210)",
@@ -52,12 +52,12 @@
       "pct": 4.74
      },
      {
-      "rotulo": "Em análise (4)",
-      "pct": 1.54
+      "rotulo": "Em análise (5)",
+      "pct": 6.66
      },
      {
-      "rotulo": "Aguardando análise (246)",
-      "pct": 73.91
+      "rotulo": "Aguardando análise (247)",
+      "pct": 68.78
      }
     ]
    },
@@ -461,7 +461,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (39)",
+   "nome": "Licenças ambientais IAT – vigentes (38)",
    "arquivo": "data/m/4126009/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -524,7 +524,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (92)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (93)",
    "arquivo": "data/m/4126009/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -979,6 +979,7 @@
   "microbacias": "data/m/4126009/microbacias.geojson",
   "declividade": "data/m/4126009/declividade.json",
   "municipio": "São Sebastião da Amoreira/PR",
+  "uf": "PR",
   "logistica": "data/m/4126009/logistica.geojson",
   "aptidao": "data/m/4126009/aptidao.json",
   "solos": "data/m/4126009/solos.geojson",

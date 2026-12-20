@@ -1,51 +1,52 @@
 {
  "codigo": "4120333",
  "nome": "Prado Ferreira",
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-20",
  "area_municipio_ha": 15256.9,
  "car": {
-  "imoveis_total": 163,
-  "imoveis_ativos": 163,
-  "area_ativos_ha": 14729.1,
+  "imoveis_total": 166,
+  "imoveis_ativos": 162,
+  "area_ativos_ha": 14406.6,
   "status": {
-   "Ativo": 161,
-   "Pendente": 2
+   "Ativo": 160,
+   "Pendente": 2,
+   "Cancelado": 4
   },
   "condicao": {
-   "Aguardando analise": 63,
-   "Aguardando analise, apos revisao ou atendimento da notificacao": 11,
-   "Analisado, aguardando atendimento a notificacao": 24,
-   "Analisado, em conformidade com a Lei n 12.651/2012": 52,
-   "Em analise": 4,
-   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 5,
-   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 4
+   "Aguardando análise": 62,
+   "Em análise": 4,
+   "Analisado, aguardando atendimento a notificação": 23,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 5,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 52,
+   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 4,
+   "Aguardando análise, após revisão ou atendimento da notificação": 12
   },
   "porte": {
-   "Grande (acima de 15 MF)": 14,
    "Média (4 a 15 MF)": 29,
-   "Pequena (até 4 MF)": 120
+   "Pequena (até 4 MF)": 120,
+   "Grande (acima de 15 MF)": 13
   },
   "porte_area_ha": {
-   "Grande (acima de 15 MF)": 7347.4,
-   "Pequena (até 4 MF)": 2751.6,
-   "Média (4 a 15 MF)": 4630.1
+   "Grande (acima de 15 MF)": 7025.0,
+   "Média (4 a 15 MF)": 4630.1,
+   "Pequena (até 4 MF)": 2751.6
   },
   "faixa_vegetacao": {
-   "20% ou mais": 18,
-   "10% a 20%": 30,
-   "Menos de 5%": 83,
-   "5% a 10%": 31,
-   "Sem informação": 1
+   "5% a 10%": 29,
+   "Sem informação": 1,
+   "Menos de 5%": 84,
+   "20% ou mais": 16,
+   "10% a 20%": 32
   },
   "pendencia_nivel": {
-   "Atenção": 58,
-   "Prioridade média": 30,
-   "Prioridade alta": 20,
+   "Prioridade média": 31,
+   "Atenção": 57,
+   "Prioridade alta": 19,
    "Sem pendência identificada": 55
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 79,
    "Certificado (≥ 50% da área)": 81,
+   "Não localizado no SIGEF": 78,
    "Parcial": 3
   },
   "possivel_deficit_rl": 36,

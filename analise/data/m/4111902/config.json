@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-20",
  "resumo": [
   {
-   "valor": "793",
+   "valor": "795",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "48,1 mil",
+   "valor": "48,2 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -37,27 +37,27 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 793 imóveis ativos, 48.095 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 795 imóveis ativos, 48.170 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (236)",
-      "pct": 9.08
+      "pct": 9.06
      },
      {
-      "rotulo": "Analisado – regularização ambiental pendente (19)",
-      "pct": 2.28
+      "rotulo": "Analisado – regularização ambiental pendente (20)",
+      "pct": 2.38
      },
      {
-      "rotulo": "Analisado – notificação pendente (70)",
-      "pct": 29.87
+      "rotulo": "Analisado – notificação pendente (69)",
+      "pct": 29.24
      },
      {
-      "rotulo": "Em análise (11)",
-      "pct": 6.59
+      "rotulo": "Em análise (16)",
+      "pct": 8.53
      },
      {
-      "rotulo": "Aguardando análise (457)",
-      "pct": 52.19
+      "rotulo": "Aguardando análise (454)",
+      "pct": 50.79
      }
     ]
    },
@@ -68,11 +68,11 @@
     "itens": [
      {
       "rotulo": "Registrada em cartório (586 parcelas)",
-      "pct": 79.29
+      "pct": 79.31
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 20.71
+      "pct": 20.69
      }
     ]
    }
@@ -983,6 +983,7 @@
   "microbacias": "data/m/4111902/microbacias.geojson",
   "declividade": "data/m/4111902/declividade.json",
   "municipio": "Jaguapitã/PR",
+  "uf": "PR",
   "logistica": "data/m/4111902/logistica.geojson",
   "aptidao": "data/m/4111902/aptidao.json",
   "solos": "data/m/4111902/solos.geojson",
