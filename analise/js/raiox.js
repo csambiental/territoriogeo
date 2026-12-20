@@ -1079,12 +1079,12 @@ function rxRelatorioHtml(u, F) {
  .s2-cds span { display: block; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .06em; color: #6b7a72; } .s2-cds b { font-size: 13pt; color: #1f4933; } .s2-cds b.s2-leit { font-size: 9.5pt; line-height: 1.3; display: block; }
  .s2-hoje { display: grid; grid-template-columns: 38% 1fr; gap: 12px; align-items: center; border: 1px solid #dfe8e2; border-radius: 10px; padding: 8px; margin: 8px 0; background: #fafcfb; break-inside: avoid; }
  .s2-hoje img { width: 100%; border-radius: 8px; } .s2-hoje b { display: block; color: #1f4933; font-size: 10pt; } .s2-hoje span { font-size: 8.5pt; color: #5f6d66; }
- .s2-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .s2-duas figure { margin: 0; } .s2-duas figcaption { font-size: 8pt; color: #5f6d66; } .s2-duas img.mapa { max-height: 105mm; object-fit: cover; }
+ .s2-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .s2-duas figure { margin: 0; } .s2-duas figcaption { font-size: 8pt; color: #5f6d66; } .s2-duas img.mapa { max-height: 105mm; object-fit: contain; background: #f1f3f2; }
  .cli { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; height: 120px; align-items: end; margin: 4px 0 2px; }
  .cli div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 7.5pt; color: #5f6d66; }
  .cli em { display: block; width: 70%; background: #1e88e5; border-radius: 3px 3px 0 0; min-height: 2px; } .cli em.sc { background: #f59e0b; } .cli b { font-size: 7.5pt; color: #1d2a24; } .cli small { color: #b71c1c; }
  .noprint { text-align: center; padding: 14px; } .noprint button { padding: 10px 20px; font-size: 14px; background: #1f4933; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
- @media print { body { background: #fff; } .noprint { display: none; } h4 { break-after: avoid; } img.mapa { break-inside: avoid; max-height: 125mm; object-fit: cover; } }
+ @media print { body { background: #fff; } .noprint { display: none; } h4 { break-after: avoid; } img.mapa { break-inside: avoid; max-height: 125mm; object-fit: contain; background: #f1f3f2; } }
 </style></head><body>
 <p class="noprint"><button onclick="window.print()">Salvar em PDF / imprimir</button> <span class="hint">Use "Salvar como PDF", papel A4, com "Gráficos de fundo" ligado.</span></p>
 <div class="marca"><img src="${logo}" alt=""></div>
