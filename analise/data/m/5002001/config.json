@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-14",
+ "atualizado_em": "2026-12-21",
  "resumo": [
   {
    "valor": "1",
@@ -756,6 +756,68 @@
    "rotulo_tamanho": 11,
    "clicavel": true,
    "fonte": "ANA/SNIRH – base ottocodificada"
+  },
+  {
+   "id": "terraclass",
+   "secao": "Uso do solo",
+   "nome": "TerraClass Cerrado 2024 – vegetação primária × secundária",
+   "arquivo": "data/m/5002001/terraclass.geojson",
+   "icone": "fill",
+   "cor": "#7cb342",
+   "largura": 0.4,
+   "preenchimento": 0.55,
+   "clicavel": true,
+   "campos": [
+    "classe",
+    "Ano",
+    "Fonte"
+   ],
+   "fonte": "TerraClass Cerrado (INPE/Embrapa)",
+   "cor_por": "classe",
+   "cores": {
+    "Vegetação natural primária": "#1b5e20",
+    "Vegetação natural secundária (regeneração)": "#7cb342",
+    "Silvicultura": "#6d4c41",
+    "Pastagem": "#ffb74d",
+    "Agricultura semiperene": "#ba68c8",
+    "Agricultura temporária (1 ciclo)": "#f06292",
+    "Agricultura temporária (mais de 1 ciclo)": "#f06292",
+    "Corpo d’água": "#1e88e5"
+   },
+   "legenda_itens": [
+    {
+     "rotulo": "Pastagem (73,8%)",
+     "cor": "#ffb74d"
+    },
+    {
+     "rotulo": "Vegetação natural primária (15,2%)",
+     "cor": "#1b5e20"
+    },
+    {
+     "rotulo": "Agricultura temporária (1 ciclo) (5,6%)",
+     "cor": "#f06292"
+    },
+    {
+     "rotulo": "Agricultura temporária (mais de 1 ciclo) (2,1%)",
+     "cor": "#f06292"
+    },
+    {
+     "rotulo": "Vegetação natural secundária (regeneração) (2,1%)",
+     "cor": "#7cb342"
+    },
+    {
+     "rotulo": "Corpo d’água (0,5%)",
+     "cor": "#1e88e5"
+    },
+    {
+     "rotulo": "Silvicultura (0,5%)",
+     "cor": "#6d4c41"
+    },
+    {
+     "rotulo": "Agricultura semiperene (0,2%)",
+     "cor": "#ba68c8"
+    }
+   ]
   }
  ],
  "fazendas": [],
@@ -856,6 +918,7 @@
   "mineracao": "data/m/5002001/mineracao.geojson",
   "risco": "data/m/5002001/risco_sgb.geojson",
   "sitios": "data/m/5002001/sitios_arqueologicos.geojson",
-  "comunidades": "data/m/5002001/comunidades_tradicionais.geojson"
+  "comunidades": "data/m/5002001/comunidades_tradicionais.geojson",
+  "terraclass": "data/m/5002001/terraclass.geojson"
  }
 }

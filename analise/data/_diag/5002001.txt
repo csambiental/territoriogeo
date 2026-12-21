@@ -25,14 +25,14 @@ RuntimeError: falhou https://acervofundiario.incra.gov.br/i3geo/ogc.php?service=
 ----- SIGEF (INCRA, nacional) FALHOU
 
 ===== IBAMA =====
-/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:220: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+/home/runner/work/territoriogeo/territoriogeo/analise/tools/municipio.py:301: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = transform(geo, transform(utm, Point(lon, lat)).buffer(60)); aprox = True
 embargos 2 Counter({'Embargo vigente': 2})
------ IBAMA ok (26s)
+----- IBAMA ok (16s)
 
 ===== Microbacias =====
 microbacias 37
------ Microbacias ok (23s)
+----- Microbacias ok (11s)
 
 ===== MapBiomas cobertura =====
   indisponível: lulc_10m/collection_2/integration/mapbiomas_10m_collection2_integration_v1-classification_2023.tif HTTP response code: 403
@@ -46,32 +46,39 @@ microbacias 37
   indisponível: collection_8/lclu/coverage/brasil_coverage_2022.tif HTTP response code: 403
 uso do solo: reserva Impact Observatory 2023 (8967, 4944)
 grupos (%) {'Vegetação arbórea': 22.8, 'Agricultura': 37.5, 'Pastagem e campos': 35.5, 'Área urbanizada': 0.4, 'Água': 3.8, 'Outras áreas': 0.0}
------ MapBiomas cobertura ok (12s)
+----- MapBiomas cobertura ok (9s)
 
 ===== MapBiomas alertas =====
 camada mapbiomas-alertas:dashboard-alert-rural-properties-shapefile
 alertas 13
------ MapBiomas alertas ok (2s)
+----- MapBiomas alertas ok (1s)
+
+===== TerraClass (INPE/Embrapa – Cerrado e Amazônia) =====
+arquivos ['CER.2024.BATAYPORA.MS.5002001.V.cpg', 'CER.2024.BATAYPORA.MS.5002001.V.dbf', 'CER.2024.BATAYPORA.MS.5002001.V.prj', 'CER.2024.BATAYPORA.MS.5002001.V.qml', 'CER.2024.BATAYPORA.MS.5002001.V.shp', 'CER.2024.BATAYPORA.MS.5002001.V.shx']
+campos ['VALUE', 'CLASSE', 'Area_Km'] prj GEOGCS["GCS_SIRGAS_2000",DATUM["D_SIRGAS_2000",SPHEROID["GRS_1980",6378137.0,298
+amostra {'VALUE': 1, 'CLASSE': 'VEGETACAO_NATURAL_PRIMARIA', 'Area_Km': 39.391903723655304}
+classes TerraClass 8 ['Pastagem', 'Vegetação natural primária', 'Agricultura temporária (1 ciclo)', 'Agricultura temporária (mais de 1 ciclo)', 'Vegetação natural secundária (regeneração)', 'Corpo d’água', 'Silvicultura', 'Agricultura semiperene']
+----- TerraClass (INPE/Embrapa – Cerrado e Amazônia) ok (2s)
 
 ===== Barragens IAT + SNISB =====
    IG/SNISB/FeatureServer camada 0 lote 28
    Hosted/barragens_dashboard_publico/FeatureServer camada 0 lote 2
 barragens 5 SNISB 5 IAT 0
------ Barragens IAT + SNISB ok (23s)
+----- Barragens IAT + SNISB ok (8s)
 
 ===== Massas d'água (ANA) =====
    SPR/Massa_dagua/FeatureServer camada 0 lote 302
 massas d'água 210
------ Massas d'água (ANA) ok (10s)
+----- Massas d'água (ANA) ok (3s)
 
 ===== Relevo =====
 relevo: cotas 228.704345703125 453.12603759765625
------ Relevo ok (11s)
+----- Relevo ok (10s)
 
 ===== Mineração (ANM/SIGMINE) =====
   cadeia AIA não obtida para geo.anm.gov.br Unable to load PEM file. See https://cryptography.io/en/latest/faq/#why-can-t-i-import-my-pem-file for more details. MalformedFraming
 processos minerários 103 Counter({'Lavra / extração': 68, 'Pesquisa mineral': 25, 'Disponibilidade': 10})
------ Mineração (ANM/SIGMINE) ok (3s)
+----- Mineração (ANM/SIGMINE) ok (2s)
 
 ===== Setores de risco (SGB) =====
 setores de risco SGB 1
@@ -80,7 +87,7 @@ setores de risco SGB 1
 ===== Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas =====
 sítios arqueológicos 4
 terras indígenas e quilombolas (até 10 km) 0 Counter()
------ Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas ok (3s)
+----- Patrimônio arqueológico (IPHAN), terras indígenas e quilombolas ok (2s)
 
 ===== Aptidão: clima, solos, calcário e unidades de conservação =====
   altitude: grade NASA 304.26 m, local 299.0 m, correção 0.03 °C
@@ -89,15 +96,12 @@ solos 64 ['id1', 'cd_fcim', 'nom_unidad', 'cod_simbol', 'val_ncompo', 'legenda',
 jazidas de calcário (PR, lavra/licenciamento) 40
   camadas CNUC: ['cnuc_2025_08', 'cnuc_2025_08_pontos'] -> usando cnuc_2025_08
 unidades de conservação até 10 km 3 ['PARQUE ESTADUAL DAS VÁRZEAS DO RIO IVINHEMA', 'ESTAÇÃO ECOLÓGICA VEREDAS DE TAQUARUSSU', 'ÁREA DE PROTEÇÃO AMBIENTAL ILHAS E VÁRZEAS DO RIO PARANÁ']
------ Aptidão: clima, solos, calcário e unidades de conservação ok (64s)
+----- Aptidão: clima, solos, calcário e unidades de conservação ok (6s)
 
 ===== Logística e agronegócio (OpenStreetMap) =====
   overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
-  overpass 0 https://overpass.kumi.systems/api/interpreter Expecting value: line 1 column 1 (char 0)
-  overpass 0 https://overpass-api.de/api/interpreter HTTP Error 502: Bad Gateway
-  overpass 0 https://overpass.private.coffee/api/interpreter Expecting value: line 1 column 1 (char 0)
-logística: pontos Counter({'Aeroporto com voos (IATA)': 32, 'Usina de açúcar / etanol': 19, 'Cidade': 13, 'Frigorífico / abatedouro': 9, 'Armazém, silo ou cooperativa': 3}) | linhas Counter({'Rodovia': 12, 'Ferrovia': 8})
------ Logística e agronegócio (OpenStreetMap) ok (150s)
+logística: pontos Counter({'Aeroporto com voos (IATA)': 31, 'Usina de açúcar / etanol': 19, 'Cidade': 13, 'Frigorífico / abatedouro': 9, 'Armazém, silo ou cooperativa': 3}) | linhas Counter({'Rodovia': 12, 'Ferrovia': 8})
+----- Logística e agronegócio (OpenStreetMap) ok (213s)
 
 ===== Pendências =====
 Counter({'Prioridade média': 1})

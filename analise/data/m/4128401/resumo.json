@@ -1,53 +1,54 @@
 {
  "codigo": "4128401",
  "nome": "Uraí",
- "atualizado_em": "2026-12-13",
+ "atualizado_em": "2026-12-21",
  "area_municipio_ha": 23733.6,
  "car": {
-  "imoveis_total": 864,
+  "imoveis_total": 888,
   "imoveis_ativos": 864,
-  "area_ativos_ha": 22717.6,
+  "area_ativos_ha": 23127.9,
   "status": {
-   "Ativo": 864
+   "Ativo": 864,
+   "Cancelado": 24
   },
   "condicao": {
-   "Aguardando analise": 516,
-   "Analisado, em conformidade com a Lei n 12.651/2012": 248,
-   "Analisado, aguardando atendimento a notificacao": 39,
-   "Aguardando analise, apos revisao ou atendimento da notificacao": 17,
-   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 12,
-   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 25,
-   "Em analise": 7
+   "Aguardando análise": 516,
+   "Em análise": 7,
+   "Analisado, aguardando atendimento a notificação": 39,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 25,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 248,
+   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 12,
+   "Aguardando análise, após revisão ou atendimento da notificação": 17
   },
   "porte": {
-   "Pequena (até 4 MF)": 813,
+   "Pequena (até 4 MF)": 812,
    "Média (4 a 15 MF)": 49,
-   "Grande (acima de 15 MF)": 2
+   "Grande (acima de 15 MF)": 3
   },
   "porte_area_ha": {
    "Média (4 a 15 MF)": 6200.4,
-   "Grande (acima de 15 MF)": 830.6,
-   "Pequena (até 4 MF)": 15686.6
+   "Pequena (até 4 MF)": 15644.9,
+   "Grande (acima de 15 MF)": 1282.5
   },
   "faixa_vegetacao": {
-   "Menos de 5%": 236,
-   "10% a 20%": 211,
-   "5% a 10%": 152,
-   "20% ou mais": 256,
-   "Sem informação": 9
+   "5% a 10%": 159,
+   "20% ou mais": 269,
+   "10% a 20%": 204,
+   "Menos de 5%": 224,
+   "Sem informação": 8
   },
   "pendencia_nivel": {
-   "Atenção": 509,
-   "Sem pendência identificada": 255,
+   "Atenção": 510,
+   "Prioridade média": 91,
    "Prioridade alta": 8,
-   "Prioridade média": 92
+   "Sem pendência identificada": 255
   },
   "georreferenciamento": {
    "Não localizado no SIGEF": 646,
    "Certificado (≥ 50% da área)": 189,
    "Parcial": 29
   },
-  "possivel_deficit_rl": 32,
+  "possivel_deficit_rl": 31,
   "atividade_sem_outorga": 7,
   "com_alerta": 2,
   "com_embargo_vigente": 0
@@ -73,18 +74,18 @@
   }
  },
  "licencas": {
-  "n": 82,
+  "n": 81,
   "tipo": {
    "Licença de Operação": 19,
    "Licença Simplificada": 7,
    "Dispensa de licenciamento": 47,
-   "Licença Prévia / de Instalação": 5,
+   "Licença Prévia / de Instalação": 4,
    "Licença por Adesão e Compromisso": 1,
    "Autorização Ambiental": 3
   },
   "situacao": {
    "Vigente": 79,
-   "Vence em até 6 meses": 3
+   "Vence em até 6 meses": 2
   },
   "vencidas_sem_renovacao": 104
  },

@@ -1,51 +1,52 @@
 {
  "codigo": "4100806",
  "nome": "Alvorada do Sul",
- "atualizado_em": "2026-12-14",
+ "atualizado_em": "2026-12-21",
  "area_municipio_ha": 42341.3,
  "car": {
-  "imoveis_total": 668,
+  "imoveis_total": 689,
   "imoveis_ativos": 668,
-  "area_ativos_ha": 32864.3,
+  "area_ativos_ha": 32801.1,
   "status": {
    "Ativo": 661,
-   "Pendente": 7
+   "Pendente": 7,
+   "Cancelado": 21
   },
   "condicao": {
-   "Analisado, em conformidade com a Lei n 12.651/2012": 199,
-   "Aguardando analise": 359,
-   "Aguardando analise, apos revisao ou atendimento da notificacao": 38,
-   "Analisado, aguardando atendimento a notificacao": 43,
-   "Em analise": 6,
-   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 17,
-   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 6
+   "Aguardando análise": 360,
+   "Em análise": 6,
+   "Analisado, aguardando atendimento a notificação": 39,
+   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 17,
+   "Analisado, em conformidade com a Lei nº 12.651/2012": 199,
+   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 6,
+   "Aguardando análise, após revisão ou atendimento da notificação": 41
   },
   "porte": {
-   "Pequena (até 4 MF)": 567,
-   "Média (4 a 15 MF)": 79,
+   "Pequena (até 4 MF)": 568,
+   "Média (4 a 15 MF)": 78,
    "Grande (acima de 15 MF)": 22
   },
   "porte_area_ha": {
-   "Média (4 a 15 MF)": 9722.3,
-   "Grande (acima de 15 MF)": 11434.7,
-   "Pequena (até 4 MF)": 11707.4
+   "Média (4 a 15 MF)": 9657.9,
+   "Pequena (até 4 MF)": 11708.6,
+   "Grande (acima de 15 MF)": 11434.7
   },
   "faixa_vegetacao": {
-   "10% a 20%": 85,
-   "5% a 10%": 76,
+   "20% ou mais": 88,
+   "10% a 20%": 77,
    "Menos de 5%": 419,
-   "20% ou mais": 86,
-   "Sem informação": 2
+   "5% a 10%": 80,
+   "Sem informação": 4
   },
   "pendencia_nivel": {
+   "Atenção": 353,
    "Prioridade média": 79,
-   "Atenção": 351,
-   "Prioridade alta": 41,
+   "Prioridade alta": 39,
    "Sem pendência identificada": 197
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 400,
-   "Certificado (≥ 50% da área)": 226,
+   "Não localizado no SIGEF": 401,
+   "Certificado (≥ 50% da área)": 225,
    "Parcial": 42
   },
   "possivel_deficit_rl": 84,
@@ -71,8 +72,8 @@
  "outorgas_rurais": {
   "n": 20,
   "tipo": {
-   "Poço (água subterrânea)": 18,
-   "Captação superficial": 2
+   "Poço (água subterrânea)": 19,
+   "Captação superficial": 1
   }
  },
  "licencas": {
@@ -85,8 +86,8 @@
    "Licença por Adesão e Compromisso": 2
   },
   "situacao": {
-   "Vigente": 83,
-   "Vence em até 6 meses": 3
+   "Vigente": 82,
+   "Vence em até 6 meses": 4
   },
   "vencidas_sem_renovacao": 166
  },
@@ -94,10 +95,10 @@
   "n": 6,
   "fase": {
    "Lavra / extração": 2,
-   "Disponibilidade": 1,
-   "Pesquisa mineral": 3
+   "Pesquisa mineral": 3,
+   "Disponibilidade": 1
   },
-  "imoveis": 17
+  "imoveis": 18
  },
  "risco_sgb": {
   "n": 0,
