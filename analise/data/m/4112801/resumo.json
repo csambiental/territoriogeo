@@ -1,56 +1,55 @@
 {
  "codigo": "4112801",
  "nome": "Joaquim Távora",
- "atualizado_em": "2026-12-14",
+ "atualizado_em": "2026-12-22",
  "area_municipio_ha": 28752.7,
  "car": {
-  "imoveis_total": 850,
-  "imoveis_ativos": 848,
-  "area_ativos_ha": 32205.5,
+  "imoveis_total": 845,
+  "imoveis_ativos": 845,
+  "area_ativos_ha": 32148.7,
   "status": {
-   "Pendente": 2,
-   "Ativo": 846,
-   "Cancelado": 2
+   "Ativo": 844,
+   "Pendente": 1
   },
   "condicao": {
-   "Aguardando análise": 472,
-   "Em análise": 2,
-   "Analisado, aguardando atendimento a notificação": 59,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 61,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 238,
-   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 4,
-   "Aguardando análise, após revisão ou atendimento da notificação": 12
+   "Aguardando analise": 469,
+   "Analisado, aguardando atendimento a notificacao": 59,
+   "Em analise": 2,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 238,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 61,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 4,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 12
   },
   "porte": {
-   "Pequena (até 4 MF)": 775,
+   "Pequena (até 4 MF)": 772,
    "Média (4 a 15 MF)": 57,
    "Grande (acima de 15 MF)": 16
   },
   "porte_area_ha": {
    "Grande (acima de 15 MF)": 11319.9,
-   "Pequena (até 4 MF)": 12851.9,
-   "Média (4 a 15 MF)": 8033.7
+   "Média (4 a 15 MF)": 8033.7,
+   "Pequena (até 4 MF)": 12795.1
   },
   "faixa_vegetacao": {
-   "20% ou mais": 248,
-   "Menos de 5%": 311,
-   "10% a 20%": 175,
-   "Sem informação": 14,
-   "5% a 10%": 100
+   "10% a 20%": 186,
+   "Menos de 5%": 306,
+   "20% ou mais": 244,
+   "5% a 10%": 89,
+   "Sem informação": 20
   },
   "pendencia_nivel": {
-   "Atenção": 524,
-   "Prioridade média": 146,
-   "Prioridade alta": 70,
-   "Sem pendência identificada": 108
+   "Atenção": 522,
+   "Prioridade média": 145,
+   "Sem pendência identificada": 108,
+   "Prioridade alta": 70
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 260,
-   "Não localizado no SIGEF": 554,
-   "Parcial": 34
+   "Parcial": 35,
+   "Certificado (≥ 50% da área)": 257,
+   "Não localizado no SIGEF": 553
   },
-  "possivel_deficit_rl": 49,
-  "atividade_sem_outorga": 58,
+  "possivel_deficit_rl": 50,
+  "atividade_sem_outorga": 57,
   "com_alerta": 0,
   "com_embargo_vigente": 0
  },
@@ -68,26 +67,26 @@
   "situacao": {}
  },
  "outorgas_rurais": {
-  "n": 83,
+  "n": 81,
   "tipo": {
-   "Captação superficial": 60,
-   "Poço (água subterrânea)": 19,
+   "Captação superficial": 59,
+   "Poço (água subterrânea)": 18,
    "Barragem / soleira": 2,
    "Lançamento de efluentes": 2
   }
  },
  "licencas": {
-  "n": 153,
+  "n": 154,
   "tipo": {
    "Dispensa de licenciamento": 93,
    "Licença Simplificada": 20,
-   "Licença de Operação": 21,
+   "Licença de Operação": 22,
    "Licença Prévia / de Instalação": 7,
    "Licença por Adesão e Compromisso": 10,
    "Autorização Ambiental": 2
   },
   "situacao": {
-   "Vigente": 148,
+   "Vigente": 149,
    "Vence em até 6 meses": 5
   },
   "vencidas_sem_renovacao": 156
@@ -98,7 +97,7 @@
    "Lavra / extração": 6,
    "Pesquisa mineral": 13
   },
-  "imoveis": 382
+  "imoveis": 379
  },
  "risco_sgb": {
   "n": 0,

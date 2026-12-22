@@ -1,7 +1,7 @@
 {
  "codigo": "4103701",
  "nome": "Cambé",
- "atualizado_em": "2026-12-14",
+ "atualizado_em": "2026-12-22",
  "area_municipio_ha": 49428.8,
  "car": {
   "imoveis_total": 1172,
@@ -27,8 +27,8 @@
   },
   "porte_area_ha": {
    "Pequena (até 4 MF)": 14714.6,
-   "Média (4 a 15 MF)": 17817.7,
-   "Grande (acima de 15 MF)": 12848.0
+   "Grande (acima de 15 MF)": 12848.0,
+   "Média (4 a 15 MF)": 17817.7
   },
   "faixa_vegetacao": {
    "Menos de 5%": 472,
@@ -67,29 +67,29 @@
   "situacao": {}
  },
  "outorgas_rurais": {
-  "n": 51,
+  "n": 52,
   "tipo": {
    "Captação superficial": 11,
-   "Poço (água subterrânea)": 32,
+   "Poço (água subterrânea)": 33,
    "Barragem / soleira": 8
   }
  },
  "licencas": {
   "n": 1233,
   "tipo": {
-   "Dispensa de licenciamento": 866,
+   "Dispensa de licenciamento": 867,
    "Licença Simplificada": 70,
    "Licença de Operação": 152,
-   "Licença Prévia / de Instalação": 38,
+   "Licença Prévia / de Instalação": 36,
    "Licença por Adesão e Compromisso": 21,
-   "Autorização Ambiental": 84,
+   "Autorização Ambiental": 85,
    "Licença de Instalação de Regularização": 2
   },
   "situacao": {
-   "Vigente": 1203,
-   "Vence em até 6 meses": 30
+   "Vigente": 1201,
+   "Vence em até 6 meses": 32
   },
-  "vencidas_sem_renovacao": 1004
+  "vencidas_sem_renovacao": 1005
  },
  "mineracao": {
   "n": 8,

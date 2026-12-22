@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-14",
+ "atualizado_em": "2026-12-22",
  "resumo": [
   {
    "valor": "1.172",
@@ -532,7 +532,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (1004)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (1005)",
    "arquivo": "data/m/4103701/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -617,7 +617,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (51)",
+   "nome": "Outorgas em imóveis do CAR (52)",
    "arquivo": "data/m/4103701/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -675,7 +675,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (103)",
+   "nome": "Outorgas fora do CAR (104)",
    "arquivo": "data/m/4103701/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },

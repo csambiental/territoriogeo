@@ -1,7 +1,7 @@
 {
  "codigo": "4111001",
  "nome": "Itambaracá",
- "atualizado_em": "2026-12-14",
+ "atualizado_em": "2026-12-22",
  "area_municipio_ha": 20691.8,
  "car": {
   "imoveis_total": 700,
@@ -37,10 +37,10 @@
    "Sem informação": 11
   },
   "pendencia_nivel": {
-   "Sem pendência identificada": 211,
-   "Prioridade média": 70,
-   "Atenção": 397,
-   "Prioridade alta": 22
+   "Sem pendência identificada": 210,
+   "Prioridade média": 73,
+   "Atenção": 393,
+   "Prioridade alta": 24
   },
   "georreferenciamento": {
    "Não localizado no SIGEF": 534,
@@ -48,7 +48,7 @@
    "Parcial": 24
   },
   "possivel_deficit_rl": 40,
-  "atividade_sem_outorga": 0,
+  "atividade_sem_outorga": 10,
   "com_alerta": 0,
   "com_embargo_vigente": 0
  },
@@ -76,10 +76,19 @@
   }
  },
  "licencas": {
-  "n": 0,
-  "tipo": {},
-  "situacao": {},
-  "vencidas_sem_renovacao": 0
+  "n": 41,
+  "tipo": {
+   "Licença Simplificada": 7,
+   "Dispensa de licenciamento": 21,
+   "Licença de Operação": 8,
+   "Licença Prévia / de Instalação": 2,
+   "Licença por Adesão e Compromisso": 3
+  },
+  "situacao": {
+   "Vigente": 38,
+   "Vence em até 6 meses": 3
+  },
+  "vencidas_sem_renovacao": 70
  },
  "mineracao": {
   "n": 3,
@@ -95,7 +104,7 @@
   "imoveis": 0
  },
  "patrimonio": {
-  "sitios": 44,
+  "sitios": 43,
   "imoveis_perto_sitio": 96,
   "comunidades": 0
  },
