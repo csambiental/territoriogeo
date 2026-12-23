@@ -1,7 +1,7 @@
 {
  "codigo": "5006903",
  "nome": "Porto Murtinho/MS",
- "atualizado_em": "2026-12-14",
+ "atualizado_em": "2026-12-23",
  "area_municipio_ha": 1747467.6,
  "car": {
   "imoveis_total": 1,
@@ -45,8 +45,8 @@
  "embargos": {
   "n": 76,
   "situacao": {
-   "Embargo vigente": 47,
-   "Desembargado": 29
+   "Embargo vigente": 46,
+   "Desembargado": 30
   }
  },
  "outorgas_rurais": {
