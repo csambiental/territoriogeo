@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-15",
+ "atualizado_em": "2026-12-24",
  "resumo": [
   {
    "valor": "1.230",
@@ -410,7 +410,7 @@
   {
    "id": "sitios-arqueologicos",
    "secao": "Patrimônio e comunidades tradicionais",
-   "nome": "Sítios arqueológicos – IPHAN (4)",
+   "nome": "Sítios arqueológicos – IPHAN (5)",
    "arquivo": "data/m/4108320/sitios_arqueologicos.geojson",
    "geometria": "ponto",
    "icone": "dot",

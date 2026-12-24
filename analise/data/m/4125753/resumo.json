@@ -1,8 +1,8 @@
 {
  "codigo": "4125753",
  "nome": "São Pedro do Iguaçu",
- "atualizado_em": "2026-12-14",
- "area_municipio_ha": null,
+ "atualizado_em": "2026-12-24",
+ "area_municipio_ha": 30759.6,
  "car": {
   "imoveis_total": 1043,
   "imoveis_ativos": 1043,
@@ -25,17 +25,21 @@
    "Grande (acima de 15 MF)": 17
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 16772.0,
+   "Média (4 a 15 MF)": 5963.0,
    "Grande (acima de 15 MF)": 6978.2,
-   "Média (4 a 15 MF)": 5963.0
+   "Pequena (até 4 MF)": 16772.0
   },
   "faixa_vegetacao": {
-   "Sem informação": 1043
+   "10% a 20%": 211,
+   "Menos de 5%": 263,
+   "20% ou mais": 413,
+   "Sem informação": 14,
+   "5% a 10%": 142
   },
   "pendencia_nivel": {
-   "Prioridade alta": 13,
+   "Prioridade alta": 26,
    "Sem pendência identificada": 463,
-   "Atenção": 431,
+   "Atenção": 418,
    "Prioridade média": 136
   },
   "georreferenciamento": {
@@ -43,7 +47,7 @@
    "Certificado (≥ 50% da área)": 158,
    "Parcial": 14
   },
-  "possivel_deficit_rl": 0,
+  "possivel_deficit_rl": 27,
   "atividade_sem_outorga": 62,
   "com_alerta": 2,
   "com_embargo_vigente": 0
@@ -110,8 +114,14 @@
  "nascentes": 405,
  "rios_km": 1710.0,
  "uso_solo": {
-  "ano": null,
-  "fonte": null,
-  "grupos": {}
+  "ano": 2023,
+  "fonte": "Esri/Impact Observatory 10 m, 2023 (MapBiomas indisponível para download)",
+  "grupos": {
+   "Vegetação arbórea": 7844.0,
+   "Agricultura": 19490.3,
+   "Pastagem e campos": 2841.8,
+   "Área urbanizada": 462.9,
+   "Água": 120.7
+  }
  }
 }

@@ -1,7 +1,7 @@
 {
  "codigo": "4108320",
  "nome": "Francisco Alves",
- "atualizado_em": "2026-12-15",
+ "atualizado_em": "2026-12-24",
  "area_municipio_ha": 32121.2,
  "car": {
   "imoveis_total": 1240,
@@ -27,9 +27,9 @@
    "Média (4 a 15 MF)": 40
   },
   "porte_area_ha": {
+   "Média (4 a 15 MF)": 5700.5,
    "Pequena (até 4 MF)": 21227.2,
-   "Grande (acima de 15 MF)": 5640.6,
-   "Média (4 a 15 MF)": 5700.5
+   "Grande (acima de 15 MF)": 5640.6
   },
   "faixa_vegetacao": {
    "5% a 10%": 307,
@@ -107,7 +107,7 @@
   "imoveis": 0
  },
  "patrimonio": {
-  "sitios": 4,
+  "sitios": 5,
   "imoveis_perto_sitio": 32,
   "comunidades": 1
  },
