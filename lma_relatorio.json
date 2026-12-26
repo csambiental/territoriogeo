@@ -1,0 +1,91 @@
+{
+ "pasta": {
+  "/": [
+   "versao_2026/"
+  ],
+  "versao_2026/": [
+   "dados_geoespaciais/",
+   "documentos/",
+   "mapas/"
+  ],
+  "versao_2026/mapas/": [
+   "lei11428_mataAtlantica_v2026_mapa_e05mi.pdf",
+   "lei11428_mataAtlantica_v2026_mapa_e18mi.pdf"
+  ],
+  "versao_2026/documentos/": [
+   "nota_tecnica.txt"
+  ],
+  "versao_2026/dados_geoespaciais/": [
+   "lei11428_mataAtlantica_v2026_vetor_e250k_shp.zip"
+  ]
+ },
+ "zips": [
+  "https://geoftp.ibge.gov.br/informacoes_ambientais/estudos_ambientais/biomas/area_aplicacao_lei_mata_atlantica/versao_2026/dados_geoespaciais/lei11428_mataAtlantica_v2026_vetor_e250k_shp.zip"
+ ],
+ "camadas": [
+  "/tmp/lma/lei11428_mataAtlantica_v2026_vetor_e250k.shp"
+ ],
+ "info": {
+  "/tmp/lma/lei11428_mataAtlantica_v2026_vetor_e250k.shp": {
+   "campos": [
+    "legenda_1",
+    "cd_fito2",
+    "leg_fito2"
+   ],
+   "crs": "EPSG:4674",
+   "n": 14,
+   "tipo": "Polygon",
+   "amostra": {
+    "legenda_1": [
+     "Campinarana",
+     "Contato (Ecótono e Encrave)",
+     "Corpo d'água continental",
+     "Estepe",
+     "Floresta Estacional Decidual",
+     "Floresta Estacional Semidecidual",
+     "Floresta Estacional Sempre-Verde",
+     "Floresta Ombrófila Aberta",
+     "Floresta Ombrófila Densa",
+     "Floresta Ombrófila Mista",
+     "Formação Pioneira",
+     "Refúgio Vegetacional",
+     "Savana",
+     "Savana-Estépica"
+    ],
+    "cd_fito2": [
+     "A",
+     "C",
+     "Cnt",
+     "D",
+     "E",
+     "F",
+     "H",
+     "L",
+     "M",
+     "Magua",
+     "P",
+     "S",
+     "T",
+     "r"
+    ],
+    "leg_fito2": [
+     "A - Floresta Ombrófila Aberta",
+     "C - Floresta Estacional Decidual",
+     "Cnt - Contato (Ecótono e Encrave)",
+     "Corpo d'água continental",
+     "D - Floresta Ombrófila Densa",
+     "E - Estepe",
+     "F - Floresta Estacional Semidecidual",
+     "H - Floresta Estacional Sempre-Verde",
+     "L - Campinarana",
+     "M - Floresta Ombrófila Mista",
+     "P - Formação Pioneira",
+     "S - Savana",
+     "T - Savana-Estépica",
+     "r - Refúgio Vegetacional"
+    ]
+   }
+  }
+ },
+ "blocos": 1129
+}
