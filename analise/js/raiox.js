@@ -140,12 +140,15 @@ async function rxLMA(alvo) {
     if (!ufs.length) return null;   // fora dos estados processados: não verificado
     const ks = [];
     for (let i = Math.floor((x0 + 60) * 4); i <= Math.floor((x1 + 60) * 4); i++) for (let j = Math.floor((y0 + 30) * 4); j <= Math.floor((y1 + 30) * 4); j++) if (idx.blocos.includes(`${i}_${j}`)) ks.push(`${i}_${j}`);
-    const soma = {};
-    for (const fc of await Promise.all(ks.map(k => rxJSON(`data/lma/${k}.geojson`).catch(() => ({ features: [] }))))) for (const f of fc.features) {
-        if (!rxCaixasCruzam(turf.bbox(alvo), turf.bbox(f))) continue;
-        const it = rxInter(alvo, f); if (!it) continue;
-        const ha = rxHa(it); if (ha > 0.001) soma[f.properties.classe] = (soma[f.properties.classe] || 0) + ha;
-    }
+    // amostragem por pontos (escala do mapa 1:250.000): rápida e suficiente para enquadrar o imóvel
+    const feats = [];
+    for (const fc of await Promise.all(ks.map(k => rxJSON(`data/lma/${k}.geojson`).catch(() => ({ features: [] }))))) for (const f of fc.features) if (rxCaixasCruzam([x0, y0, x1, y1], f.bbox || (f.bbox = turf.bbox(f)))) feats.push(f);
+    const totalHa = rxHa(alvo), lado = Math.max(0.03, Math.sqrt(totalHa / 400) / 10);   // km entre pontos (~400 pontos no imóvel)
+    let pts = turf.pointGrid([x0, y0, x1, y1], lado, { units: 'kilometers', mask: alvo }).features;
+    if (!pts.length) pts = [turf.pointOnFeature(alvo)];
+    const cont = {};
+    for (const pt of pts) { const c = pt.geometry.coordinates; const f = feats.find(f => c[0] >= f.bbox[0] && c[0] <= f.bbox[2] && c[1] >= f.bbox[1] && c[1] <= f.bbox[3] && turf.booleanPointInPolygon(pt, f)); if (f) cont[f.properties.classe] = (cont[f.properties.classe] || 0) + 1; }
+    const soma = {}; for (const [k, n] of Object.entries(cont)) soma[k] = n / pts.length * totalHa;
     const total = rxHa(alvo), classes = Object.entries(soma).map(([nome, ha]) => ({ nome, ha })).sort((a, b) => b.ha - a.ha), dentro = classes.reduce((a, c) => a + c.ha, 0);
     return { classes, dentroHa: Math.min(dentro, total), foraHa: Math.max(0, total - dentro), fonte: idx.fonte };
 }
