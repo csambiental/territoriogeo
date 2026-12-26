@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-16",
+ "atualizado_em": "2026-12-26",
  "resumo": [
   {
    "valor": "1.450",
@@ -477,7 +477,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (92)",
+   "nome": "Licenças ambientais IAT – vigentes (91)",
    "arquivo": "data/m/4124707/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -540,7 +540,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (72)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (73)",
    "arquivo": "data/m/4124707/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",

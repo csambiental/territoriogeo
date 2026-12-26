@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-16",
+ "atualizado_em": "2026-12-26",
  "resumo": [
   {
    "valor": "1.181",
@@ -402,7 +402,7 @@
   {
    "id": "sitios-arqueologicos",
    "secao": "Patrimônio e comunidades tradicionais",
-   "nome": "Sítios arqueológicos – IPHAN (1)",
+   "nome": "Sítios arqueológicos – IPHAN (5)",
    "arquivo": "data/m/4126504/sitios_arqueologicos.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -766,7 +766,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (23)",
+   "nome": "Barragens cadastradas – SNISB/IAT (18)",
    "arquivo": "data/m/4126504/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",
