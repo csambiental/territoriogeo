@@ -1,6 +1,6 @@
 # Mapa da Área de Aplicação da Lei da Mata Atlântica (IBGE 2026): baixa, lê e recorta PR, MS e SP em blocos de 0,25° para o Raio-X
 import sys, os, re, json, io, zipfile, subprocess, urllib.request
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pyogrio', 'shapely>=2', 'pyproj'], check=True)
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pyogrio', 'geopandas', 'shapely>=2', 'pyproj'], check=True)
 import pyogrio, shapely
 from shapely.geometry import box, mapping
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
@@ -35,7 +35,7 @@ for c in camadas:
         if 'Polygon' not in str(info['geometry_type']): continue
         df = pyogrio.read_dataframe(c)
         if df.crs and df.crs.to_epsg() != 4326: df = df.to_crs(4326)
-        rel['info'][c]['amostra'] = {k: sorted({str(v) for v in df[k].head(400)})[:12] for k in df.columns if k != 'geometry'}
+        rel['info'][c]['amostra'] = {k: sorted({str(v) for v in df[k]}) for k in df.columns if k != 'geometry'}
         for uf, bb in UFS.items():
             sub = df[df.intersects(box(*bb))]
             for _, row in sub.iterrows():
