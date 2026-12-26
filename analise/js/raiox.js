@@ -131,6 +131,24 @@ async function rxInfracoes(alvo) {
 }
 // autos ligados ao uso da área (flora, poluição, licenciamento etc.) × autos pessoais (fauna em cativeiro, pesca, desacato), que não acompanham o imóvel
 const rxInfArea = q => /flora|empreend|minera|polui|parcelamento|loteam|queima|agrot|unidades? de conserva|outorga|lixo|aterro|subst[aâ]ncia|h[ií]dric|res[ií]duo|desmat|app\b/i.test(`${q.enquadramento || ''} ${q.motivo || ''}`);
+// Lei da Mata Atlântica (Lei 11.428/2006): área de aplicação e vegetação original (fitofisionomia) – IBGE/MMA 2026, 1:250.000, blocos de 0,25°
+async function rxLMA(alvo) {
+    const idx = await rxJSON('data/lma/indice.json').catch(() => null);
+    if (!idx) return null;
+    const [x0, y0, x1, y1] = turf.bbox(alvo);
+    const ufs = Object.entries(idx.ufs).filter(([, b]) => !(x1 < b[0] || x0 > b[2] || y1 < b[1] || y0 > b[3]));
+    if (!ufs.length) return null;   // fora dos estados processados: não verificado
+    const ks = [];
+    for (let i = Math.floor((x0 + 60) * 4); i <= Math.floor((x1 + 60) * 4); i++) for (let j = Math.floor((y0 + 30) * 4); j <= Math.floor((y1 + 30) * 4); j++) if (idx.blocos.includes(`${i}_${j}`)) ks.push(`${i}_${j}`);
+    const soma = {};
+    for (const fc of await Promise.all(ks.map(k => rxJSON(`data/lma/${k}.geojson`).catch(() => ({ features: [] }))))) for (const f of fc.features) {
+        if (!rxCaixasCruzam(turf.bbox(alvo), turf.bbox(f))) continue;
+        const it = rxInter(alvo, f); if (!it) continue;
+        const ha = rxHa(it); if (ha > 0.001) soma[f.properties.classe] = (soma[f.properties.classe] || 0) + ha;
+    }
+    const total = rxHa(alvo), classes = Object.entries(soma).map(([nome, ha]) => ({ nome, ha })).sort((a, b) => b.ha - a.ha), dentro = classes.reduce((a, c) => a + c.ha, 0);
+    return { classes, dentroHa: Math.min(dentro, total), foraHa: Math.max(0, total - dentro), fonte: idx.fonte };
+}
 const rxInfAberta = q => /lavrado|subsistente|d[ií]vida|parcelad|tramita/i.test(q.situacao || '') && !/insubsistente/i.test(q.situacao || '');
 function rxInfTexto(x) { const q = x.f.properties; return `AIA ${q.auto || ''}${q.ano ? ` (${q.ano})` : ''} – ${(q.enquadramento || q.motivo || 'infração ambiental').toLowerCase()}${q.situacao ? `, ${q.situacao.toLowerCase()}` : ''}`; }
 function rxRecTexto(x) { const q = x.f.properties; return `${q.tipo || q.fonte}${q.motivo ? ` (${q.motivo.toLowerCase()})` : ''}${q.situacao ? ` – ${q.situacao.toLowerCase()}` : ''}${q.data ? `, ${q.data}` : ''}`; }
@@ -243,6 +261,9 @@ function rxNecessidades(p, r, area, uso) {
         /termo|tac/i.test(q.tipo || '') ? `Conferir o cumprimento do ${q.tipo} no prazo (${q.prazo || 'ver termo'}) e protocolar os relatórios de execução no IAT` : 'Executar o PRAD e entregar os relatórios de monitoramento ao órgão até a quitação; guardar fotos e laudos de cada etapa'); });
     (r.inf?.dentro || []).filter(x => rxInfAberta(x.f.properties)).forEach(x => { const q = x.f.properties; add(rxInfArea(q) ? 1 : 3, rxInfArea(q) ? 'Auto de infração (IAT)' : 'Auto de infração (IAT) – natureza pessoal', `${rxInfTexto(x)}${q.multa ? ` – multa de ${rxReais(q.multa)}` : ''}`,
         !rxInfArea(q) ? 'Infração de natureza pessoal (fauna, pesca ou desacato), que não grava o imóvel: confirmar com o proprietário se o auto é dele e se a multa foi quitada' : /d[ií]vida/i.test(q.situacao || '') ? 'Multa inscrita em dívida ativa: avaliar parcelamento ou conversão em serviços ambientais e regularizar a área (PRAD ou licença) para encerrar o passivo' : 'Acompanhar o processo no IAT (prazo de defesa ou recurso), avaliar conversão da multa e regularizar a causa da autuação (PRAD, licença ou autorização)'); });
+    const nlma = uso.find(([k]) => /Vegetação (nativa|arbórea)/.test(k));
+    if (r.lma && r.lma.dentroHa > 0.01 * (r.lma.dentroHa + r.lma.foraHa) && nlma && nlma[1] >= 1) { const fito = (r.lma.classes.find(c => !/corpo d/i.test(c.nome)) || {}).nome;
+        add(3, 'Lei da Mata Atlântica', `Imóvel na área de aplicação da Lei 11.428/2006${fito ? ` (vegetação original: ${fito})` : ''}`, 'Antes de qualquer abertura de área, corte seletivo ou obra sobre vegetação nativa: laudo de caracterização do estágio sucessional e pedido de autorização no órgão ambiental; prever compensação quando exigida (art. 17)'); }
     // mineração e risco geológico
     (r.min || []).forEach(x => add(x.f.properties.grupo === 'Lavra / extração' ? 2 : 3, 'Mineração (ANM)', `${x.f.properties.Fase || 'Processo'} ${x.f.properties.Processo || ''} – ${x.f.properties.Substância || ''} (${rxF(x.ha, 2)} ha no imóvel)`,
         'Verificar o direito minerário na ANM: fase, titular, servidão e renda/indenização ao superficiário (Código de Mineração, art. 11 e 27) e licenciamento ambiental da atividade'));
@@ -427,6 +448,7 @@ async function analisarImovel(nome, alvoCustom) {
             comSob: rxSobreposicoes(alvo, comA.features, 0.0001),
             comun: rxProximas(alvo, comA.features),
             recup: p.ficticio ? { dentro: [], perto: [] } : await rxRecuperacao(alvo, alvoCustom ? '' : p.nome).catch(e => { console.error(e); return null; }),
+            lma: p.ficticio ? null : await rxLMA(alvo).catch(e => { console.error(e); return null; }),
             inf: p.ficticio || (C.uf && C.uf !== 'PR') ? { dentro: [], perto: [] } : await rxInfracoes(alvo).catch(e => { console.error(e); return null; }),
             decl: await rxDeclividade(alvo).catch(() => []),
             clima: aptJ && aptJ.clima || null, fontesApt: aptJ && aptJ.fontes || {},
@@ -934,6 +956,10 @@ function rxChecklist(u) {
     const nat = uso.find(([k]) => /Vegetação (nativa|arbórea)/.test(k)), pv = nat ? nat[1] : (p.veg_nativa_pct ?? null), mf = rxNum(p['Módulos fiscais']);
     add('Reserva Legal – vegetação nativa ≥ 20% (PR)', pv === null ? 'na' : pv >= 20 ? 'ok' : mf <= 4 ? 'at' : 'no',
         pv === null ? 'Sem dado de cobertura para o imóvel' : `Vegetação ${nat && /arbórea/.test(nat[0]) ? 'arbórea' : 'nativa'}: ${rxF(pv, 1)}% (${rxF(pv / 100 * area, 1)} ha); mínimo de 20% = ${rxF(area * 0.2, 1)} ha` + (pv < 20 && mf <= 4 ? ' – imóvel até 4 módulos fiscais: verificar art. 67 do Código Florestal' : ''));
+    if (r.lma) { const tot = r.lma.dentroHa + r.lma.foraHa, pd = tot ? r.lma.dentroHa / tot * 100 : 0, fito = r.lma.classes.filter(c => !/corpo d/i.test(c.nome)), vegN = pv === null ? null : pv / 100 * area;
+        add('Lei da Mata Atlântica (Lei 11.428/2006)', pd < 1 ? 'ok' : vegN && vegN >= 0.5 ? 'at' : 'ok',
+            pd < 1 ? 'Imóvel fora da área de aplicação da lei (mapa IBGE/MMA 2026): a vegetação nativa segue o Código Florestal e as regras do bioma'
+            : `${pd >= 99 ? 'Imóvel inteiro' : `${rxF(pd, 0)}% do imóvel`} na área de aplicação da lei – vegetação original: ${fito.map(c => `${c.nome} (${rxF(c.ha, 1)} ha)`).join('; ') || '–'}` + (vegN && vegN >= 0.5 ? `. Há ${rxF(vegN, 1)} ha de vegetação nativa hoje: corte ou supressão só com autorização do órgão ambiental, conforme o estágio de regeneração (primária e estágios médio/avançado têm restrições fortes e podem exigir compensação – arts. 14, 17 e 30–32 da Lei e Decreto 6.660/2008)` : '')); }
     const mont = (r.decl[4] || {}).pct || 0, forte = r.decl.slice(3).reduce((a, d) => a + d.pct, 0);
     add('Encostas acima de 45% (APP / uso restrito)', mont >= 0.5 ? 'at' : 'ok', mont >= 0.5 ? `${rxF(mont, 1)}% do imóvel` : '');
     add('Relevo forte ondulado (≥ 20%) – conservação do solo', forte >= 15 ? 'at' : 'ok', forte >= 1 ? `${rxF(forte, 1)}% do imóvel` : '');
@@ -1268,6 +1294,7 @@ function rxProtegidasHtml(r, tab) {
     const lin = (n, crit, res, ok, fonte) => L.push([n, `<b>${crit}</b>`, res, ok === null ? '<span class="selo na">– não consultado</span>' : ok ? '<span class="selo ok">✓ sem restrição</span>' : '<span class="selo no">✕ verificar</span>', `<span class="hint">${fonte}</span>`]);
     let i = 1;
     const ucD = r.ucs ? r.ucs.filter(x => !x.km) : null;
+    if (r.lma) lin(i++, 'Lei da Mata Atlântica', r.lma.dentroHa < 0.01 * (r.lma.dentroHa + r.lma.foraHa) ? 'Fora da área de aplicação' : `Na área da Lei 11.428 – ${esc((r.lma.classes.find(c => !/corpo d/i.test(c.nome)) || {}).nome || '')}`, true, 'IBGE/MMA 2026');
     lin(i++, 'Unidades de conservação', r.ucs === null ? 'Base não carregada' : ucD.length ? ucD.map(x => { const sb = (r.ucSob || []).find(y => y.f === x.f); return `${esc(x.f.properties.nome)}${sb ? ` – ${rxF(sb.ha, 2)} ha (${rxF(sb.ha / (r.areaHa || 1) * 100, 1)}%)` : ''}`; }).join('; ') : r.ucs.length ? `Nenhuma no imóvel (mais próxima a ${rxF(r.ucs[0].km, 1)} km)` : 'Nenhuma a até 10 km', r.ucs === null ? null : !ucD.length, 'CNUC/MMA');
     const ti = (r.comun || []).filter(x => /ind[íi]gena/i.test(x.f.properties.grupo || '')), qu = (r.comun || []).filter(x => /quilomb/i.test(x.f.properties.grupo || ''));
     lin(i++, 'Terras indígenas', ti.length ? `${ti.length} a até 10 km (mais próxima a ${rxF(ti[0].km, 1)} km)` : 'Nenhuma a até 10 km', !ti.some(x => !x.km), 'Funai');
