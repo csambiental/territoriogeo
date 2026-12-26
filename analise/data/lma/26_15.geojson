@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"classe":"Floresta Ombrófila Mista","cod":"M"},"geometry":{"type":"Polygon","coordinates":[[[-53.5,-26.0],[-53.25,-26.0],[-53.25,-26.25],[-53.5,-26.25],[-53.5,-26.0]]]}}]}
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"classe":"Floresta Ombrófila Mista","cod":"M"},"geometry":{"type":"Polygon","coordinates":[[[-53.25,-26.0],[-53.25,-26.25],[-53.5,-26.25],[-53.5,-26.0],[-53.25,-26.0]]]}}]}

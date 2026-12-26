@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"classe":"Contato (Ecótono e Encrave)","cod":"Cnt"},"geometry":{"type":"Polygon","coordinates":[[[-44.1,-19.75],[-44.25,-19.75],[-44.25,-19.7],[-44.1,-19.7],[-44.1,-19.75]]]}}]}
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"classe":"Contato (Ecótono e Encrave)","cod":"Cnt"},"geometry":{"type":"Polygon","coordinates":[[[-44.25,-19.75],[-44.25,-19.7],[-44.1,-19.7],[-44.1,-19.75],[-44.25,-19.75]]]}}]}

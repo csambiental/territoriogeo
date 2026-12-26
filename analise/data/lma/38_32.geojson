@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"classe":"Floresta Estacional Semidecidual","cod":"F"},"geometry":{"type":"Polygon","coordinates":[[[-50.5,-21.75],[-50.25,-21.75],[-50.25,-22.0],[-50.5,-22.0],[-50.5,-21.75]]]}}]}
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"classe":"Floresta Estacional Semidecidual","cod":"F"},"geometry":{"type":"Polygon","coordinates":[[[-50.25,-21.75],[-50.25,-22.0],[-50.5,-22.0],[-50.5,-21.75],[-50.25,-21.75]]]}}]}

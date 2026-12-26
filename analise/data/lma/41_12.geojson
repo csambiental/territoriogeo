@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"classe":"Floresta Ombrófila Densa","cod":"D"},"geometry":{"type":"Polygon","coordinates":[[[-49.75,-26.75],[-49.5,-26.75],[-49.5,-26.8],[-49.75,-26.8],[-49.75,-26.75]]]}}]}
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"classe":"Floresta Ombrófila Densa","cod":"D"},"geometry":{"type":"Polygon","coordinates":[[[-49.5,-26.75],[-49.5,-26.8],[-49.75,-26.8],[-49.75,-26.75],[-49.5,-26.75]]]}}]}
