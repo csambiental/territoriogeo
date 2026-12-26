@@ -1,22 +1,20 @@
-# Sonda: percorre a pasta de vegetação do geoftp do IBGE (3 níveis) e lista arquivos/pastas
+# Sonda: procura no geoftp do IBGE pastas/arquivos da Lei da Mata Atlântica (11.428)
 import sys, os, re, json, urllib.request
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 UA = {'User-Agent': 'Mozilla/5.0'}
 B = 'https://geoftp.ibge.gov.br'
 def ls(p):
-    try: h = urllib.request.urlopen(urllib.request.Request(B + p, headers=UA), timeout=90).read().decode('utf-8', 'ignore')
-    except Exception as e: return None
-    out = []
-    for m in re.finditer(r'href="([^"?#][^"]*)"[^>]*>[^<]*</a>\s*([0-9-]+ [0-9:]+)?\s*([0-9.KMG-]+)?', h):
-        n = m.group(1)
-        if n.startswith('http') or n.startswith('/'): continue
-        out.append((n, m.group(2) or '', m.group(3) or ''))
-    return out
-res = {}
+    try: h = urllib.request.urlopen(urllib.request.Request(B + p, headers=UA), timeout=60).read().decode('utf-8', 'ignore')
+    except Exception: return []
+    return [n for n in re.findall(r'href="([^"?#][^"]*)"', h) if not n.startswith('http') and not n.startswith('/')]
+achados, vis = [], 0
 def walk(p, d):
-    it = ls(p); res[p] = it
-    if not it or d == 0: return
-    for n, *_ in it:
-        if n.endswith('/'): walk(p + n, d - 1)
-walk('/informacoes_ambientais/vegetacao/', 3)
-json.dump(res, open(f'{OUT}/sonda_lma.json', 'w'), ensure_ascii=False, indent=1); print('ok', len(res))
+    global vis
+    vis += 1
+    if vis > 900: return
+    for n in ls(p):
+        if re.search(r'mata|atl[aâ]ntic|11428|11_428|lei', n, re.I): achados.append(p + n)
+        if n.endswith('/') and d > 0: walk(p + n, d - 1)
+for raiz in ['/informacoes_ambientais/', '/organizacao_do_territorio/', '/cartas_e_mapas/']:
+    walk(raiz, 3)
+json.dump({'achados': achados, 'visitadas': vis}, open(f'{OUT}/sonda_lma.json', 'w'), ensure_ascii=False, indent=1); print('ok', vis, len(achados))
