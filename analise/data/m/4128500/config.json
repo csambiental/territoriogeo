@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-17",
+ "atualizado_em": "2026-12-27",
  "resumo": [
   {
-   "valor": "1.707",
+   "valor": "1.714",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "45,6 mil",
+   "valor": "46,4 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "31%",
+   "valor": "30%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -37,38 +37,38 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.707 imóveis ativos, 45.628 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.714 imóveis ativos, 46.395 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (190)",
-      "pct": 5.11
+      "rotulo": "Analisado – em conformidade (191)",
+      "pct": 5.1
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (24)",
-      "pct": 1.28
+      "pct": 1.26
      },
      {
-      "rotulo": "Analisado – notificação pendente (45)",
-      "pct": 10.73
+      "rotulo": "Analisado – notificação pendente (44)",
+      "pct": 10.28
      },
      {
-      "rotulo": "Em análise (41)",
-      "pct": 10.35
+      "rotulo": "Em análise (43)",
+      "pct": 11.32
      },
      {
-      "rotulo": "Aguardando análise (1407)",
-      "pct": 72.53
+      "rotulo": "Aguardando análise (1412)",
+      "pct": 72.04
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 11.032 ha certificados = 30,6% da área rural do CAR e 27,7% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 11.032 ha certificados = 30,3% da área rural do CAR e 27,7% do território do município",
     "itens": [
      {
       "rotulo": "Registrada em cartório (426 parcelas)",
-      "pct": 30.4
+      "pct": 30.1
      },
      {
       "rotulo": "Titulada, aguardando registro (10 parcelas)",
@@ -80,7 +80,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 69.4
+      "pct": 69.7
      }
     ]
    }
@@ -252,7 +252,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (31% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (30% da área do CAR)",
    "arquivo": "data/m/4128500/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -422,7 +422,7 @@
   {
    "id": "sitios-arqueologicos",
    "secao": "Patrimônio e comunidades tradicionais",
-   "nome": "Sítios arqueológicos – IPHAN (3)",
+   "nome": "Sítios arqueológicos – IPHAN (2)",
    "arquivo": "data/m/4128500/sitios_arqueologicos.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -481,7 +481,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (189)",
+   "nome": "Licenças ambientais IAT – vigentes (190)",
    "arquivo": "data/m/4128500/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -629,7 +629,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (92)",
+   "nome": "Outorgas em imóveis do CAR (89)",
    "arquivo": "data/m/4128500/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -687,7 +687,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (14)",
+   "nome": "Outorgas fora do CAR (17)",
    "arquivo": "data/m/4128500/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },
@@ -786,7 +786,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (3)",
+   "nome": "Barragens cadastradas – SNISB/IAT (2)",
    "arquivo": "data/m/4128500/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -894,6 +894,58 @@
    "rotulo_tamanho": 11,
    "clicavel": true,
    "fonte": "ANA/SNIRH – base ottocodificada"
+  },
+  {
+   "id": "terraclass",
+   "secao": "Uso do solo",
+   "nome": "TerraClass Cerrado 2024 – vegetação primária × secundária",
+   "arquivo": "data/m/4128500/terraclass.geojson",
+   "icone": "fill",
+   "cor": "#7cb342",
+   "largura": 0.4,
+   "preenchimento": 0.55,
+   "clicavel": true,
+   "campos": [
+    "classe",
+    "Ano",
+    "Fonte"
+   ],
+   "fonte": "TerraClass Cerrado (INPE/Embrapa)",
+   "cor_por": "classe",
+   "cores": {
+    "Vegetação natural primária": "#1b5e20",
+    "Vegetação natural secundária (regeneração)": "#7cb342",
+    "Silvicultura": "#6d4c41",
+    "Pastagem": "#ffb74d",
+    "Agricultura temporária (1 ciclo)": "#f06292",
+    "Agricultura temporária (mais de 1 ciclo)": "#f06292"
+   },
+   "legenda_itens": [
+    {
+     "rotulo": "Agricultura temporária (mais de 1 ciclo) (59,8%)",
+     "cor": "#f06292"
+    },
+    {
+     "rotulo": "Vegetação natural primária (18,7%)",
+     "cor": "#1b5e20"
+    },
+    {
+     "rotulo": "Pastagem (14,4%)",
+     "cor": "#ffb74d"
+    },
+    {
+     "rotulo": "Vegetação natural secundária (regeneração) (5,2%)",
+     "cor": "#7cb342"
+    },
+    {
+     "rotulo": "Silvicultura (1,9%)",
+     "cor": "#6d4c41"
+    },
+    {
+     "rotulo": "Agricultura temporária (1 ciclo) (0,1%)",
+     "cor": "#f06292"
+    }
+   ]
   }
  ],
  "fazendas": [],
@@ -1010,6 +1062,7 @@
   "mineracao": "data/m/4128500/mineracao.geojson",
   "risco": "data/m/4128500/risco_sgb.geojson",
   "sitios": "data/m/4128500/sitios_arqueologicos.geojson",
-  "comunidades": "data/m/4128500/comunidades_tradicionais.geojson"
+  "comunidades": "data/m/4128500/comunidades_tradicionais.geojson",
+  "terraclass": "data/m/4128500/terraclass.geojson"
  }
 }

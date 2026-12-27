@@ -1,55 +1,54 @@
 {
  "codigo": "4112009",
  "nome": "Jaguariaíva",
- "atualizado_em": "2026-12-17",
+ "atualizado_em": "2026-12-27",
  "area_municipio_ha": 144977.2,
  "car": {
-  "imoveis_total": 1876,
-  "imoveis_ativos": 1863,
-  "area_ativos_ha": 156090.2,
+  "imoveis_total": 1859,
+  "imoveis_ativos": 1859,
+  "area_ativos_ha": 155816.7,
   "status": {
-   "Ativo": 1862,
-   "Pendente": 1,
-   "Cancelado": 13
+   "Ativo": 1858,
+   "Pendente": 1
   },
   "condicao": {
-   "Aguardando análise": 1202,
-   "Em análise": 12,
-   "Analisado, aguardando atendimento a notificação": 61,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 108,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 416,
-   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 53,
-   "Aguardando análise, após revisão ou atendimento da notificação": 11
+   "Aguardando analise": 1198,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 11,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 108,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 416,
+   "Analisado, aguardando atendimento a notificacao": 61,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 53,
+   "Em analise": 12
   },
   "porte": {
-   "Pequena (até 4 MF)": 1562,
-   "Grande (acima de 15 MF)": 101,
+   "Pequena (até 4 MF)": 1559,
+   "Grande (acima de 15 MF)": 100,
    "Média (4 a 15 MF)": 200
   },
   "porte_area_ha": {
-   "Grande (acima de 15 MF)": 99998.5,
-   "Pequena (até 4 MF)": 24999.1,
-   "Média (4 a 15 MF)": 31092.6
+   "Grande (acima de 15 MF)": 99695.8,
+   "Média (4 a 15 MF)": 31163.8,
+   "Pequena (até 4 MF)": 24957.1
   },
   "faixa_vegetacao": {
-   "20% ou mais": 1580,
-   "Sem informação": 46,
-   "Menos de 5%": 77,
-   "10% a 20%": 123,
-   "5% a 10%": 37
+   "20% ou mais": 1570,
+   "Menos de 5%": 75,
+   "10% a 20%": 129,
+   "Sem informação": 47,
+   "5% a 10%": 38
   },
   "pendencia_nivel": {
-   "Atenção": 1161,
-   "Prioridade média": 277,
-   "Prioridade alta": 72,
-   "Sem pendência identificada": 353
+   "Atenção": 1154,
+   "Prioridade média": 281,
+   "Sem pendência identificada": 353,
+   "Prioridade alta": 71
   },
   "georreferenciamento": {
+   "Não localizado no SIGEF": 1250,
    "Certificado (≥ 50% da área)": 551,
-   "Não localizado no SIGEF": 1254,
    "Parcial": 58
   },
-  "possivel_deficit_rl": 40,
+  "possivel_deficit_rl": 43,
   "atividade_sem_outorga": 22,
   "com_alerta": 41,
   "com_embargo_vigente": 3
@@ -70,10 +69,10 @@
   }
  },
  "outorgas_rurais": {
-  "n": 110,
+  "n": 109,
   "tipo": {
    "Poço (água subterrânea)": 25,
-   "Captação superficial": 77,
+   "Captação superficial": 76,
    "Lançamento de efluentes": 3,
    "Barragem / soleira": 2,
    "Obras e intervenções em rios": 3
@@ -90,10 +89,10 @@
    "Autorização Ambiental": 40
   },
   "situacao": {
-   "Vigente": 286,
-   "Vence em até 6 meses": 27
+   "Vigente": 280,
+   "Vence em até 6 meses": 33
   },
-  "vencidas_sem_renovacao": 288
+  "vencidas_sem_renovacao": 287
  },
  "mineracao": {
   "n": 67,
@@ -114,7 +113,7 @@
   "imoveis_perto_sitio": 99,
   "comunidades": 2
  },
- "barragens": 17,
+ "barragens": 12,
  "massas_dagua": 53,
  "nascentes": 3441,
  "rios_km": 51.3,

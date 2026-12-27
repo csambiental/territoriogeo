@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-17",
+ "atualizado_em": "2026-12-27",
  "resumo": [
   {
-   "valor": "1.863",
+   "valor": "1.859",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "156,1 mil",
+   "valor": "155,8 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -37,11 +37,11 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.863 imóveis ativos, 156.090 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.859 imóveis ativos, 155.816 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (469)",
-      "pct": 2.56
+      "pct": 2.57
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (108)",
@@ -49,15 +49,15 @@
      },
      {
       "rotulo": "Analisado – notificação pendente (61)",
-      "pct": 17.34
+      "pct": 17.27
      },
      {
       "rotulo": "Em análise (12)",
       "pct": 2.12
      },
      {
-      "rotulo": "Aguardando análise (1213)",
-      "pct": 75.43
+      "rotulo": "Aguardando análise (1209)",
+      "pct": 75.48
      }
     ]
    },
@@ -544,7 +544,7 @@
   {
    "id": "licencas-vencidas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vencidas sem renovação (288)",
+   "nome": "Licenças ambientais IAT – vencidas sem renovação (287)",
    "arquivo": "data/m/4112009/licencas_vencidas.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -629,7 +629,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (110)",
+   "nome": "Outorgas em imóveis do CAR (109)",
    "arquivo": "data/m/4112009/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -687,7 +687,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (37)",
+   "nome": "Outorgas fora do CAR (38)",
    "arquivo": "data/m/4112009/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },
@@ -786,7 +786,7 @@
   {
    "id": "barragens",
    "secao": "Hidrografia",
-   "nome": "Barragens cadastradas – SNISB/IAT (17)",
+   "nome": "Barragens cadastradas – SNISB/IAT (12)",
    "arquivo": "data/m/4112009/barragens.geojson",
    "geometria": "ponto",
    "icone": "dot",
@@ -894,6 +894,83 @@
    "rotulo_tamanho": 11,
    "clicavel": true,
    "fonte": "ANA/SNIRH – base ottocodificada"
+  },
+  {
+   "id": "terraclass",
+   "secao": "Uso do solo",
+   "nome": "TerraClass Cerrado 2024 – vegetação primária × secundária",
+   "arquivo": "data/m/4112009/terraclass.geojson",
+   "icone": "fill",
+   "cor": "#7cb342",
+   "largura": 0.4,
+   "preenchimento": 0.55,
+   "clicavel": true,
+   "campos": [
+    "classe",
+    "Ano",
+    "Fonte"
+   ],
+   "fonte": "TerraClass Cerrado (INPE/Embrapa)",
+   "cor_por": "classe",
+   "cores": {
+    "Vegetação natural primária": "#1b5e20",
+    "Vegetação natural secundária (regeneração)": "#7cb342",
+    "Silvicultura": "#6d4c41",
+    "Pastagem": "#ffb74d",
+    "Agricultura temporária (1 ciclo)": "#f06292",
+    "Agricultura temporária (mais de 1 ciclo)": "#f06292",
+    "Área urbanizada": "#e53935",
+    "Outros usos": "#9e9e9e",
+    "Outras areas edificadas": "#9e9e9e",
+    "Desflorestamento no ano": "#d50000",
+    "Corpo d’água": "#1e88e5"
+   },
+   "legenda_itens": [
+    {
+     "rotulo": "Agricultura temporária (mais de 1 ciclo) (29,3%)",
+     "cor": "#f06292"
+    },
+    {
+     "rotulo": "Silvicultura (21,4%)",
+     "cor": "#6d4c41"
+    },
+    {
+     "rotulo": "Pastagem (20,5%)",
+     "cor": "#ffb74d"
+    },
+    {
+     "rotulo": "Vegetação natural primária (18,9%)",
+     "cor": "#1b5e20"
+    },
+    {
+     "rotulo": "Vegetação natural secundária (regeneração) (7,1%)",
+     "cor": "#7cb342"
+    },
+    {
+     "rotulo": "Área urbanizada (1,1%)",
+     "cor": "#e53935"
+    },
+    {
+     "rotulo": "Agricultura temporária (1 ciclo) (1,0%)",
+     "cor": "#f06292"
+    },
+    {
+     "rotulo": "Outras areas edificadas (0,5%)",
+     "cor": "#9e9e9e"
+    },
+    {
+     "rotulo": "Corpo d’água (0,2%)",
+     "cor": "#1e88e5"
+    },
+    {
+     "rotulo": "Desflorestamento no ano (0,0%)",
+     "cor": "#d50000"
+    },
+    {
+     "rotulo": "Outros usos (0,0%)",
+     "cor": "#9e9e9e"
+    }
+   ]
   }
  ],
  "fazendas": [],
@@ -1010,6 +1087,7 @@
   "mineracao": "data/m/4112009/mineracao.geojson",
   "risco": "data/m/4112009/risco_sgb.geojson",
   "sitios": "data/m/4112009/sitios_arqueologicos.geojson",
-  "comunidades": "data/m/4112009/comunidades_tradicionais.geojson"
+  "comunidades": "data/m/4112009/comunidades_tradicionais.geojson",
+  "terraclass": "data/m/4112009/terraclass.geojson"
  }
 }
