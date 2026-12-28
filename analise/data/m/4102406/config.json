@@ -9,10 +9,10 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-18",
+ "atualizado_em": "2026-12-28",
  "resumo": [
   {
-   "valor": "1.608",
+   "valor": "1.609",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
@@ -37,27 +37,27 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 1.608 imóveis ativos, 44.193 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 1.609 imóveis ativos, 44.216 ha declarados (com sobreposições)",
     "itens": [
      {
-      "rotulo": "Analisado – em conformidade (529)",
-      "pct": 15.93
+      "rotulo": "Analisado – em conformidade (531)",
+      "pct": 15.99
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (36)",
-      "pct": 3.04
+      "pct": 3.03
      },
      {
       "rotulo": "Analisado – notificação pendente (125)",
-      "pct": 14.53
+      "pct": 14.52
      },
      {
-      "rotulo": "Em análise (26)",
-      "pct": 15.0
+      "rotulo": "Em análise (22)",
+      "pct": 10.42
      },
      {
-      "rotulo": "Aguardando análise (892)",
-      "pct": 51.51
+      "rotulo": "Aguardando análise (895)",
+      "pct": 56.03
      }
     ]
    },
@@ -617,7 +617,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (74)",
+   "nome": "Outorgas em imóveis do CAR (73)",
    "arquivo": "data/m/4102406/outorgas_rural.geojson",
    "cor": "#00acc1"
   },
@@ -675,7 +675,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-urbana",
-   "nome": "Outorgas fora do CAR (30)",
+   "nome": "Outorgas fora do CAR (32)",
    "arquivo": "data/m/4102406/outorgas_urbana.geojson",
    "cor": "#1e88e5"
   },

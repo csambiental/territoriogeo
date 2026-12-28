@@ -1,55 +1,54 @@
 {
  "codigo": "4102802",
  "nome": "Bela Vista do Paraíso",
- "atualizado_em": "2026-12-18",
+ "atualizado_em": "2026-12-28",
  "area_municipio_ha": 24216.3,
  "car": {
-  "imoveis_total": 563,
+  "imoveis_total": 548,
   "imoveis_ativos": 548,
-  "area_ativos_ha": 24445.6,
+  "area_ativos_ha": 24442.9,
   "status": {
    "Ativo": 547,
-   "Pendente": 1,
-   "Cancelado": 15
+   "Pendente": 1
   },
   "condicao": {
-   "Aguardando análise": 251,
-   "Em análise": 8,
-   "Analisado, aguardando atendimento a notificação": 26,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 14,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 201,
-   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 33,
-   "Aguardando análise, após revisão ou atendimento da notificação": 15
+   "Em analise": 7,
+   "Aguardando analise": 250,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 14,
+   "Analisado, aguardando atendimento a notificacao": 27,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 15,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 201,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 34
   },
   "porte": {
-   "Pequena (até 4 MF)": 494,
    "Média (4 a 15 MF)": 39,
+   "Pequena (até 4 MF)": 494,
    "Grande (acima de 15 MF)": 15
   },
   "porte_area_ha": {
    "Média (4 a 15 MF)": 4533.6,
-   "Grande (acima de 15 MF)": 10441.9,
-   "Pequena (até 4 MF)": 9470.1
+   "Pequena (até 4 MF)": 9467.1,
+   "Grande (acima de 15 MF)": 10442.2
   },
   "faixa_vegetacao": {
-   "Menos de 5%": 281,
-   "5% a 10%": 81,
-   "10% a 20%": 87,
-   "20% ou mais": 97,
+   "20% ou mais": 96,
+   "Menos de 5%": 282,
+   "10% a 20%": 84,
+   "5% a 10%": 84,
    "Sem informação": 2
   },
   "pendencia_nivel": {
-   "Atenção": 247,
-   "Prioridade média": 47,
-   "Prioridade alta": 26,
-   "Sem pendência identificada": 228
+   "Atenção": 245,
+   "Prioridade alta": 29,
+   "Prioridade média": 45,
+   "Sem pendência identificada": 229
   },
   "georreferenciamento": {
-   "Não localizado no SIGEF": 341,
    "Certificado (≥ 50% da área)": 180,
+   "Não localizado no SIGEF": 341,
    "Parcial": 27
   },
-  "possivel_deficit_rl": 43,
+  "possivel_deficit_rl": 44,
   "atividade_sem_outorga": 15,
   "com_alerta": 1,
   "com_embargo_vigente": 0
@@ -88,8 +87,8 @@
    "Autorização Ambiental": 2
   },
   "situacao": {
-   "Vigente": 89,
-   "Vence em até 6 meses": 1
+   "Vigente": 88,
+   "Vence em até 6 meses": 2
   },
   "vencidas_sem_renovacao": 139
  },

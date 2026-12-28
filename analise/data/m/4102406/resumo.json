@@ -1,53 +1,52 @@
 {
  "codigo": "4102406",
  "nome": "Bandeirantes",
- "atualizado_em": "2026-12-18",
+ "atualizado_em": "2026-12-28",
  "area_municipio_ha": 44429.3,
  "car": {
-  "imoveis_total": 1636,
-  "imoveis_ativos": 1608,
-  "area_ativos_ha": 44193.5,
+  "imoveis_total": 1609,
+  "imoveis_ativos": 1609,
+  "area_ativos_ha": 44215.7,
   "status": {
-   "Ativo": 1602,
-   "Pendente": 6,
-   "Cancelado": 28
+   "Ativo": 1603,
+   "Pendente": 6
   },
   "condicao": {
-   "Aguardando análise": 870,
-   "Em análise": 26,
-   "Analisado, aguardando atendimento a notificação": 125,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 36,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 522,
-   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 7,
-   "Aguardando análise, após revisão ou atendimento da notificação": 22
+   "Aguardando analise": 873,
+   "Em analise": 22,
+   "Analisado, aguardando atendimento a notificacao": 125,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 22,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 524,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 7,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 36
   },
   "porte": {
-   "Pequena (até 4 MF)": 1517,
-   "Média (4 a 15 MF)": 75,
-   "Grande (acima de 15 MF)": 16
+   "Pequena (até 4 MF)": 1518,
+   "Grande (acima de 15 MF)": 16,
+   "Média (4 a 15 MF)": 75
   },
   "porte_area_ha": {
+   "Pequena (até 4 MF)": 21905.6,
    "Média (4 a 15 MF)": 10551.4,
-   "Pequena (até 4 MF)": 21883.4,
    "Grande (acima de 15 MF)": 11758.7
   },
   "faixa_vegetacao": {
-   "Menos de 5%": 858,
-   "5% a 10%": 259,
-   "Sem informação": 17,
-   "10% a 20%": 275,
-   "20% ou mais": 199
+   "Menos de 5%": 861,
+   "5% a 10%": 262,
+   "Sem informação": 15,
+   "10% a 20%": 264,
+   "20% ou mais": 207
   },
   "pendencia_nivel": {
-   "Atenção": 989,
+   "Atenção": 990,
    "Prioridade alta": 43,
    "Prioridade média": 199,
    "Sem pendência identificada": 377
   },
   "georreferenciamento": {
-   "Parcial": 55,
-   "Não localizado no SIGEF": 1319,
-   "Certificado (≥ 50% da área)": 234
+   "Não localizado no SIGEF": 1321,
+   "Certificado (≥ 50% da área)": 234,
+   "Parcial": 54
   },
   "possivel_deficit_rl": 76,
   "atividade_sem_outorga": 19,
@@ -70,11 +69,11 @@
   }
  },
  "outorgas_rurais": {
-  "n": 74,
+  "n": 73,
   "tipo": {
    "Captação superficial": 33,
    "Poço (água subterrânea)": 27,
-   "Obras e intervenções em rios": 14
+   "Obras e intervenções em rios": 13
   }
  },
  "licencas": {

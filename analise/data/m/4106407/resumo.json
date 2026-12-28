@@ -1,55 +1,54 @@
 {
  "codigo": "4106407",
  "nome": "Cornélio Procópio",
- "atualizado_em": "2026-12-18",
+ "atualizado_em": "2026-12-28",
  "area_municipio_ha": 63379.4,
  "car": {
-  "imoveis_total": 985,
-  "imoveis_ativos": 972,
-  "area_ativos_ha": 58074.3,
+  "imoveis_total": 969,
+  "imoveis_ativos": 969,
+  "area_ativos_ha": 57211.7,
   "status": {
-   "Ativo": 965,
-   "Pendente": 7,
-   "Cancelado": 13
+   "Ativo": 964,
+   "Pendente": 5
   },
   "condicao": {
-   "Aguardando análise": 492,
-   "Em análise": 27,
-   "Analisado, aguardando atendimento a notificação": 76,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 54,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 279,
-   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 24,
-   "Aguardando análise, após revisão ou atendimento da notificação": 20
+   "Aguardando analise": 490,
+   "Em analise": 27,
+   "Analisado, aguardando atendimento a notificacao": 76,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 19,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 279,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 54,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 24
   },
   "porte": {
-   "Pequena (até 4 MF)": 799,
-   "Grande (acima de 15 MF)": 40,
+   "Pequena (até 4 MF)": 797,
+   "Grande (acima de 15 MF)": 39,
    "Média (4 a 15 MF)": 133
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 15436.3,
    "Média (4 a 15 MF)": 18157.5,
-   "Grande (acima de 15 MF)": 24480.5
+   "Pequena (até 4 MF)": 15348.0,
+   "Grande (acima de 15 MF)": 23706.2
   },
   "faixa_vegetacao": {
-   "10% a 20%": 219,
-   "Menos de 5%": 281,
-   "5% a 10%": 144,
-   "20% ou mais": 318,
-   "Sem informação": 10
+   "10% a 20%": 218,
+   "Menos de 5%": 287,
+   "20% ou mais": 317,
+   "5% a 10%": 139,
+   "Sem informação": 8
   },
   "pendencia_nivel": {
-   "Atenção": 474,
-   "Prioridade média": 163,
-   "Prioridade alta": 56,
+   "Atenção": 473,
+   "Prioridade média": 160,
+   "Prioridade alta": 57,
    "Sem pendência identificada": 279
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 356,
-   "Não localizado no SIGEF": 578,
+   "Certificado (≥ 50% da área)": 352,
+   "Não localizado no SIGEF": 579,
    "Parcial": 38
   },
-  "possivel_deficit_rl": 99,
+  "possivel_deficit_rl": 98,
   "atividade_sem_outorga": 11,
   "com_alerta": 4,
   "com_embargo_vigente": 1
@@ -81,19 +80,19 @@
   }
  },
  "licencas": {
-  "n": 259,
+  "n": 258,
   "tipo": {
    "Licença de Operação": 72,
    "Licença Prévia / de Instalação": 28,
    "Dispensa de licenciamento": 110,
    "Licença Simplificada": 29,
    "Licença por Adesão e Compromisso": 3,
-   "Autorização Ambiental": 16,
+   "Autorização Ambiental": 15,
    "Licença de Instalação de Regularização": 1
   },
   "situacao": {
    "Vigente": 246,
-   "Vence em até 6 meses": 13
+   "Vence em até 6 meses": 12
   },
   "vencidas_sem_renovacao": 338
  },

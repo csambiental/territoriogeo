@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-18",
+ "atualizado_em": "2026-12-28",
  "resumo": [
   {
-   "valor": "972",
+   "valor": "969",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "58,1 mil",
+   "valor": "57,2 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -24,7 +24,7 @@
    "rotulo": "analisados e em conformidade"
   },
   {
-   "valor": "50%",
+   "valor": "49%",
    "rotulo": "da área do CAR georreferenciada no SIGEF/INCRA"
   }
  ],
@@ -37,38 +37,38 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 972 imóveis ativos, 58.075 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 969 imóveis ativos, 57.212 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (303)",
-      "pct": 8.17
+      "pct": 8.29
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (54)",
-      "pct": 8.74
+      "pct": 8.87
      },
      {
       "rotulo": "Analisado – notificação pendente (76)",
-      "pct": 20.09
+      "pct": 20.39
      },
      {
       "rotulo": "Em análise (27)",
-      "pct": 17.36
+      "pct": 17.62
      },
      {
-      "rotulo": "Aguardando análise (512)",
-      "pct": 45.65
+      "rotulo": "Aguardando análise (509)",
+      "pct": 44.83
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 27.908 ha certificados = 49,9% da área rural do CAR e 44,0% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 27.908 ha certificados = 49,1% da área rural do CAR e 44,0% do território do município",
     "itens": [
      {
       "rotulo": "Registrada em cartório (655 parcelas)",
-      "pct": 49.91
+      "pct": 49.11
      },
      {
       "rotulo": "Titulada, aguardando registro (2 parcelas)",
@@ -76,7 +76,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 50.07
+      "pct": 50.87
      }
     ]
    }
@@ -248,7 +248,7 @@
   {
    "id": "sigef",
    "secao": "Fundiário",
-   "nome": "Imóveis certificados SIGEF/INCRA (50% da área do CAR)",
+   "nome": "Imóveis certificados SIGEF/INCRA (49% da área do CAR)",
    "arquivo": "data/m/4106407/sigef.geojson",
    "icone": "fill",
    "cor": "#ff9800",
@@ -473,7 +473,7 @@
   {
    "id": "licencas",
    "secao": "Licenciamento",
-   "nome": "Licenças ambientais IAT – vigentes (259)",
+   "nome": "Licenças ambientais IAT – vigentes (258)",
    "arquivo": "data/m/4106407/licencas.geojson",
    "geometria": "ponto",
    "icone": "dot",
