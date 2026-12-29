@@ -27,4 +27,11 @@ for m in munis:
     except Exception: st = {}
     res['municipios'][nome] = {'codigo': cod, 'populacao': st.get('population'), 'area_km2': st.get('area_ha'), 'emissao_por_setor': resumo(tid, 1), 'remocao_por_setor': resumo(tid, 300)}
     print(nome, 'ok', flush=True)
+# população: Censo 2022 (IBGE, tabela 4709) – a API do SEEG nem sempre traz
+try:
+    cods = ','.join(m['codigo'] for m in res['municipios'].values())
+    j = json.loads(urllib.request.urlopen(urllib.request.Request(f'https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[{cods}]', headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read())
+    pop = {x['localidade']['id']: int(list(x['serie'].values())[0]) for x in j[0]['resultados'][0]['series']}
+    for m in res['municipios'].values(): m['populacao'] = pop.get(m['codigo']) or m['populacao']; m['populacao_fonte'] = 'IBGE, Censo 2022'
+except Exception as e: print('população IBGE falhou', e)
 json.dump(res, open(f'{OUT}/seeg_regiao.json', 'w'), ensure_ascii=False, indent=1); print('ok', len(res['municipios']))
