@@ -32,7 +32,8 @@ def serie(tid, tipo, grupo='Sector', extra=None):
     return {s['name']: {str(p['year']): round(p['value']) for p in s['data'] if p['value'] and p['year'] >= 2005} for s in (d.get('emissionsSummary') or {}).get('data') or []}
 def um(m):
     cod = str(m['id']); a = porcod.get(cod)
-    if not a: return m['nome'], None
+    if not a: a = next((x for x in q('query($n:String){ areas(nameCont:$n){ id name slug code territoryType } }', {'n': m['nome']}).get('areas', []) if x['code'] == cod), None)
+    if not a: print('sem SEEG:', m['nome'], flush=True); return m['nome'], None
     tid = int(a['id'])
     e = serie(tid, 1); r = serie(tid, 300)
     anos = sorted({y for v in e.values() for y in v}); ult = anos[-1] if anos else None
