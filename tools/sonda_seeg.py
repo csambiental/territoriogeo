@@ -1,26 +1,26 @@
-# Sonda: tipos de retorno e consultas básicas da API pública do SEEG
+# Sonda: dados de Londrina na API pública do SEEG
 import sys, os, json, urllib.request
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 U = 'https://api.plataforma.seeg.eco.br/graphql'
 def q(query, var=None):
     b = json.dumps({'query': query, 'variables': var or {}}).encode()
-    try: return json.loads(urllib.request.urlopen(urllib.request.Request(U, data=b, headers={'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0', 'Origin': 'https://plataforma.seeg.eco.br', 'Referer': 'https://plataforma.seeg.eco.br/'}), timeout=120).read())
+    try: return json.loads(urllib.request.urlopen(urllib.request.Request(U, data=b, headers={'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0', 'Origin': 'https://plataforma.seeg.eco.br', 'Referer': 'https://plataforma.seeg.eco.br/'}), timeout=180).read())
     except Exception as e:
-        try: return {'erro': str(e), 'corpo': e.read().decode()[:800]}
+        try: return {'erro': str(e), 'corpo': e.read().decode()[:1500]}
         except Exception: return {'erro': str(e)}
-def unwrap(t):
-    while t and t.get('ofType'): t = t['ofType']
-    return t.get('name') if t else None
 r = {}
-s = q('{ __schema { queryType { fields { name args { name type { name kind ofType { name kind ofType { name kind ofType { name kind } } } } } type { name kind ofType { name kind ofType { name kind ofType { name kind } } } } } } } }')
-campos = {f['name']: f for f in s['data']['__schema']['queryType']['fields']}
-r['args'] = {n: {a['name']: unwrap(a['type']) or str(a['type']) for a in campos[n]['args']} for n in ['areas', 'emissionsSummary', 'emissions', 'territory', 'territoryStatistics']}
-tipos = {}
-for n in ['areas', 'sectors', 'gases', 'emissionsSummary', 'emissions', 'collectionVersion', 'territory', 'territoryStatistics']:
-    tn = unwrap(campos[n]['type']); tipos[n] = tn
-    t = q('query($n:String!){ __type(name:$n){ name kind fields { name type { name kind ofType { name kind ofType { name kind } } } } enumValues { name } } }', {'n': tn})
-    r['tipo_' + n] = t.get('data', t)
-for en in ['EmissionGroupEnum', 'LanguageEnum', 'UnitEnum', 'EmissionTerritorialGroupEnum']:
-    r['enum_' + en] = q('query($n:String!){ __type(name:$n){ enumValues { name } } }', {'n': en}).get('data')
-r['tipos'] = tipos
+r['versao'] = q('{ collectionVersion }')
+r['areas'] = q('{ areas(nameCont:"Londrina") { id name slug code territoryType acronym } }')
+r['gases'] = q('{ gases(language:pt_BR) { id name slug } }')
+r['setores'] = q('{ sectors(language:pt_BR) { id name slug } }')
+r['tipos'] = q('{ emissionTypes(language:pt_BR) { id name slug } }')
+ar = [a for a in (r['areas'].get('data') or {}).get('areas', []) if a.get('territoryType', '').lower().startswith('cit') or a.get('code') == '4113700']
+if ar:
+    a = ar[0]; r['alvo'] = a
+    r['stats'] = q('query($s:String){ territoryStatistics(slug:$s) }', {'s': a['slug']})
+    r['territory'] = q('query($s:String){ territory(slug:$s) }', {'s': a['slug']})
+    r['resumo_setor'] = q('query($t:[Int!]){ emissionsSummary(territoriesIds:$t, grouping:Sector, language:pt_BR) { data territorial } }', {'t': [int(a['id'])]})
+for k in list(r):
+    s = json.dumps(r[k], ensure_ascii=False)
+    if len(s) > 15000: r[k] = s[:15000]
 json.dump(r, open(f'{OUT}/sonda_seeg.json', 'w'), ensure_ascii=False, indent=1); print('ok')
