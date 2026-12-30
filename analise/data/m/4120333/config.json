@@ -9,18 +9,18 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-20",
+ "atualizado_em": "2026-12-30",
  "resumo": [
   {
-   "valor": "162",
+   "valor": "163",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "14,4 mil",
+   "valor": "14,7 mil",
    "rotulo": "hectares cadastrados"
   },
   {
-   "valor": "35%",
+   "valor": "34%",
    "rotulo": "analisados e em conformidade"
   },
   {
@@ -37,27 +37,27 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 162 imóveis ativos, 14.407 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 163 imóveis ativos, 14.729 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (56)",
-      "pct": 9.32
+      "pct": 9.11
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (5)",
-      "pct": 1.32
+      "pct": 1.29
      },
      {
-      "rotulo": "Analisado – notificação pendente (23)",
-      "pct": 32.74
+      "rotulo": "Analisado – notificação pendente (24)",
+      "pct": 33.6
      },
      {
       "rotulo": "Em análise (4)",
-      "pct": 5.24
+      "pct": 5.13
      },
      {
       "rotulo": "Aguardando análise (74)",
-      "pct": 51.37
+      "pct": 50.87
      }
     ]
    },

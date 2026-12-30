@@ -1,54 +1,53 @@
 {
  "codigo": "4126009",
  "nome": "São Sebastião da Amoreira",
- "atualizado_em": "2026-12-20",
+ "atualizado_em": "2026-12-30",
  "area_municipio_ha": 22647.6,
  "car": {
-  "imoveis_total": 535,
-  "imoveis_ativos": 502,
-  "area_ativos_ha": 22205.4,
+  "imoveis_total": 499,
+  "imoveis_ativos": 499,
+  "area_ativos_ha": 22193.1,
   "status": {
-   "Ativo": 502,
-   "Cancelado": 33
+   "Ativo": 499
   },
   "condicao": {
-   "Aguardando análise": 237,
-   "Em análise": 5,
-   "Analisado, aguardando atendimento a notificação": 22,
-   "Analisado, aguardando regularização ambiental (Lei nº 12.651/2012)": 18,
-   "Analisado, em conformidade com a Lei nº 12.651/2012": 193,
-   "Analisado, em conformidade com a Lei nº 12.651/2012, com ativos ambientais": 17,
-   "Aguardando análise, após revisão ou atendimento da notificação": 10
+   "Aguardando analise": 236,
+   "Analisado, em conformidade com a Lei n 12.651/2012": 192,
+   "Aguardando analise, apos revisao ou atendimento da notificacao": 10,
+   "Analisado, aguardando atendimento a notificacao": 22,
+   "Analisado, aguardando regularizacao ambiental (Lei n 12.651/2012)": 18,
+   "Analisado, em conformidade com a Lei n 12.651/2012, com ativos ambientais": 17,
+   "Em analise": 4
   },
   "porte": {
-   "Pequena (até 4 MF)": 466,
+   "Pequena (até 4 MF)": 463,
    "Grande (acima de 15 MF)": 9,
    "Média (4 a 15 MF)": 27
   },
   "porte_area_ha": {
    "Média (4 a 15 MF)": 3508.4,
-   "Pequena (até 4 MF)": 9096.6,
+   "Pequena (até 4 MF)": 9084.3,
    "Grande (acima de 15 MF)": 9600.4
   },
   "faixa_vegetacao": {
-   "10% a 20%": 127,
-   "Menos de 5%": 170,
-   "5% a 10%": 102,
-   "20% ou mais": 98,
-   "Sem informação": 5
+   "10% a 20%": 124,
+   "Menos de 5%": 174,
+   "20% ou mais": 95,
+   "5% a 10%": 99,
+   "Sem informação": 7
   },
   "pendencia_nivel": {
-   "Atenção": 234,
-   "Prioridade média": 56,
-   "Prioridade alta": 4,
-   "Sem pendência identificada": 208
+   "Atenção": 231,
+   "Sem pendência identificada": 207,
+   "Prioridade média": 57,
+   "Prioridade alta": 4
   },
   "georreferenciamento": {
-   "Certificado (≥ 50% da área)": 127,
-   "Não localizado no SIGEF": 361,
+   "Não localizado no SIGEF": 360,
+   "Certificado (≥ 50% da área)": 125,
    "Parcial": 14
   },
-  "possivel_deficit_rl": 19,
+  "possivel_deficit_rl": 20,
   "atividade_sem_outorga": 5,
   "com_alerta": 0,
   "com_embargo_vigente": 0
