@@ -9,14 +9,14 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-21",
+ "atualizado_em": "2026-12-31",
  "resumo": [
   {
    "valor": "864",
    "rotulo": "imóveis rurais ativos no CAR"
   },
   {
-   "valor": "23,1 mil",
+   "valor": "22,7 mil",
    "rotulo": "hectares cadastrados"
   },
   {
@@ -37,38 +37,38 @@
    {
     "id": "geo-car",
     "titulo": "Situação do CAR – % da área cadastrada",
-    "fonte": "Fonte: SICAR · 864 imóveis ativos, 23.127 ha declarados (com sobreposições)",
+    "fonte": "Fonte: SICAR · 864 imóveis ativos, 22.717 ha declarados (com sobreposições)",
     "itens": [
      {
       "rotulo": "Analisado – em conformidade (260)",
-      "pct": 17.25
+      "pct": 17.56
      },
      {
       "rotulo": "Analisado – regularização ambiental pendente (25)",
-      "pct": 4.13
+      "pct": 4.21
      },
      {
       "rotulo": "Analisado – notificação pendente (39)",
-      "pct": 5.99
+      "pct": 6.1
      },
      {
       "rotulo": "Em análise (7)",
-      "pct": 3.38
+      "pct": 3.44
      },
      {
       "rotulo": "Aguardando análise (533)",
-      "pct": 69.25
+      "pct": 68.69
      }
     ]
    },
    {
     "id": "geo-sigef",
     "titulo": "Georreferenciamento SIGEF/INCRA – % da área do CAR",
-    "fonte": "Fonte: INCRA/SIGEF · 7.363 ha certificados = 32,7% da área rural do CAR e 31,0% do território do município",
+    "fonte": "Fonte: INCRA/SIGEF · 7.363 ha certificados = 33,3% da área rural do CAR e 31,0% do território do município",
     "itens": [
      {
       "rotulo": "Registrada em cartório (307 parcelas)",
-      "pct": 32.64
+      "pct": 33.24
      },
      {
       "rotulo": "Titulada, aguardando registro (3 parcelas)",
@@ -76,7 +76,7 @@
      },
      {
       "rotulo": "Sem georreferenciamento certificado",
-      "pct": 67.26
+      "pct": 66.65
      }
     ]
    }
