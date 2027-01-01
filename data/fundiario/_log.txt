@@ -1,5 +1,5 @@
 lote 0 1000
 lote 1000 1000
 lote 2000 1000
-lote 3000 57
-baixados 3057 | em Londrina 1841
+lote 3000 276
+baixados 3276 | em Londrina 1950
