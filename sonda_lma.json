@@ -1,0 +1,3951 @@
+{
+ "meta": {
+  "id": 9586,
+  "nome": "Quantidade de faces de quadras por existência e características do entorno, em setores censitários selecionados para a Pesquisa Urbanística do Entorno dos Domicílios",
+  "URL": "https://sidra.ibge.gov.br/tabela/9586",
+  "pesquisa": "Censo Demográfico",
+  "assunto": "Faces de logradouros",
+  "periodicidade": {
+   "frequencia": "anual",
+   "inicio": 2022,
+   "fim": 2022
+  },
+  "nivelTerritorial": {
+   "Administrativo": [
+    "N1",
+    "N2",
+    "N6",
+    "N3"
+   ],
+   "Especial": [],
+   "IBGE": []
+  },
+  "variaveis": [
+   {
+    "id": 13367,
+    "nome": "Quantidade de faces de quadra com questionários associados em setores censitários selecionados para a Pesquisa Urbanística do Entorno dos Domicílios",
+    "unidade": "Unidades",
+    "sumarizacao": [
+     "nivelTerritorial"
+    ]
+   },
+   {
+    "id": 9488,
+    "nome": "Quantidade de faces de quadra em setores censitários selecionados para a Pesquisa Urbanística do Entorno dos Domicílios",
+    "unidade": "Unidades",
+    "sumarizacao": [
+     "nivelTerritorial"
+    ]
+   },
+   {
+    "id": 1009488,
+    "nome": "Quantidade de faces de quadra em setores censitários selecionados para a Pesquisa Urbanística do Entorno dos Domicílios - percentual do total geral",
+    "unidade": "%",
+    "sumarizacao": []
+   },
+   {
+    "id": 13368,
+    "nome": "Percentual de faces de quadra com questionários associados em setores censitários selecionados para a Pesquisa Urbanística do Entorno dos Domicílios",
+    "unidade": "%",
+    "sumarizacao": []
+   }
+  ],
+  "classificacoes": [
+   {
+    "id": 14,
+    "nome": "Características do entorno",
+    "sumarizacao": {
+     "status": true,
+     "excecao": []
+    },
+    "categorias": [
+     {
+      "id": 200,
+      "nome": "Total",
+      "unidade": null,
+      "nivel": 0
+     },
+     {
+      "id": 72240,
+      "nome": "Capacidade máxima de circulação da via - Caminhão ou ônibus",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72241,
+      "nome": "Capacidade máxima de circulação da via - Carro ou van",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72242,
+      "nome": "Capacidade máxima de circulação da via - Motocicletas, bicicletas e pedestres",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72243,
+      "nome": "Capacidade de circulação da via - Aquavias",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72244,
+      "nome": "Capacidade de circulação da via - Não declarado",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72246,
+      "nome": "Via pavimentada - Existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72247,
+      "nome": "Via pavimentada - Não existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72248,
+      "nome": "Via pavimentada - Não declarado",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72250,
+      "nome": "Existência de bueiro / boca de lobo - Existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72251,
+      "nome": "Existência de bueiro / boca de lobo - Não existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72252,
+      "nome": "Existência de bueiro / boca de lobo - Não declarado",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72254,
+      "nome": "Existência de iluminação pública - Existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72255,
+      "nome": "Existência de iluminação pública - Não existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72256,
+      "nome": "Existência de iluminação pública - Não declarado",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72258,
+      "nome": "Existência de ponto de ônibus / van - Existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72259,
+      "nome": "Existência de ponto de ônibus / van - Não existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72260,
+      "nome": "Existência de ponto de ônibus / van - Não declarado",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72262,
+      "nome": "Existência de via sinalizada para bicicleta - Existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72263,
+      "nome": "Existência de via sinalizada para bicicleta - Não existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72264,
+      "nome": "Existência de via sinalizada para bicicleta - Não declarado",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72266,
+      "nome": "Existência de calçada / passeio - Existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72267,
+      "nome": "Existência de calçada / passeio - Não existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72268,
+      "nome": "Existência de calçada / passeio - Não declarado",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72270,
+      "nome": "Existência de obstáculo na calçada - Existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72271,
+      "nome": "Existência de obstáculo na calçada - Não existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72272,
+      "nome": "Existência de obstáculo na calçada - Não declarado",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72274,
+      "nome": "Existência de rampa para cadeirante - Existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72275,
+      "nome": "Existência de rampa para cadeirante - Não existe",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72276,
+      "nome": "Existência de rampa para cadeirante - Não declarado",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72278,
+      "nome": "Arborização - Sem árvores",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72279,
+      "nome": "Arborização - De 1 a 2 árvores",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72280,
+      "nome": "Arborização - De 3 a 4 árvores",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72281,
+      "nome": "Arborização - 5 ou mais árvores",
+      "unidade": null,
+      "nivel": 1
+     },
+     {
+      "id": 72282,
+      "nome": "Arborização - Não declarado",
+      "unidade": null,
+      "nivel": 1
+     }
+    ]
+   }
+  ]
+ },
+ "valores": [
+  {
+   "classif": "Características do entorno",
+   "dados": [
+    {
+     "id": "13367",
+     "variavel": "Quantidade de faces de quadra com questionários associados em setores censitários selecionados para a Pesquisa Urbanística do Entorno dos Domicílios",
+     "unidade": "Unidades",
+     "resultados": [
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "200": "Total"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "25810"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72240": "Capacidade máxima de circulação da via - Caminhão ou ônibus"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "24940"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72241": "Capacidade máxima de circulação da via - Carro ou van"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "676"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72242": "Capacidade máxima de circulação da via - Motocicletas, bicicletas e pedestres"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "194"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72243": "Capacidade de circulação da via - Aquavias"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72244": "Capacidade de circulação da via - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72246": "Via pavimentada - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "24840"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72247": "Via pavimentada - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "970"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72248": "Via pavimentada - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72250": "Existência de bueiro / boca de lobo - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "22755"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72251": "Existência de bueiro / boca de lobo - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "3055"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72252": "Existência de bueiro / boca de lobo - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72254": "Existência de iluminação pública - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "25126"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72255": "Existência de iluminação pública - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "684"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72256": "Existência de iluminação pública - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72258": "Existência de ponto de ônibus / van - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "4448"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72259": "Existência de ponto de ônibus / van - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "21362"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72260": "Existência de ponto de ônibus / van - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72262": "Existência de via sinalizada para bicicleta - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "698"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72263": "Existência de via sinalizada para bicicleta - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "25112"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72264": "Existência de via sinalizada para bicicleta - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72266": "Existência de calçada / passeio - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "23708"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72267": "Existência de calçada / passeio - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "2102"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72268": "Existência de calçada / passeio - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72270": "Existência de obstáculo na calçada - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "12775"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72271": "Existência de obstáculo na calçada - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "10933"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72272": "Existência de obstáculo na calçada - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "2102"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72274": "Existência de rampa para cadeirante - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "8651"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72275": "Existência de rampa para cadeirante - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "15057"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72276": "Existência de rampa para cadeirante - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "2102"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72278": "Arborização - Sem árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "3745"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72279": "Arborização - De 1 a 2 árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "5819"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72280": "Arborização - De 3 a 4 árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "4680"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72281": "Arborização - 5 ou mais árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "11566"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72282": "Arborização - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "9488",
+     "variavel": "Quantidade de faces de quadra em setores censitários selecionados para a Pesquisa Urbanística do Entorno dos Domicílios",
+     "unidade": "Unidades",
+     "resultados": [
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "200": "Total"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "25895"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72240": "Capacidade máxima de circulação da via - Caminhão ou ônibus"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "24940"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72241": "Capacidade máxima de circulação da via - Carro ou van"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "676"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72242": "Capacidade máxima de circulação da via - Motocicletas, bicicletas e pedestres"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "194"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72243": "Capacidade de circulação da via - Aquavias"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72244": "Capacidade de circulação da via - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "85"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72246": "Via pavimentada - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "24840"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72247": "Via pavimentada - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "970"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72248": "Via pavimentada - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "85"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72250": "Existência de bueiro / boca de lobo - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "22755"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72251": "Existência de bueiro / boca de lobo - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "3055"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72252": "Existência de bueiro / boca de lobo - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "85"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72254": "Existência de iluminação pública - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "25126"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72255": "Existência de iluminação pública - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "684"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72256": "Existência de iluminação pública - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "85"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72258": "Existência de ponto de ônibus / van - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "4448"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72259": "Existência de ponto de ônibus / van - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "21362"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72260": "Existência de ponto de ônibus / van - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "85"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72262": "Existência de via sinalizada para bicicleta - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "698"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72263": "Existência de via sinalizada para bicicleta - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "25112"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72264": "Existência de via sinalizada para bicicleta - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "85"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72266": "Existência de calçada / passeio - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "23708"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72267": "Existência de calçada / passeio - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "2102"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72268": "Existência de calçada / passeio - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "85"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72270": "Existência de obstáculo na calçada - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "12775"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72271": "Existência de obstáculo na calçada - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "10933"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72272": "Existência de obstáculo na calçada - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "2187"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72274": "Existência de rampa para cadeirante - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "8651"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72275": "Existência de rampa para cadeirante - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "15057"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72276": "Existência de rampa para cadeirante - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "2187"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72278": "Arborização - Sem árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "3745"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72279": "Arborização - De 1 a 2 árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "5819"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72280": "Arborização - De 3 a 4 árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "4680"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72281": "Arborização - 5 ou mais árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "11566"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72282": "Arborização - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "85"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1009488",
+     "variavel": "Quantidade de faces de quadra em setores censitários selecionados para a Pesquisa Urbanística do Entorno dos Domicílios - percentual do total geral",
+     "unidade": "Percentual",
+     "resultados": [
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "200": "Total"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.00"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72240": "Capacidade máxima de circulação da via - Caminhão ou ônibus"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "96.31"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72241": "Capacidade máxima de circulação da via - Carro ou van"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "2.61"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72242": "Capacidade máxima de circulação da via - Motocicletas, bicicletas e pedestres"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "0.75"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72243": "Capacidade de circulação da via - Aquavias"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72244": "Capacidade de circulação da via - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "0.33"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72246": "Via pavimentada - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "95.93"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72247": "Via pavimentada - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "3.75"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72248": "Via pavimentada - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "0.33"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72250": "Existência de bueiro / boca de lobo - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "87.87"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72251": "Existência de bueiro / boca de lobo - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "11.80"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72252": "Existência de bueiro / boca de lobo - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "0.33"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72254": "Existência de iluminação pública - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "97.03"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72255": "Existência de iluminação pública - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "2.64"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72256": "Existência de iluminação pública - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "0.33"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72258": "Existência de ponto de ônibus / van - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "17.18"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72259": "Existência de ponto de ônibus / van - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "82.49"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72260": "Existência de ponto de ônibus / van - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "0.33"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72262": "Existência de via sinalizada para bicicleta - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "2.70"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72263": "Existência de via sinalizada para bicicleta - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "96.98"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72264": "Existência de via sinalizada para bicicleta - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "0.33"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72266": "Existência de calçada / passeio - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "91.55"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72267": "Existência de calçada / passeio - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "8.12"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72268": "Existência de calçada / passeio - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "0.33"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72270": "Existência de obstáculo na calçada - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "49.33"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72271": "Existência de obstáculo na calçada - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "42.22"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72272": "Existência de obstáculo na calçada - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "8.45"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72274": "Existência de rampa para cadeirante - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "33.41"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72275": "Existência de rampa para cadeirante - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "58.15"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72276": "Existência de rampa para cadeirante - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "8.45"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72278": "Arborização - Sem árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "14.46"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72279": "Arborização - De 1 a 2 árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "22.47"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72280": "Arborização - De 3 a 4 árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "18.07"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72281": "Arborização - 5 ou mais árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "44.66"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72282": "Arborização - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "0.33"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "13368",
+     "variavel": "Percentual de faces de quadra com questionários associados em setores censitários selecionados para a Pesquisa Urbanística do Entorno dos Domicílios",
+     "unidade": "%",
+     "resultados": [
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "200": "Total"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "99.7"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72240": "Capacidade máxima de circulação da via - Caminhão ou ônibus"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72241": "Capacidade máxima de circulação da via - Carro ou van"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72242": "Capacidade máxima de circulação da via - Motocicletas, bicicletas e pedestres"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72243": "Capacidade de circulação da via - Aquavias"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72244": "Capacidade de circulação da via - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72246": "Via pavimentada - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72247": "Via pavimentada - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72248": "Via pavimentada - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72250": "Existência de bueiro / boca de lobo - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72251": "Existência de bueiro / boca de lobo - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72252": "Existência de bueiro / boca de lobo - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72254": "Existência de iluminação pública - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72255": "Existência de iluminação pública - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72256": "Existência de iluminação pública - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72258": "Existência de ponto de ônibus / van - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72259": "Existência de ponto de ônibus / van - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72260": "Existência de ponto de ônibus / van - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72262": "Existência de via sinalizada para bicicleta - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72263": "Existência de via sinalizada para bicicleta - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72264": "Existência de via sinalizada para bicicleta - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72266": "Existência de calçada / passeio - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72267": "Existência de calçada / passeio - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72268": "Existência de calçada / passeio - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72270": "Existência de obstáculo na calçada - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72271": "Existência de obstáculo na calçada - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72272": "Existência de obstáculo na calçada - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "96.1"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72274": "Existência de rampa para cadeirante - Existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72275": "Existência de rampa para cadeirante - Não existe"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72276": "Existência de rampa para cadeirante - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "96.1"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72278": "Arborização - Sem árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72279": "Arborização - De 1 a 2 árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72280": "Arborização - De 3 a 4 árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72281": "Arborização - 5 ou mais árvores"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "100.0"
+         }
+        }
+       ]
+      },
+      {
+       "classificacoes": [
+        {
+         "id": "14",
+         "nome": "Características do entorno",
+         "categoria": {
+          "72282": "Arborização - Não declarado"
+         }
+        }
+       ],
+       "series": [
+        {
+         "localidade": {
+          "id": "4113700",
+          "nivel": {
+           "id": "N6",
+           "nome": "Município"
+          },
+          "nome": "Londrina (PR)"
+         },
+         "serie": {
+          "2022": "-"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
