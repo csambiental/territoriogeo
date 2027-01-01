@@ -9,7 +9,7 @@
   ],
   "zoom": 10.5
  },
- "atualizado_em": "2026-12-22",
+ "atualizado_em": "2027-01-01",
  "resumo": [
   {
    "valor": "700",
@@ -617,7 +617,7 @@
    ],
    "fonte": "IAT-PR – outorgas SIGARH (deferidas, em renovação ou regularização)",
    "id": "outorgas-rural",
-   "nome": "Outorgas em imóveis do CAR (19)",
+   "nome": "Outorgas em imóveis do CAR (20)",
    "arquivo": "data/m/4111001/outorgas_rural.geojson",
    "cor": "#00acc1"
   },

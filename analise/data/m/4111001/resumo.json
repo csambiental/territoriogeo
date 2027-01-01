@@ -1,7 +1,7 @@
 {
  "codigo": "4111001",
  "nome": "Itambaracá",
- "atualizado_em": "2026-12-22",
+ "atualizado_em": "2027-01-01",
  "area_municipio_ha": 20691.8,
  "car": {
   "imoveis_total": 700,
@@ -25,9 +25,9 @@
    "Grande (acima de 15 MF)": 5
   },
   "porte_area_ha": {
-   "Média (4 a 15 MF)": 5704.0,
+   "Grande (acima de 15 MF)": 2399.6,
    "Pequena (até 4 MF)": 10978.2,
-   "Grande (acima de 15 MF)": 2399.6
+   "Média (4 a 15 MF)": 5704.0
   },
   "faixa_vegetacao": {
    "Menos de 5%": 544,
@@ -68,11 +68,11 @@
   }
  },
  "outorgas_rurais": {
-  "n": 19,
+  "n": 20,
   "tipo": {
    "Captação superficial": 16,
    "Lançamento de efluentes": 1,
-   "Poço (água subterrânea)": 2
+   "Poço (água subterrânea)": 3
   }
  },
  "licencas": {

@@ -1,7 +1,7 @@
 {
  "codigo": "4103701",
  "nome": "Cambé",
- "atualizado_em": "2026-12-22",
+ "atualizado_em": "2027-01-01",
  "area_municipio_ha": 49428.8,
  "car": {
   "imoveis_total": 1172,
@@ -26,9 +26,9 @@
    "Grande (acima de 15 MF)": 38
   },
   "porte_area_ha": {
-   "Pequena (até 4 MF)": 14714.6,
+   "Média (4 a 15 MF)": 17817.7,
    "Grande (acima de 15 MF)": 12848.0,
-   "Média (4 a 15 MF)": 17817.7
+   "Pequena (até 4 MF)": 14714.6
   },
   "faixa_vegetacao": {
    "Menos de 5%": 472,
@@ -86,8 +86,8 @@
    "Licença de Instalação de Regularização": 2
   },
   "situacao": {
-   "Vigente": 1201,
-   "Vence em até 6 meses": 32
+   "Vigente": 1200,
+   "Vence em até 6 meses": 33
   },
   "vencidas_sem_renovacao": 1005
  },
